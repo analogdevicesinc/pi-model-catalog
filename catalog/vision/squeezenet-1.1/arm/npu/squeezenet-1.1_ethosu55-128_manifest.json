@@ -1,0 +1,51 @@
+{
+  "model": "squeezenet-1.1",
+  "description": "ExecuTorch ARM Ethos-U55 whole-graph lowering of squeezenet-1.1 (PT2E int8), compiled for the 128-MAC configuration.",
+  "vela": {
+    "accelerator": "ethos-u55-128",
+    "system_config": "Ethos_U55_High_End_Embedded",
+    "memory_mode": "Shared_Sram",
+    "npu_ops": 209,
+    "delegated_subgraphs": 1,
+    "vela_within_partition": {
+      "npu_ops": 34,
+      "cpu_ops": 0
+    },
+    "cpu_ops": 2,
+    "cpu_compute_ops": 0,
+    "cpu_compute_operators": [],
+    "partitions": 1
+  },
+  "sizes": {
+    "cmd_stream_bytes": 11992,
+    "weights_bytes": 1184368,
+    "arena_bytes": 983312,
+    "runtime_bytes": 752640,
+    "sram_bytes": 2932312,
+    "nvm_bytes": 1196360
+  },
+  "input_shape": [
+    1,
+    3,
+    224,
+    224
+  ],
+  "input_quant": {
+    "scale": 0.018649335951,
+    "zero_point": -14
+  },
+  "resolved_via": "fn:load_model",
+  "weights_digest": "sd1:0c16c0460aac61f0b6e87ffc4a8788bbfc2c13417564f642a76cf73b66dd8ea7",
+  "weights_digest_basis": "byte-identical reproduction",
+  "calibration": {
+    "source": "open_images_v7",
+    "n": 200,
+    "note": "200 Open Images V7 training-subset photographs (CC BY 2.0, one per Flickr author, credited in NOTICE), read through python/demo.py::preprocess; disjoint by image and by author from every photograph the int8 programs are scored on"
+  },
+  "toolchain": {
+    "executorch": "1.2.0",
+    "torch": "2.11.0",
+    "vela": "5.2.0"
+  },
+  "program_sha256": "7a8563f52ab97afd8f7ea397abc3348279269a24fdd45ead1002dd9607cd0a9f"
+}

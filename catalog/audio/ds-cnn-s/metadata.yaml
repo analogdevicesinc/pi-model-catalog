@@ -1,0 +1,69 @@
+format: 3
+id: audio/ds-cnn-s
+name: DS-CNN Small
+headline: Small twelve-class keyword spotter for one second of audio
+description: The small Hello Edge depthwise-separable CNN classifies a 40-band log-mel spectrogram into ten keywords, unknown or silence.
+intended_use: Spotting a small fixed set of spoken command words on a low-power device with little memory.
+shows: The whole network runs on the NPU, on the Ethos-U85 and on both Ethos-U55s; the Cortex-M55 keeps only the log-mel front end and the argmax.
+domain: audio
+task: keyword-spotting
+architecture: ds-cnn-s
+framework: pytorch
+input:
+  type: audio
+  shape: [1, 1, 49, 40]
+  sample_rate: 16000
+  channels: 1
+  features:
+    representation: mel
+    n_mels: 40
+    window_ms: 1000
+    n_fft: 512
+    hop_length: 320
+    frames: 49
+  description: 40-band log-mel spectrogram of 1 s of 16 kHz mono audio, 49 frames
+output:
+  type: class-score
+  classes: ['yes', 'no', up, down, left, right, 'on', 'off', stop, go, unknown, silence]
+  description: scores over the ten keywords, unknown and silence
+post_processing: The Cortex-M55 computes the log-mel spectrogram before the NPU call and picks the top class after.
+streaming:
+  frame_ms: 1000.0
+  hop_ms: 1000.0
+quantization:
+  weights: fp32
+  scheme: ptq
+license:
+  spdx: Apache-2.0
+  url: https://www.apache.org/licenses/LICENSE-2.0
+  tier: commercial
+upstream:
+  source: https://github.com/ARM-software/ML-KWS-for-MCU
+  paper: https://arxiv.org/abs/1711.07128
+  weights: trained-here
+  weights_note: Trained here on the Google Speech Commands v2 official splits, 12 classes.
+  training_corpora:
+  - {corpus: speech_commands, reached: here}
+samples:
+- {filename: real_yes.wav, label: "Keyword 'yes' (recorded)", default: true}
+- {filename: real_no.wav, label: "Keyword 'no' (recorded)"}
+- {filename: sc_yes.wav, label: "Keyword 'yes' (recorded, speaker 2)"}
+- {filename: sc_no.wav, label: "Keyword 'no' (recorded, speaker 2)"}
+- {filename: sc_stop.wav, label: "Keyword 'stop' (recorded, speaker 2)"}
+- {filename: sc_up.wav, label: "Keyword 'up' (recorded, speaker 2)"}
+- {filename: synth_tone.wav, label: "Synthetic tone (no speech)"}
+- {filename: non_command_music.wav, label: "Music (non-command)"}
+- {filename: non_command_speech.wav, label: "Speech (non-command)"}
+limitations:
+- "`silence` means room tone: a muted or dead microphone reads `unknown`. Detect a dead input by level."
+- Tones with no speech in them can trigger keywords, some confidently; put a voice-activity detector in front.
+- Demo-trained; scored on held-out speakers of one corpus, silence on training recordings. Retrain to deploy.
+- Speech Commands vocabulary only, on non-overlapping 1 s blocks; a keyword across two blocks can be missed.
+- The 40-band mel layout is fixed by the weights; changing the front end means retraining.
+references:
+- "Zhang et al., Hello Edge: Keyword Spotting on Microcontrollers, 2017."
+- "Warden, Speech Commands: A Dataset for Limited-Vocabulary Speech Recognition, arXiv preprint, 2018, arxiv.org/abs/1804.03209. CC BY 4.0."
+- "Panayotov et al., LibriSpeech: an ASR corpus based on public domain audio books, ICASSP 2015, openslr.org/12. CC BY 4.0, one demo sample."
+related: [audio/ds-cnn-l, audio/matchboxnet]
+tags: [demo-trained, mel, audio-kws, speech-commands, depthwise-separable]
+status: built

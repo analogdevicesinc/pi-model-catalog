@@ -1,0 +1,77 @@
+format: 3
+id: audio/efficientat-mn04
+name: EfficientAT MN04
+headline: General audio tagging over the 527 AudioSet classes
+description: A width-0.4 MobileNetV3, distilled from a PaSST transformer, scores a 128-band log-mel spectrogram against every AudioSet class.
+intended_use: Tagging the sounds present in an audio clip across a broad set of everyday sound classes.
+shows: The whole tagger, squeeze-and-excitation gates included, runs on the NPU, on the Ethos-U85 and on both Ethos-U55s.
+domain: audio
+task: classification
+architecture: mobilenetv3-w0.4
+framework: pytorch
+input:
+  type: audio
+  shape: [1, 1, 128, 200]
+  sample_rate: 32000
+  channels: 1
+  features:
+    representation: mel
+    n_mels: 128
+    window_ms: 2000
+    n_fft: 1024
+    hop_length: 320
+    frames: 200
+    log_eps: 1e-5
+    normalisation: (log_mel + 4.5) / 5
+  description: 128-band log-mel spectrogram of 2 s of 32 kHz mono audio, 200 frames, scaled as upstream
+output:
+  type: multi-label-score
+  classes: 527
+  details:
+    activation: sigmoid
+    labels: weights/audioset_labels.csv
+  description: one sigmoid score per AudioSet class; several tags can fire on one clip
+post_processing: The Cortex-M55 computes the log-mel spectrogram before the NPU call, then the sigmoid and the top five tags.
+streaming:
+  frame_ms: 2000.0
+  hop_ms: 2000.0
+quantization:
+  weights: fp32
+  scheme: ptq
+license:
+  spdx: MIT
+  url: https://opensource.org/licenses/MIT
+  tier: commercial
+upstream:
+  source: https://github.com/fschmid56/EfficientAT
+  paper: https://arxiv.org/abs/2306.09551
+  weights: upstream-pretrained
+  weights_note: The upstream MIT-licensed AudioSet checkpoint mn04_as_mAP_432.pt, unmodified.
+  training_corpora:
+  - {corpus: audioset, reached: upstream}
+  - {corpus: fsd50k_cc0_ccby, reached: calibration}
+  weights_url: https://github.com/fschmid56/EfficientAT/releases/download/v0.0.1/mn04_as_mAP_432.pt
+  weights_sha256: 899a8c6217063f6941793102a2780b3dd788ab11fce468d9cf5f0577c453321c
+  weights_size_bytes: 4066513
+samples:
+- {filename: event_dog.wav, label: "Dog bark", default: true}
+- {filename: event_glass_breaking.wav, label: "Glass breaking"}
+- {filename: scene_speech.wav, label: "Speech"}
+- {filename: scene_music.wav, label: "Music (synthesised plucked string)"}
+- {filename: event_baby_cry.wav, label: "Synthetic cry-contour tone"}
+- {filename: event.wav, label: "Synthetic chirp and noise burst"}
+- {filename: event_dog_32k.wav, label: "Dog bark (32 kHz, the board's default)"}
+limitations:
+- Coverage of the 527 classes is uneven; several common sounds rarely rank first. Test the classes you need.
+- Overlapping classes split one event, and the int8 programs often swap near-tied top tags; read the top few.
+- AudioSet mAP is the authors' figure; ours covers 176 FSD50K classes and leaves out speech.
+- Int8 fidelity is measured on the host PT2E graph, not on the NPU's own integer arithmetic.
+- Runs at 32 kHz internally, doubling the spectrogram cost against 16 kHz audio models.
+references:
+- "Schmid, Koutini and Widmer, Efficient Large-Scale Audio Tagging via Transformer-to-CNN Knowledge Distillation, ICASSP 2023."
+- "Fonseca, Favory, Pons, Font and Serra, FSD50K: An Open Dataset of Human-Labeled Sound Events, IEEE/ACM TASLP 2022 (https://zenodo.org/records/4060432). Clips used here are CC0 1.0 or CC BY 3.0 per clip."
+- "Fonseca et al., General-purpose Tagging of Freesound Audio with AudioSet Labels (FSDKaggle2018), DCASE 2018 (https://zenodo.org/records/2552860). The two recorded event samples are CC0 1.0 Freesound clips from it."
+- "Panayotov, Chen, Povey and Khudanpur, LibriSpeech: an ASR corpus based on public domain audio books, ICASSP 2015 (https://www.openslr.org/12), CC BY 4.0."
+related: [audio/yamnet, audio/efficientsed]
+tags: [mel, audio-event-classification, audioset, multi-label]
+status: built

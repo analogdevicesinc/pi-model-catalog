@@ -1,0 +1,16 @@
+# Generated. Edit metadata.yaml, not this file.
+format: 3
+latency:
+- program: weights/head_u85.bin
+  program_sha256: 7a5beac67215d831bc368cae1d92c2cea28e1f8f24c9a25ad02ff0c3e879e68f
+  npu: ethos-u85-256
+  measured_on: silicon
+  device: alif-e8
+  scope: whole_call
+  clock_mhz: 400
+  cycles: {npu: null, cpu: null, call: 802300}
+  ms: 2.006
+  calls: 1
+  input: input/prompt_story.txt
+  memory_layout: full8
+accuracy: []

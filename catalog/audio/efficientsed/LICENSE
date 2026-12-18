@@ -1,0 +1,51 @@
+MIT License
+
+Copyright (c) 2024 Florian Schmid
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+
+-------------------------------------------------------------------------------
+The int16 program in arm/npu/ was calibrated on 96 FSD50K development clips
+(E. Fonseca, X. Favory, J. Pons, F. Font, X. Serra, "FSD50K: an Open Dataset of
+Human-Labeled Sound Events", IEEE/ACM TASLP 2022,
+https://zenodo.org/records/4060432), each dedicated to the public domain under
+CC0 1.0 by its Freesound uploader. No calibration audio ships in this entry.
+
+Bundled samples in input/:
+
+- frying_bacon.wav is 10 s of "frying bacon" by martats
+  (https://freesound.org/s/156973/), dedicated to the public domain under CC0
+  1.0, as distributed in FSD50K, resampled to 16 kHz.
+- birds_and_wind.wav is 10 s of "estate Netherlands 1153 AM 220509_0343" by
+  klankbeeld (https://freesound.org/s/753523/), Creative Commons Attribution 4.0
+  International (https://creativecommons.org/licenses/by/4.0/), downmixed to
+  mono and resampled to 16 kHz.
+- knock_office_door.wav is "Knock on office door" by giddster
+  (https://freesound.org/s/360481/), dedicated to the public domain under CC0
+  1.0, downmixed to mono and resampled to 16 kHz.
+- The speech in scene_speech_alarm_music.wav is LibriSpeech dev-clean utterance
+  1272-135031-0011 (V. Panayotov, G. Chen, D. Povey, S. Khudanpur, ICASSP 2015,
+  https://www.openslr.org/12), Creative Commons Attribution 4.0 International.
+  The alarm beeps and the plucked-string music in that file, and silence.wav,
+  are synthesised.
+
+-------------------------------------------------------------------------------
+The C sources in arm/audio_pipelines/ are licensed under the Apache License,
+Version 2.0 (https://www.apache.org/licenses/LICENSE-2.0), as each file's
+SPDX header states, not under the licence above.

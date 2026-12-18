@@ -1,0 +1,46 @@
+{
+  "model": "speech-intent-micro",
+  "description": "ExecuTorch ARM Ethos-U85 whole-graph lowering of speech-intent-micro (PT2E int8).",
+  "vela": {
+    "accelerator": "ethos-u85-256",
+    "system_config": "Ethos_U85_SYS_Flash_High",
+    "memory_mode": "Sram_Only",
+    "npu_ops": 10,
+    "cpu_ops": 4,
+    "cpu_compute_ops": 0,
+    "cpu_compute_operators": [],
+    "partitions": 1
+  },
+  "sizes": {
+    "cmd_stream_bytes": 972,
+    "weights_bytes": 20832,
+    "arena_bytes": 41600,
+    "runtime_bytes": 4445,
+    "sram_bytes": 67849,
+    "nvm_bytes": 21804
+  },
+  "input_shape": [
+    1,
+    1,
+    13,
+    50
+  ],
+  "quantization": {
+    "activations": "int8"
+  },
+  "resolved_via": "fn:load_model",
+  "weights_digest": "sd1:28991e6078a6ff0915c04829b0972ec7f40bb5364381acba8ae3495b23ffe465",
+  "weights_digest_source": "state_dict",
+  "calibration": {
+    "source": "speech_commands_musan_cc_by_pd",
+    "chain": "demo.extract_mfcc(audio)",
+    "n": 256,
+    "note": "Three-word commands composed from Speech Commands v2 train-side talkers (CC BY 4.0) over MUSAN noise recordings (public domain or CC BY 3.0 per file), 1.6 s windows through the demo MFCC front end; no talker from the validation or testing list and no noise recording the evaluation reads"
+  },
+  "toolchain": {
+    "executorch": "1.2.0",
+    "torch": "2.11.0",
+    "vela": "5.2.0"
+  },
+  "program_sha256": "c491ea8a564de5078f2ca0b17eee105c627bfb044408d114dca7d98860d69b02"
+}

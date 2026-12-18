@@ -1,0 +1,37 @@
+MIT License
+
+Copyright (c) 2023 Florian Schmid, Khaled Koutini, Gerhard Widmer
+Copyright (c) 2026 Analog Devices, Inc.
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+
+-------------------------------------------------------------------------------
+Bundled data
+
+- input/scene_speech.wav: LibriSpeech dev-clean utterance 1272-135031-0011,
+  peak-normalised. LibriSpeech is by Vassil Panayotov, Guoguo Chen, Daniel
+  Povey and Sanjeev Khudanpur, https://www.openslr.org/12, licensed under
+  Creative Commons Attribution 4.0 (https://creativecommons.org/licenses/by/4.0/).
+- input/event_dog.wav, input/event_dog_32k.wav, input/event_glass_breaking.wav:
+  Freesound clips 361544 and 376462, dedicated to the public domain under CC0 1.0.
+- input/event.wav, input/event_baby_cry.wav, input/scene_music.wav: synthesised
+  signals, no recorded audio; MIT as above.
+- The int8 programs in arm/npu/ were calibrated on 200 Freesound clips from the
+  FSD50K development set, each dedicated to the public domain under CC0 1.0. No
+  calibration audio is distributed; the manifests list the clip file names.

@@ -1,0 +1,76 @@
+format: 3
+id: audio/yamnet
+name: YAMNet
+headline: AudioSet sound tagging over 521 classes, with a 1024-D audio embedding
+description: Google's YAMNet, a MobileNetV1 over log-mel patches, scores each patch against the AudioSet classes and returns an embedding.
+intended_use: Tagging the sounds in audio and producing an audio embedding that other classifiers can build on.
+shows: The whole MobileNetV1 runs on the Ethos-U85 from on-chip SRAM with 16-bit activations, one call per streaming hop.
+domain: audio
+task: classification
+architecture: mobilenetv1
+framework: onnx
+input:
+  type: audio
+  shape: [1, 1, 96, 64]
+  sample_rate: 16000
+  channels: 1
+  features:
+    window_ms: 960
+    hop_ms: 480
+    frame_ms: 25
+    frame_hop_ms: 10
+    n_mels: 64
+    fmin_hz: 125
+    fmax_hz: 7500
+    log_offset: 0.001
+  description: log-mel patch, 96 frames x 64 bands, built on the Cortex-M55 from 16 kHz mono audio
+output:
+  type: class-score
+  classes: 521
+  details:
+    embedding_dim: 1024
+    scores: sigmoid of the logits, multilabel
+  description: 521 AudioSet logits and a 1024-D embedding per patch
+post_processing: The Cortex-M55 builds the log-mel patch from 10 ms frames, then applies the sigmoid and ranks the tags.
+streaming:
+  frame_ms: 960.0
+  hop_ms: 480.0
+  budget_ms: 480.0
+quantization:
+  weights: int8-sym-per-channel
+  scheme: ptq
+  calibration: corpus
+license:
+  spdx: Apache-2.0
+  url: https://www.apache.org/licenses/LICENSE-2.0
+  tier: commercial
+upstream:
+  source: https://github.com/tensorflow/models/tree/master/research/audioset/yamnet
+  paper: https://arxiv.org/abs/1609.09430
+  weights: upstream-pretrained
+  weights_note: Google's AudioSet YAMNet checkpoint, unmodified, via a tf2onnx conversion.
+  training_corpora:
+  - {corpus: audioset, reached: upstream}
+  - {corpus: fsd50k_cc0_ccby, reached: calibration}
+  - {corpus: librispeech, reached: calibration}
+  weights_url: https://huggingface.co/zeropointnine/yamnet-onnx/resolve/main/yamnet.onnx
+  weights_sha256: 1510041dce24a2e9e84ec546807ac408ae496da6d1ed41bc3ccba649623f8e19
+  weights_size_bytes: 16093603
+samples:
+- {filename: music_16k.wav, label: "Synthesised plucked-string music", default: true}
+- {filename: speech_clean_16k.wav, label: "Clean speech"}
+limitations:
+- Accuracy is measured on FSD50K's CC0 and CC BY eval clips, not AudioSet; score the classes your product needs.
+- Clip-mean scores bury short events; read the per-patch top tag for events under a second.
+- Scores are uncalibrated multilabel confidences; set a threshold per class for your deployment.
+- Classes are coarse for fine-grained tasks; train a head on the 1024-D embedding instead.
+- No Ethos-U55 program ships; the network runs on the Ethos-U85 only.
+references:
+- Hershey et al., CNN Architectures for Large-Scale Audio Classification, ICASSP 2017.
+- Gemmeke et al., Audio Set, ICASSP 2017.
+- Fonseca et al., FSD50K, IEEE/ACM TASLP 2022 (CC0 and CC BY clips; calibration and evaluation).
+- Panayotov et al., LibriSpeech, ICASSP 2015 (CC BY 4.0; the bundled speech clip and int8 ONNX calibration).
+- Howard et al., MobileNets, 2017.
+related: [audio/efficientat-mn04]
+tags: [audio-classification, audio-tagging, audioset, embedding, mobilenetv1, acoustic-scene, edge]
+status: built

@@ -1,0 +1,153 @@
+# Generated. Edit metadata.yaml, not this file.
+format: 3
+latency:
+- program: arm/npu/cp-mobile-asc_ethosu55-128.pte
+  program_sha256: fc89832e63956b57a1599744ba4881f17a62c36968079799743fcbbac5f8a8ae
+  npu: ethos-u55-128
+  measured_on: fvp
+  device: corstone-fvp
+  scope: whole_call
+  clock_mhz: 160
+  cycles: {npu: 7439639, cpu: 939739, call: null}
+  ms: 52.371
+- program: arm/npu/cp-mobile-asc_ethosu55-256.pte
+  program_sha256: 9552161bebfe7bd9912341b1138916f161f1a54488c2eca0fba4adfdfb0014dc
+  npu: ethos-u55-256
+  measured_on: silicon
+  device: alif-e8
+  scope: whole_call
+  clock_mhz: 400
+  cycles: {npu: null, cpu: null, call: 7735224}
+  ms: 19.338
+  calls: 10
+  input: input/dog.wav
+  memory_layout: full8
+- program: arm/npu/cp-mobile-asc_ethosu55-256.pte
+  program_sha256: 9552161bebfe7bd9912341b1138916f161f1a54488c2eca0fba4adfdfb0014dc
+  npu: ethos-u55-256
+  measured_on: silicon
+  device: alif-e8
+  scope: npu_only
+  clock_mhz: 400
+  cycles: {npu: 5140250, cpu: null, call: null}
+  ms: 12.851
+  calls: 9
+  placement: sram_staged
+  reference_check: {result: bit-exact, elements: 270, inputs: 9}
+- program: arm/npu/cp-mobile-asc_ethosu85.pte
+  program_sha256: 58bafa293365c1543641e3c56ef5cb22f7f9dd31af7cf8dab7f60c44e1237f3c
+  npu: ethos-u85-256
+  measured_on: silicon
+  device: alif-e8
+  scope: whole_call
+  clock_mhz: 400
+  cycles: {npu: null, cpu: null, call: 4646532}
+  ms: 11.616
+  calls: 10
+  input: input/dog.wav
+  memory_layout: full8
+- program: arm/npu/cp-mobile-asc_ethosu85.pte
+  program_sha256: 58bafa293365c1543641e3c56ef5cb22f7f9dd31af7cf8dab7f60c44e1237f3c
+  npu: ethos-u85-256
+  measured_on: silicon
+  device: alif-e8
+  scope: npu_only
+  clock_mhz: 400
+  cycles: {npu: 4832325, cpu: null, call: null}
+  ms: 12.081
+  calls: 9
+  placement: sram_staged
+  reference_check: {result: bit-exact, elements: 270, inputs: 9}
+accuracy:
+- id: balanced_window_fsd_test
+  metric: Per-window balanced accuracy
+  model: fp32
+  value: 0.5066
+  data: FSD50K eval-split CC0 / CC BY clips from uploaders not in training, one answer per energy-gated 1 s window every 0.5 s, recall averaged over the 30 classes
+  n: 39966
+  measured_on: host
+  source: measured
+  headline: true
+  baselines:
+  - {name: any constant answer, value: 0.0333, beats: true}
+- id: balanced_clip_fsd_test
+  metric: Per-clip balanced accuracy, mean softmax over the clip's windows
+  model: fp32
+  value: 0.6194
+  data: the same test clips, a clip's answer the argmax of the mean softmax over its windows; the firmware answers per window
+  n: 2188
+  measured_on: host
+  source: measured
+  headline: false
+  baselines:
+  - {name: any constant answer, value: 0.0333, beats: true}
+- id: top1_window_fsd_test
+  metric: Per-window top-1 accuracy
+  model: fp32
+  value: 0.4891
+  data: the same 39,966 windows; engine is 16% of them
+  n: 39966
+  measured_on: host
+  source: measured
+  headline: false
+  baselines:
+  - {name: always "engine", value: 0.1628, beats: true}
+- id: top5_window_fsd_test
+  metric: Per-window top-5 accuracy
+  model: fp32
+  value: 0.7933
+  data: the same 39,966 windows, correct when the true class is among the five highest scores
+  n: 39966
+  measured_on: host
+  source: measured
+  headline: false
+- id: top1_clip_fsd_test
+  metric: Per-clip top-1 accuracy
+  model: fp32
+  value: 0.5932
+  data: the same 2,188 clips
+  n: 2188
+  measured_on: host
+  source: measured
+  headline: false
+  baselines:
+  - {name: always "engine", value: 0.1321, beats: true}
+- id: wind_recall_fsd_test
+  metric: Wind recall per window, the weakest class
+  model: fp32
+  value: 0.0681
+  data: test-split wind clips (FSD50K label Wind, no other class), one answer per window
+  n: 955
+  measured_on: host
+  source: measured
+  headline: false
+- id: squeak_recall_fsd_test
+  metric: Squeak recall per window
+  model: fp32
+  value: 0.1431
+  data: test-split squeak clips (FSD50K label Squeak, no other class), one answer per window
+  n: 1523
+  measured_on: host
+  source: measured
+  headline: false
+- id: agree_window_u85_test
+  metric: Window agreement with fp32
+  unit: fraction
+  model: arm/npu/cp-mobile-asc_ethosu85.pte
+  value: 0.9378
+  data: FSD50K eval-split CC0 / CC BY clips from uploaders not in training, one answer per energy-gated 1 s window every 0.5 s
+  n: 39966
+  measured_on: host
+  source: measured
+  headline: false
+- id: balanced_window_u85_test
+  metric: Per-window balanced accuracy
+  model: arm/npu/cp-mobile-asc_ethosu85.pte
+  value: 0.5056
+  data: FSD50K eval-split CC0 / CC BY clips from uploaders not in training, one answer per energy-gated 1 s window every 0.5 s
+  n: 39966
+  measured_on: host
+  source: measured
+  headline: false
+  verdict: usable
+  vs_fp32: balanced_window_fsd_test

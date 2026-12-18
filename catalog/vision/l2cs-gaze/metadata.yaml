@@ -1,0 +1,60 @@
+format: 3
+id: vision/l2cs-gaze
+name: L2CS-Gaze
+headline: Gaze direction from a face crop, as pitch and yaw in degrees
+description: An L2CS-style depthwise-separable CNN regresses gaze pitch and yaw from a 224x224 face crop with two tanh heads.
+intended_use: Estimating gaze direction from a face crop, for evaluating gaze estimation on an embedded NPU.
+shows: The whole CNN runs on the Ethos-U85 from on-chip SRAM.
+domain: vision
+task: gaze-estimation
+architecture: cnn-dwsep
+framework: pytorch
+input:
+  type: image
+  shape: [1, 3, 224, 224]
+  channels: 3
+  description: RGB face crop resized to 224x224, ImageNet mean and std
+output:
+  type: regression
+  shape: [1, 2]
+  description: gaze pitch and yaw in degrees, each bounded to plus or minus 90
+  details:
+    order: [pitch_deg, yaw_deg]
+    units: deg
+post_processing: The Cortex-M55 resizes and normalizes the face crop, then reads the two angles from the output.
+quantization:
+  weights: fp32
+  scheme: ptq
+program_caveats:
+  l2cs-gaze_ethosu85.pte: Int8; its angles drift from fp32, and how far on real faces is not published.
+  l2cs-gaze_ethosu55-256.pte: Same int8 quantization as the Ethos-U85 program, which drifts from fp32.
+  l2cs-gaze_ethosu55-128.pte: Same int8 quantization as the Ethos-U85 program, which drifts from fp32.
+license:
+  spdx: MIT
+  url: https://opensource.org/licenses/MIT
+  tier: commercial
+attribution: {kind: developed}
+upstream:
+  source: trained
+  paper: https://arxiv.org/abs/2203.03339
+  weights: synthetic
+  weights_note: Trained and int8-calibrated here on procedurally drawn faces with known gaze; no photograph or Gaze360 weight is used.
+  training_corpora: []
+samples:
+- {filename: synth_gaze_p+00_y-45.png, label: Gaze left 45 deg (synthetic), default: true}
+- {filename: synth_gaze_p+00_y+45.png, label: Gaze right 45 deg (synthetic)}
+- {filename: synth_gaze_p-40_y+00.png, label: Gaze up 40 deg (synthetic)}
+- {filename: synth_gaze_p+40_y+00.png, label: Gaze down 40 deg (synthetic)}
+- {filename: synth_gaze_p+00_y+00.png, label: Gaze straight ahead (synthetic)}
+use_restrictions:
+- This model must not be used for attention, engagement, driver, worker or student monitoring.
+limitations:
+- Synthetic-trained; it has never seen a real face, and accuracy on real faces is not measured.
+- Needs a tight face crop; a whole frame shifts the answer by tens of degrees. Pair it with vision/yunet.
+- Accuracy is on renders from the training generator, whose held-out draw also gated the checkpoint.
+- Angles saturate toward plus or minus 90 degrees at the tanh heads.
+references:
+- "Abdelrahman et al., L2CS-Net: Fine-Grained Gaze Estimation in Unconstrained Environments, ICFSP 2023."
+related: []
+tags: [automotive, in-cabin, gaze, demo-trained]
+status: built

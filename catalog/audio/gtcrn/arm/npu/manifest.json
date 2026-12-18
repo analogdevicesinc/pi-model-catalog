@@ -1,0 +1,48 @@
+{
+  "model": "gtcrn",
+  "description": "ExecuTorch Arm Ethos-U85 lowering of gtcrn (PT2E): one 16 ms frame of the network with every temporal-conv cache and GRU state as program input and output, 16-bit symmetric activations and 8-bit per-channel weights. The program reads one flat (1, 18819) tensor, [|X|, Re X, Im X] of the current 512-point STFT frame followed by 18,048 state values, and returns one flat (1, 18562) tensor, the complex ratio mask (2 x 257) followed by the new state in the same layout; arm/pre_post.h holds the offsets. One delegated partition covers the whole graph; the only operators left on the Cortex-M55 are the input quantize and the output dequantize. npu_ops is the whole-graph delegated node count from ExecuTorch's delegation info; vela_within_partition is Vela's own operator count inside the partition.",
+  "quantization": {
+    "activations": "int16"
+  },
+  "vela": {
+    "accelerator": "ethos-u85-256",
+    "system_config": "Ethos_U85_SYS_Flash_High",
+    "memory_mode": "Sram_Only",
+    "npu_ops": 6800,
+    "delegated_subgraphs": 1,
+    "vela_within_partition": {
+      "npu_ops": 2577,
+      "cpu_ops": 0
+    },
+    "cpu_ops": 2,
+    "cpu_compute_ops": 0,
+    "cpu_compute_operators": [],
+    "partitions": 1
+  },
+  "sizes": {
+    "cmd_stream_bytes": 316944,
+    "weights_bytes": 295696,
+    "arena_bytes": 136416,
+    "runtime_bytes": 150064,
+    "sram_bytes": 899120,
+    "nvm_bytes": 612640
+  },
+  "input_shape": [
+    1,
+    18819
+  ],
+  "weights_digest": "sd1:44d4ef683d604b27d0de0dce3b4bb67c6f110f7d3d7a8980e19bff92be334a38",
+  "weights_digest_source": "state_dict",
+  "calibration": {
+    "source": "librispeech",
+    "n": 256,
+    "chain": "512-point sqrt-Hann STFT, hop 256 -> [|X|, Re X, Im X] -> packed IFM, state carried frame to frame from zero",
+    "note": "32 three-second mixtures, LibriSpeech train-clean-100 (CC BY 4.0) speech over FSD50K CC0 / CC BY train-bucket noise at SNR uniform(-5, 20) dB and speech level uniform(-40, -10) dBFS, 8 frames each with the caches and GRU states the streaming loop carries; no speaker or Freesound uploader from any validation or test set. 16-bit symmetric activations, 8-bit per-channel weights"
+  },
+  "toolchain": {
+    "executorch": "1.2.0",
+    "torch": "2.11.0",
+    "vela": "5.2.0"
+  },
+  "program_sha256": "fa5115e060668b3386e069c2f7fd2e0cfcebf4c4bd662117947e165fb90e3893"
+}

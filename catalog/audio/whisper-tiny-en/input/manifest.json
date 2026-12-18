@@ -1,0 +1,75 @@
+{
+ "rate": 16000,
+ "channels": 1,
+ "format": "PCM s16le",
+ "license": "LibriSpeech-derived clips: CC BY 4.0 (openslr.org/12); speech_clean_16k.wav: authored for this catalog",
+ "files": [
+  {
+   "name": "speech_clean_16k",
+   "file": "speech_clean_16k.wav",
+   "source": "synthesized for this catalog",
+   "bytes": 121546,
+   "sha256": "3cc7fda70e510c902012d3b72d9db3c0843976b7578e8893ffb14eefd2572909",
+   "seconds": 3.797,
+   "reference": "THE FORECAST CALLS FOR CLOUDY SKIES AND A CHANCE OF LIGHT RAIN BY MORNING"
+  },
+  {
+   "name": "clean_speech",
+   "file": "clean_speech.wav",
+   "source": "librispeech dev-clean 1272-135031-0011",
+   "bytes": 101804,
+   "sha256": "1d1bb5290bd1d2735d64ce1801dad9df4fe5554f3715cacb0e9f85ee93c62bf9",
+   "seconds": 3.18,
+   "reference": "NOT EXACTLY RETURNED KALIKO"
+  },
+  {
+   "name": "noisy_cafe",
+   "file": "noisy_cafe.wav",
+   "source": "clean_speech.wav with cafe babble at +5 dB SNR",
+   "bytes": 101804,
+   "sha256": "c7c7beeb0023adb4f238bcd6d2dbc326743fc10ff8bb0660e6d3d60f1c4958d7",
+   "seconds": 3.18,
+   "reference": "NOT EXACTLY RETURNED KALIKO"
+  },
+  {
+   "name": "phone_quality",
+   "file": "phone_quality.wav",
+   "source": "clean_speech.wav band-limited to 8 kHz narrowband",
+   "bytes": 101804,
+   "sha256": "622bbba691232054c1784f3273cacb694c90c00079d518aa054e3ef63f20c0c4",
+   "seconds": 3.18,
+   "reference": "NOT EXACTLY RETURNED KALIKO"
+  },
+  {
+   "name": "accented_speech",
+   "file": "accented_speech.wav",
+   "source": "clean_speech.wav time-stretched and slightly pitch-shifted",
+   "bytes": 128044,
+   "sha256": "73da23c110ffab0d47a3408743afd16ab573782d021171466515009b6232a0f6",
+   "seconds": 4.0,
+   "reference": "NOT EXACTLY RETURNED KALIKO"
+  },
+  {
+   "name": "librispeech_1089",
+   "file": "librispeech_1089.wav",
+   "corpus": "librispeech test-clean",
+   "source": "1089-134686-0000 to 1089-134686-0008, concatenated in order",
+   "bytes": 960078,
+   "sha256": "fc2337ca2db3342cddaecbae447beeb1be913f090b3179562442b352509990cc",
+   "reference": "HE HOPED THERE WOULD BE STEW FOR DINNER TURNIPS AND CARROTS AND BRUISED POTATOES AND FAT MUTTON PIECES TO BE LADLED OUT IN THICK PEPPERED FLOUR FATTENED SAUCE STUFF IT INTO YOU HIS BELLY COUNSELLED HIM AFTER EARLY NIGHTFALL THE YELLOW LAMPS WOULD LIGHT UP HERE AND THERE THE SQUALID QUARTER OF THE BROTHELS HELLO BERTIE ANY GOOD IN YOUR MIND NUMBER TEN FRESH NELLY IS WAITING ON YOU GOOD NIGHT HUSBAND",
+   "reference_end_s": 28.23,
+   "reference_source": "1089-134686-0000 to 1089-134686-0004, the utterances that end inside the clip (0 to 28.23 s); the clip then runs 1.77 s into 1089-134686-0005, whose words the reference leaves out"
+  },
+  {
+   "name": "librispeech_2830",
+   "file": "librispeech_2830.wav",
+   "corpus": "librispeech test-clean",
+   "source": "2830-3980-0000 to 2830-3980-0008, concatenated in order",
+   "bytes": 960078,
+   "sha256": "d45789f245cbe66f26f4beab047d574fca5e870cb462c41f42307d35c24ef948",
+   "reference": "IN EVERY WAY THEY SOUGHT TO UNDERMINE THE AUTHORITY OF SAINT PAUL THEY SAID TO THE GALATIANS YOU HAVE NO RIGHT TO THINK HIGHLY OF PAUL HE WAS THE LAST TO TURN TO CHRIST PAUL CAME LATER AND IS BENEATH US INDEED HE PERSECUTED THE CHURCH OF CHRIST FOR A LONG TIME DO YOU SUPPOSE THAT GOD FOR THE SAKE OF A FEW LUTHERAN HERETICS WOULD DISOWN HIS ENTIRE CHURCH AGAINST THESE BOASTING FALSE APOSTLES PAUL BOLDLY DEFENDS HIS APOSTOLIC AUTHORITY AND MINISTRY",
+   "reference_end_s": 28.85,
+   "reference_source": "2830-3980-0000 to 2830-3980-0006, the utterances that end inside the clip (0 to 28.85 s); the clip then runs 1.15 s into 2830-3980-0007, whose words the reference leaves out"
+  }
+ ]
+}

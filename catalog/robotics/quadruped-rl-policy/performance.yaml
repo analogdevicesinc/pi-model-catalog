@@ -1,0 +1,140 @@
+# Generated. Edit metadata.yaml, not this file.
+format: 3
+latency:
+- program: arm/npu/quadruped-rl-policy_ethosu55-128.pte
+  program_sha256: a99415333052f5558f1e74b08b4040103e9ca587a35c9fe22fc014eaddecbb7b
+  npu: ethos-u55-128
+  measured_on: fvp
+  device: corstone-fvp
+  scope: whole_call
+  clock_mhz: 160
+  cycles: {npu: 13535, cpu: 8042, call: null}
+  ms: 0.135
+- program: arm/npu/quadruped-rl-policy_ethosu55-256.pte
+  program_sha256: ade21a14b78eb620669fe9ff640e34ed442d5cabdb621aedadb31455c57a5d31
+  npu: ethos-u55-256
+  measured_on: silicon
+  device: alif-e8
+  scope: whole_call
+  clock_mhz: 400
+  cycles: {npu: null, cpu: null, call: 40215}
+  ms: 0.101
+  calls: 10
+  input: input/observations.npy
+  memory_layout: zoneAB
+- program: arm/npu/quadruped-rl-policy_ethosu55-256.pte
+  program_sha256: ade21a14b78eb620669fe9ff640e34ed442d5cabdb621aedadb31455c57a5d31
+  npu: ethos-u55-256
+  measured_on: silicon
+  device: alif-e8
+  scope: npu_only
+  clock_mhz: 400
+  cycles: {npu: 3720, cpu: null, call: null}
+  ms: 0.009
+  calls: 32
+  placement: sram_staged
+  reference_check: {result: bit-exact, elements: 256, inputs: 32}
+- program: arm/npu/quadruped-rl-policy_ethosu85.pte
+  program_sha256: 1640c2d976ab3a2fd4f490d1fe61c4f7c0cec37ac749d272f4923a5d8601441a
+  npu: ethos-u85-256
+  measured_on: silicon
+  device: alif-e8
+  scope: whole_call
+  clock_mhz: 400
+  cycles: {npu: null, cpu: null, call: 28129}
+  ms: 0.07
+  calls: 10
+  input: input/observations.npy
+  memory_layout: zoneAB
+- program: arm/npu/quadruped-rl-policy_ethosu85.pte
+  program_sha256: 1640c2d976ab3a2fd4f490d1fe61c4f7c0cec37ac749d272f4923a5d8601441a
+  npu: ethos-u85-256
+  measured_on: silicon
+  device: alif-e8
+  scope: npu_only
+  clock_mhz: 400
+  cycles: {npu: 2360, cpu: null, call: null}
+  ms: 0.006
+  calls: 32
+  placement: sram_staged
+  reference_check: {result: bit-exact, elements: 256, inputs: 32}
+accuracy:
+- id: int8_direction_agreement
+  metric: Direction agreement with fp32
+  model: weights/quadruped-rl-policy_int8.onnx
+  value: 0.9980
+  data: both bundled MuJoCo Ant rollouts, 128 steps of 8 joint commands
+  n: 1024
+  measured_on: host
+  source: measured
+  headline: true
+  baselines:
+  - {name: per-joint mean command, value: 0.6416, beats: true}
+- id: int8_vs_fp32_max_abs_settled
+  metric: Max abs action error vs fp32
+  unit: action units (actuator range is [-1, 1])
+  model: weights/quadruped-rl-policy_int8.onnx
+  value: 0.0222
+  data: bundled warm-up MuJoCo Ant rollout, 64 steps
+  n: 64
+  measured_on: host
+  source: measured
+  headline: false
+- id: int8_mse_against_reference
+  metric: Squared action error vs fp32
+  model: weights/quadruped-rl-policy_int8.onnx
+  value: 0.000097
+  data: both bundled MuJoCo Ant rollouts, 128 steps of 8 joint commands
+  n: 1024
+  measured_on: host
+  source: measured
+  headline: false
+- id: int8_vs_fp32_max_abs_reset
+  metric: Max abs action error vs fp32
+  unit: action units (actuator range is [-1, 1])
+  model: weights/quadruped-rl-policy_int8.onnx
+  value: 0.0463
+  data: bundled reset-transient MuJoCo Ant rollout, 64 steps
+  n: 64
+  measured_on: host
+  source: measured
+  headline: false
+- id: program_int8_vs_fp32_mean_abs
+  metric: Mean abs action error vs fp32
+  unit: action units (actuator range is [-1, 1])
+  model: arm/npu/quadruped-rl-policy_ethosu85.pte
+  value: 0.0132
+  data: both bundled MuJoCo Ant rollouts, 128 steps of 8 joint commands, one observation per call
+  n: 1024
+  measured_on: host
+  source: measured
+  headline: false
+- id: program_int8_vs_fp32_max_abs
+  metric: Max abs action error vs fp32
+  unit: action units (actuator range is [-1, 1])
+  model: arm/npu/quadruped-rl-policy_ethosu85.pte
+  value: 0.0834
+  data: both bundled MuJoCo Ant rollouts, 128 steps of 8 joint commands, one observation per call
+  n: 1024
+  measured_on: host
+  source: measured
+  headline: false
+- id: program_int8_direction_agreement
+  metric: Direction agreement with fp32
+  model: arm/npu/quadruped-rl-policy_ethosu85.pte
+  value: 0.9941
+  data: both bundled MuJoCo Ant rollouts, 128 steps of 8 joint commands, one observation per call
+  n: 1024
+  measured_on: host
+  source: measured
+  headline: false
+- id: int8_vs_fp32_mean_abs
+  metric: Mean abs action error vs fp32
+  unit: action units (actuator range is [-1, 1])
+  model: weights/quadruped-rl-policy_int8.onnx
+  value: 0.0055
+  data: bundled warm-up MuJoCo Ant rollout, 64 steps
+  n: 64
+  measured_on: host
+  source: measured
+  headline: false

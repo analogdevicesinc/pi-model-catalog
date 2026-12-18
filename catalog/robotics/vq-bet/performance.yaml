@@ -1,0 +1,174 @@
+# Generated. Edit metadata.yaml, not this file.
+format: 3
+latency:
+- program: arm/npu/vq-bet_ethosu55-256.pte
+  program_sha256: 1a712ee8bd29eefd469b43d1a123a72e82c998e31d6a71409c1f0eb3401bbbb0
+  npu: ethos-u55-256
+  measured_on: silicon
+  device: alif-e8
+  scope: whole_call
+  clock_mhz: 400
+  cycles: {npu: null, cpu: null, call: 6981830}
+  ms: 17.455
+  calls: 10
+  input: input/pick_block.npz
+  memory_layout: zoneAB
+- program: arm/npu/vq-bet_ethosu55-256.pte
+  program_sha256: 1a712ee8bd29eefd469b43d1a123a72e82c998e31d6a71409c1f0eb3401bbbb0
+  npu: ethos-u55-256
+  measured_on: silicon
+  device: alif-e8
+  scope: npu_only
+  clock_mhz: 400
+  cycles: {npu: 2599546, cpu: null, call: null}
+  ms: 6.499
+  calls: 1
+  placement: sram_staged
+  reference_check: {result: weak, elements: 19864, inputs: 1}
+- program: arm/npu/vq-bet_ethosu85.pte
+  program_sha256: 66ab27cb5cc76b219ffb70e3f67783f1023e36a4c4f89bab99b701013ec1bbdc
+  npu: ethos-u85-256
+  measured_on: silicon
+  device: alif-e8
+  scope: whole_call
+  clock_mhz: 400
+  cycles: {npu: null, cpu: null, call: 1637928}
+  ms: 4.095
+  calls: 10
+  input: input/pick_block.npz
+  memory_layout: zoneAB
+- program: arm/npu/vq-bet_ethosu85.pte
+  program_sha256: 66ab27cb5cc76b219ffb70e3f67783f1023e36a4c4f89bab99b701013ec1bbdc
+  npu: ethos-u85-256
+  measured_on: silicon
+  device: alif-e8
+  scope: npu_only
+  clock_mhz: 400
+  cycles: {npu: 408336, cpu: null, call: null}
+  ms: 1.021
+  calls: 1
+  placement: sram_staged
+  reference_check: {result: weak, elements: 2168, inputs: 1}
+accuracy:
+- id: within_tolerance_rate
+  metric: Action components within 5% of range
+  model: fp32
+  value: 0.7799
+  data: 1,536 held-out windows from the training generator, 86,016 action components
+  n: 86016
+  measured_on: host
+  source: measured
+  headline: true
+  baselines:
+  - {name: per-component mean action, value: 0.4755, beats: true}
+- id: transformer_mse
+  metric: Action MSE
+  model: fp32
+  value: 0.0000102
+  data: 1,536 held-out windows from the training generator
+  n: 1536
+  measured_on: host
+  source: measured
+  headline: true
+  baselines:
+  - {name: mean action, value: 0.0158442, beats: true}
+  - {name: zero action, value: 0.0518535, beats: true}
+- id: vq_recon_mse
+  metric: VQ-VAE reconstruction MSE
+  model: fp32
+  value: 0.00000074
+  data: 1,536 held-out windows from the training generator
+  n: 1536
+  measured_on: host
+  source: measured
+  headline: false
+  baselines:
+  - {name: first codebook alone, value: 0.00000167, beats: true}
+- id: codes_cb1
+  metric: Codes used, first codebook (of 128)
+  model: fp32
+  value: 128
+  data: 1,536 held-out windows from the training generator
+  n: 1536
+  measured_on: host
+  source: measured
+  headline: false
+- id: codes_cb2
+  metric: Codes used, residual codebook (of 128)
+  model: fp32
+  value: 123
+  data: 1,536 held-out windows from the training generator
+  n: 1536
+  measured_on: host
+  source: measured
+  headline: false
+- id: scenario_mse_pick_block
+  metric: Action MSE
+  model: fp32
+  value: 0.00004761
+  data: bundled pick_block demonstration, 64 steps
+  n: 64
+  measured_on: host
+  source: measured
+  headline: false
+  baselines:
+  - {name: mean action, value: 0.03147447, beats: true}
+  - {name: zero action, value: 0.08452878, beats: true}
+- id: scenario_mse_push_block
+  metric: Action MSE
+  model: fp32
+  value: 0.0000029
+  data: bundled push_block demonstration, 64 steps
+  n: 64
+  measured_on: host
+  source: measured
+  headline: false
+  baselines:
+  - {name: mean action, value: 2.102e-05, beats: true}
+  - {name: zero action, value: 0.03573842, beats: true}
+- id: scenario_mse_stack
+  metric: Action MSE
+  model: fp32
+  value: 0.00000309
+  data: bundled stack demonstration, 64 steps
+  n: 64
+  measured_on: host
+  source: measured
+  headline: false
+  baselines:
+  - {name: mean action, value: 0.03111996, beats: true}
+  - {name: zero action, value: 0.06045786, beats: true}
+- id: scenario_mse_free_motion
+  metric: Action MSE
+  model: fp32
+  value: 0.00000171
+  data: bundled free_motion demonstration, 64 steps
+  n: 64
+  measured_on: host
+  source: measured
+  headline: false
+  baselines:
+  - {name: mean action, value: 0.00017472, beats: true}
+  - {name: zero action, value: 0.03589103, beats: true}
+- id: int8_within_tolerance_rate
+  metric: Action components within 5% of range
+  model: arm/npu/vq-bet_ethosu85.pte
+  value: 0.7190
+  data: 1,536 held-out windows from the training generator, program run on the Arm Corstone simulator
+  n: 86016
+  measured_on: fvp
+  source: measured
+  headline: true
+  verdict: usable
+  vs_fp32: within_tolerance_rate
+- id: int8_transformer_mse
+  metric: Action MSE
+  model: arm/npu/vq-bet_ethosu85.pte
+  value: 0.0001758
+  data: 1,536 held-out windows from the training generator, program run on the Arm Corstone simulator
+  n: 1536
+  measured_on: fvp
+  source: measured
+  headline: false
+  verdict: usable
+  vs_fp32: transformer_mse

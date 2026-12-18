@@ -1,0 +1,74 @@
+MIT License
+
+Copyright (c) 2026 Analog Devices, Inc.
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+
+
+Scope
+-----
+
+The MIT grant above covers everything in this directory, the trained weights
+and the programs built from them included, except the files named under
+"Other licences" below.
+
+
+Training data
+-------------
+
+The weights and the int8 calibration were fitted on these corpora, each CC0
+1.0, public domain, CC BY 3.0 or CC BY 4.0. None of them adds a term beyond
+attribution.
+
+- FSD50K: E. Fonseca, X. Favory, J. Pons, F. Font and X. Serra, IEEE/ACM
+  TASLP 30, 2022. https://zenodo.org/records/4060432. Only clips whose own
+  licence is CC0 1.0 or CC BY 3.0 were used, and none labelled speech, music,
+  singing or human voice. The Freesound users and sound ids of every CC BY
+  clip used are listed in NOTICE.
+- MUSAN noise: D. Snyder, G. Chen and D. Povey, arXiv:1510.08484, 2015.
+  https://www.openslr.org/17. Only the noise/free-sound files (public domain)
+  and the noise/sound-bible files (CC BY 3.0) that directory's LICENSE file
+  lists. The SoundBible recordists of the CC BY recordings are credited in
+  NOTICE.
+- Speech Commands v2, _background_noise_ recordings: P. Warden, 2018,
+  arXiv:1804.03209, CC BY 4.0.
+
+The weights are a model fitted on this data, not a copy of it; no recording
+from these corpora is redistributed here.
+
+
+Evaluation data
+---------------
+
+- BUT ReverbDB: I. Szoke, M. Skacel, L. Mosner, J. Paliesek and J. Cernocky,
+  "Building and Evaluation of a Real Room Impulse Response Dataset", IEEE
+  JSTSP 13(4), 2019. https://speech.fit.vut.cz/software/but-speech-fit-reverb-database,
+  CC BY 4.0. Its room-noise recordings score the cross-corpus figure; nothing
+  from it is trained on or redistributed here.
+
+
+Other licences
+--------------
+
+- input/: the five clips are generated and carry the MIT licence above, as
+  input/README.md states.
+- arm/prebuilt/: the DK-E8 image also contains the ExecuTorch runtime, Arm
+  and Alif sources under their own licences, listed in boards/alif-e8/NOTICE
+  at the repository root, which must accompany any redistribution of the
+  image.

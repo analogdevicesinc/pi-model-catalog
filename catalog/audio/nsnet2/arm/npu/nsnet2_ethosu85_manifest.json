@@ -1,0 +1,44 @@
+{
+  "model": "nsnet2",
+  "description": "ExecuTorch ARM Ethos-U85 whole-graph lowering of nsnet2 (PT2E int8).",
+  "vela": {
+    "accelerator": "ethos-u85-256",
+    "system_config": "Ethos_U85_SYS_Flash_High",
+    "memory_mode": "Sram_Only",
+    "npu_ops": 25,
+    "cpu_ops": 2,
+    "cpu_compute_ops": 0,
+    "cpu_compute_operators": [],
+    "partitions": 1
+  },
+  "sizes": {
+    "cmd_stream_bytes": 3740,
+    "weights_bytes": 2167744,
+    "arena_bytes": 5472,
+    "runtime_bytes": 7029,
+    "sram_bytes": 2183985,
+    "nvm_bytes": 2171484
+  },
+  "input_shape": [
+    1,
+    1057
+  ],
+  "quantization": {
+    "activations": "int8"
+  },
+  "resolved_via": "fn:_load_model",
+  "weights_digest": "sd1:a8e5f8b760c99c675e50a5f603d2fcfe7458bc30ccf2e6447fbfd04780906bc0",
+  "weights_digest_source": "state_dict",
+  "calibration": {
+    "source": "librispeech",
+    "chain": "python/stft.py |X| -> packed IFM, state carried frame to frame from zero",
+    "n": 256,
+    "note": "16 two-second training mixtures, LibriSpeech train-clean-100 (CC BY 4.0) speech over FSD50K CC0 / CC BY train-bucket noise at SNR uniform(-5, 20) dB and speech level uniform(-40, -15) dBFS, 16 frames each with the GRU states the streaming loop carries; no speaker or Freesound uploader from any validation or test set"
+  },
+  "toolchain": {
+    "executorch": "1.2.0",
+    "torch": "2.11.0",
+    "vela": "5.2.0"
+  },
+  "program_sha256": "cb95e391e5310364b9a3f266b4ac20d292aef33de85551ae5bec46ee8cbb17da"
+}

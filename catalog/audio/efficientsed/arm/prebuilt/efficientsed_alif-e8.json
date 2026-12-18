@@ -1,0 +1,128 @@
+{
+  "contract": 2,
+  "entry": "audio/efficientsed",
+  "image": "efficientsed_alif-e8.elf",
+  "image_sha256": "9020367d712c36a579973c0967a6d9d98dcefd98b101ab06e4519981e19a7f7a",
+  "pte": "arm/npu/efficientsed_ethosu85.pte",
+  "pte_sha256": "7411121927dc7a73f4f146b9450c580975b0e48727ab9c9bbfb2872eb5eb2b00",
+  "pte_bytes": 1290704,
+  "npu": "u85",
+  "target": {
+    "board": "Alif DK-E8",
+    "core": "Cortex-M55 HP",
+    "npu": "Ethos-U85-256",
+    "jlink_device": "AE822FA0E5597LS0_M55_HP"
+  },
+  "memory_map": "full8",
+  "needs_sram1": true,
+  "memory": {
+    "map": "full8",
+    "mailbox": 536870912,
+    "pte": 2684354560,
+    "input_start": 34705408,
+    "input_end": 39845888,
+    "zone_b_start": 34705408,
+    "zone_b_end": 41943040,
+    "stack_top": 537919488,
+    "bulk_bytes": 969536,
+    "method_pool": 1007616,
+    "temp_pool": 6148096,
+    "output_cap": 65536,
+    "output_reserve": 65536,
+    "stage": 537100096,
+    "psram_input": 2685648896,
+    "landing": 39845888
+  },
+  "sections": {
+    ".vectors": {
+      "size": 1984,
+      "addr": 0
+    },
+    ".text": {
+      "size": 84776,
+      "addr": 1984
+    },
+    ".rodata": {
+      "size": 176904,
+      "addr": 536875008
+    },
+    ".ARM.exidx": {
+      "size": 8,
+      "addr": 537051912
+    },
+    ".data": {
+      "size": 512,
+      "addr": 537051920
+    },
+    ".bss": {
+      "size": 72272,
+      "addr": 537052448
+    },
+    ".e8_bulk": {
+      "size": 969152,
+      "addr": 33558912
+    },
+    ".heap": {
+      "size": 65536,
+      "addr": 537124720
+    },
+    ".stack": {
+      "size": 131072,
+      "addr": 537788416
+    },
+    ".e8_bulk_ro": {
+      "size": 384,
+      "addr": 33558528
+    }
+  },
+  "program": {
+    "planned_bytes": 991504,
+    "scratch_bytes": 6144000,
+    "ethosu_delegates": 1,
+    "cpu_operators": []
+  },
+  "run": {
+    "input_kind": "pcm16",
+    "sample_rate": 16000,
+    "default_input": "input/scene_speech_alarm_music.wav",
+    "timeout_s": 120,
+    "output_bytes": 65536
+  },
+  "defines": {
+    "E8FW_AUDIO_TAIL": "160160u"
+  },
+  "cmake_defines": {},
+  "cmake_vars": {},
+  "bulk_sources": [
+    "app.c"
+  ],
+  "psram": [
+    {
+      "file": "arm/npu/efficientsed_ethosu85.pte",
+      "offset": 0,
+      "bytes": 1290704,
+      "sha256": "7411121927dc7a73f4f146b9450c580975b0e48727ab9c9bbfb2872eb5eb2b00",
+      "crc32": "0x1255274d"
+    }
+  ],
+  "pte_in_psram": true,
+  "input_in_psram": true,
+  "sources": {
+    "arm/app.c": "0c2e9aefc46ec7132baa0d3240d5d33e0e0a0f08e3a2174c6ac36a65a96f0532",
+    "arm/pre_post.c": "6aedf3d74e17a2710bb98d8aac5725e59915645436b1766dd4a2379cf1919a15",
+    "arm/labels.c": "dabbdd95c81617c7278d1cba6827a3a38bd80de54d267f1758c973fddc169d75",
+    "arm/efficientsed_mel.c": "ea417beb1985368aa5a7256705630646163df2d69bbb085f6e23c4514114b332",
+    "arm/audio_pipelines/audio_stft.c": "3746cc24015f33a487f0214a30a4b2e09b9d7041bc06ca11ad1bd4f2526e2de7",
+    "arm/audio_pipelines/audio_mel.c": "4152afb9162ee19e65e46985d71e0e7511b59c7ff081175d1b746489239f2549"
+  },
+  "build_inputs_sha256": "67b99b42986ae34552af8ce294ba0b1aa288a8ebe4827b85b47566581ff5dc10",
+  "tools": {
+    "gcc": "arm-none-eabi-gcc 14.2.1 (Arm GNU Toolchain 14.2.rel1)",
+    "executorch_version": "1.4.0a0",
+    "executorch_commit": "45fe55c49c70a5fc741833eeb99fb023ffb4646f",
+    "ethos_u_driver_commit": "03567073fe2b9802c0bd73f9534da6f8a03924d1",
+    "cmsis": "ARM::CMSIS 6.3.0",
+    "dfp": "AlifSemiconductor::Ensemble 2.1.0",
+    "flatc": "flatc version 24.3.25"
+  }
+}

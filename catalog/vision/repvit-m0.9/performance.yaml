@@ -1,0 +1,114 @@
+# Generated. Edit metadata.yaml, not this file.
+format: 3
+latency:
+- program: arm/npu/repvit-m0.9_ethosu55-128.pte
+  program_sha256: e77040b14789256a60f8f28a2120a705f661894e67a4d7f884ef3cff5060f191
+  npu: ethos-u55-128
+  measured_on: fvp
+  device: corstone-fvp
+  scope: whole_call
+  clock_mhz: 160
+  cycles: {npu: 13881594, cpu: 6055914, call: null}
+  ms: 124.609
+- program: arm/npu/repvit-m0.9_ethosu55-256.pte
+  program_sha256: a05faecf3785cf2b69cf76a965e64786683f6c6b249b32f7d5431b57b5c252a1
+  npu: ethos-u55-256
+  measured_on: silicon
+  device: alif-e8
+  scope: whole_call
+  clock_mhz: 400
+  cycles: {npu: null, cpu: null, call: 25030557}
+  ms: 62.576
+  calls: 10
+  input: input/alif-e8/golden-retriever-small.jpg
+  memory_layout: full8
+- program: arm/npu/repvit-m0.9_ethosu85.pte
+  program_sha256: 892498664f4c5b87c3b99067b1804abed6015b17515351d729d20742100cb9c3
+  npu: ethos-u85-256
+  measured_on: silicon
+  device: alif-e8
+  scope: whole_call
+  clock_mhz: 400
+  cycles: {npu: null, cpu: null, call: 5360661}
+  ms: 13.402
+  calls: 10
+  input: input/alif-e8/golden-retriever-small.jpg
+  memory_layout: full8
+- program: arm/npu/repvit-m0.9_ethosu85.pte
+  program_sha256: 892498664f4c5b87c3b99067b1804abed6015b17515351d729d20742100cb9c3
+  npu: ethos-u85-256
+  measured_on: silicon
+  device: alif-e8
+  scope: npu_only
+  clock_mhz: 400
+  cycles: {npu: 4105300, cpu: null, call: null}
+  ms: 10.263
+  calls: 4
+  placement: sram_staged
+  reference_check: {result: bit-exact, elements: 4000, inputs: 4}
+accuracy:
+- id: coco_family_top1
+  metric: Top-1 family match
+  model: fp32
+  value: 0.7641
+  data: 551 single-subject COCO val2017 photos scored over 26 coarse families, not ImageNet top-1
+  n: 551
+  measured_on: host
+  source: measured
+  headline: true
+  baselines:
+  - {name: one fixed class, value: 0.1452, beats: true}
+  - {name: random initialisation, value: 0.0, beats: true}
+- id: coco_family_top5
+  metric: Top-5 family match
+  model: fp32
+  value: 0.9292
+  data: 551 single-subject COCO val2017 photos scored over 26 coarse families, not ImageNet top-5
+  n: 551
+  measured_on: host
+  source: measured
+  headline: false
+- id: top1_family_accuracy
+  metric: Top-1 family match
+  model: fp32
+  value: 1.0
+  data: the 2 bundled photographs in input/, scored by family
+  n: 2
+  measured_on: host
+  source: measured
+  headline: false
+  baselines:
+  - {name: one fixed family, value: 0.5, beats: true}
+  - {name: random initialisation, value: 0.0, beats: true}
+- id: top1_upstream
+  metric: Top-1 accuracy
+  unit: percent
+  model: fp32
+  value: 78.652
+  data: ImageNet-1K validation, all 50,000 images, as timm reports it
+  n: 50000
+  measured_on: host
+  source: upstream
+  headline: false
+- id: top5_upstream
+  metric: Top-5 accuracy
+  unit: percent
+  model: fp32
+  value: 94.114
+  data: ImageNet-1K validation, all 50,000 images, as timm reports it
+  n: 50000
+  measured_on: host
+  source: upstream
+  headline: false
+- id: top1_agreement_u85
+  metric: Top-1 agreement with fp32
+  model: arm/npu/repvit-m0.9_ethosu85.pte
+  value: 0.6564
+  data: 2,503 Open Images V7 test photos outside calibration, host-side int8 graph
+  n: 2503
+  measured_on: host
+  source: measured
+  headline: true
+  verdict: degraded
+  baselines:
+  - {name: fp32's most common class, value: 0.0224, beats: true}

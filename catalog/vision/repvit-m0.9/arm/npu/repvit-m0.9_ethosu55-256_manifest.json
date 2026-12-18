@@ -1,0 +1,50 @@
+{
+  "model": "repvit-m0.9",
+  "description": "ExecuTorch ARM Ethos-U55 whole-graph lowering of repvit-m0.9 (PT2E int8), compiled for the 256-MAC configuration.",
+  "vela": {
+    "accelerator": "ethos-u55-256",
+    "system_config": "Ethos_U55_High_End_Embedded",
+    "memory_mode": "Shared_Sram",
+    "npu_ops": 824,
+    "vela_within_partition": {
+      "npu_ops": 153,
+      "cpu_ops": 0
+    },
+    "cpu_ops": 2,
+    "cpu_compute_ops": 0,
+    "cpu_compute_operators": [],
+    "partitions": 1
+  },
+  "sizes": {
+    "cmd_stream_bytes": 33796,
+    "weights_bytes": 4879840,
+    "arena_bytes": 606928,
+    "runtime_bytes": 753313,
+    "sram_bytes": 6273877,
+    "nvm_bytes": 4913636
+  },
+  "input_shape": [
+    1,
+    3,
+    224,
+    224
+  ],
+  "quantization": {
+    "activations": "int8"
+  },
+  "resolved_via": "fn:load_model",
+  "weights_digest": "sd1:fcd6f801abaddd086ab59f281dc57a5663c576ca32feb1cdb151674c5b59797a",
+  "weights_digest_source": "state_dict",
+  "calibration": {
+    "source": "open_images_v7",
+    "chain": "demo.preprocess(path, model)",
+    "n": 210,
+    "note": "210 photographs read through python/demo.py::preprocess with this model's data configuration: 200 Open Images V7 training-subset photographs (CC BY 2.0, one per Flickr author, credited in NOTICE), and ten Pexels animal, food, landscape and car photographs; disjoint by image and by author from every photograph the int8 programs are scored on; each activation range spans percentiles 0.05 to 99.95 of its calibration histogram"
+  },
+  "toolchain": {
+    "executorch": "1.2.0",
+    "torch": "2.11.0",
+    "vela": "5.2.0"
+  },
+  "program_sha256": "a05faecf3785cf2b69cf76a965e64786683f6c6b249b32f7d5431b57b5c252a1"
+}

@@ -1,0 +1,61 @@
+format: 3
+id: vision/squeezenet-1.1
+name: SqueezeNet 1.1
+headline: 1000-class ImageNet image classification with a fire-module CNN
+description: The torchvision SqueezeNet 1.1 checkpoint, unmodified, scores one 224x224 photograph per call with squeeze-and-expand fire modules.
+intended_use: General image classification of a photograph into 1,000 object categories, with a very small network.
+shows: The whole classifier runs on the Ethos-U85 from on-chip SRAM, and whole on each Ethos-U55 with the same int8 arithmetic.
+domain: vision
+task: classification
+architecture: cnn
+framework: pytorch
+input:
+  type: image
+  shape: [1, 3, 224, 224]
+  mean: [0.485, 0.456, 0.406]
+  std: [0.229, 0.224, 0.225]
+  layout: rgb-chw
+  features:
+    resize_short_side: 256
+  description: RGB, short side resized to 256, centre-cropped to 224x224, ImageNet mean and std
+output:
+  type: class-score
+  classes: 1000
+  description: 1000 ImageNet-1K logits; softmax gives the class probabilities
+post_processing: The Cortex-M55 resizes, crops and normalizes the frame, then runs softmax and a top-3.
+quantization:
+  weights: fp32
+  scheme: ptq
+  calibration: corpus
+license:
+  spdx: LicenseRef-ADI-BSD3-NCRE
+  url: https://opensource.org/licenses/BSD-3-Clause
+  tier: research
+  note: Non-commercial research and educational use only.
+upstream:
+  source: https://github.com/pytorch/vision
+  paper: https://arxiv.org/abs/1602.07360
+  weights: upstream-pretrained
+  weights_note: torchvision 0.26.0 SqueezeNet1_1_Weights.IMAGENET1K_V1, unmodified.
+  training_corpora:
+  - {corpus: imagenet, reached: upstream}
+  - {corpus: open_images_v7, reached: calibration}
+samples:
+- {filename: golden-retriever.jpg, label: Golden retriever, default: true}
+- {filename: burger-fries.jpg, label: "Plate of grilled meat and fries"}
+- {filename: elephant.jpg, label: Elephant}
+- {filename: ginger-cat.jpg, label: Ginger cat}
+- {filename: mountain.jpg, label: Mountain landscape}
+- {filename: puppy.jpg, label: Puppy}
+- {filename: sports-car.jpg, label: Sports car}
+- {filename: sushi.jpg, label: Sushi platter}
+- {filename: tabby-cat.jpg, label: Tabby cat (closeup)}
+- {filename: zebra.jpg, label: Zebra}
+limitations:
+- Accuracy here is family-level on the 10 bundled photos; ImageNet top-1 is torchvision's own figure.
+- Int8 is scored as agreement with fp32, not as accuracy on labelled data.
+- Composed meals are misread; grilled meat and fries comes out as crayfish, sushi as a compass.
+- Natural photographs only; other domains need fine-tuning.
+related: []
+tags: [classification, imagenet, edge]
+status: built

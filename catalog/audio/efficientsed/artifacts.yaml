@@ -1,0 +1,59 @@
+# Generated. Edit metadata.yaml, not this file.
+format: 3
+model:
+  params: 865113
+  macs: 293837808
+  act_peak_mb: 3.418
+programs:
+- file: arm/npu/efficientsed_ethosu85.pte
+  sha256: 7411121927dc7a73f4f146b9450c580975b0e48727ab9c9bbfb2872eb5eb2b00
+  bytes: 1290704
+  npu: ethos-u85-256
+  clock_mhz: 400
+  quant: a16w8-sym-per-channel
+  input_shape:
+  - 1
+  - 1
+  - 128
+  - 1000
+  build_default: true
+  graph:
+    partitions: 1
+    npu_ops: 1184
+    cpu_ops: 2
+    cpu_compute_ops: 0
+    cpu_operators: []
+  memory:
+    mode: Shared_Sram
+    arena: 6144000
+    method: 992173
+    weights: 1181680
+    cmd_stream: 106500
+  fit:
+    verdict: 'yes'
+    placement: fits_shared_sram
+    on_chip_kb: 6969
+    external_ram: false
+  calibration:
+    source: corpus
+    n: 96
+  toolchain:
+    executorch: 1.2.0
+    vela: 5.2.0
+board_images:
+- board: alif-e8
+  image: arm/prebuilt/efficientsed_alif-e8.elf
+  sha256: 9020367d712c36a579973c0967a6d9d98dcefd98b101ab06e4519981e19a7f7a
+  program: arm/npu/efficientsed_ethosu85.pte
+  memory_layout: full8
+  needs_full_sram: true
+files:
+- path: weights/efficientsed_classes.csv
+  sha256: facab5faa3f3f45f8788bee6bc6bb1604041726e221802f6435fd9fd0238ac26
+  bytes: 12108
+- path: weights/efficientsed_fmn04_tf104.pt
+  sha256: 107bfb343f7aec759739126d3e34021395ac3b66fd170b1c6477170f78eebc86
+  bytes: 3608454
+capabilities:
+- npu-whole-graph
+- fits-sram

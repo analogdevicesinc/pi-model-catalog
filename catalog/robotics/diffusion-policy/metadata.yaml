@@ -1,0 +1,68 @@
+format: 3
+id: robotics/diffusion-policy
+name: Diffusion-Policy
+headline: Joint-space robot arm policy that denoises 16-step action chunks
+description: A 1D temporal UNet runs 20 DDPM denoising steps to turn an 8-sample joint-position history into the next 16 joint commands for one 7-joint arm.
+intended_use: Research and demonstration of a diffusion policy that plans short joint-command sequences for a robot arm.
+shows: The Ethos-U85 runs each denoising step from on-chip SRAM with 16-bit activations, 20 calls per action chunk.
+domain: robotics
+task: policy
+architecture: temporal-unet-ddpm
+framework: pytorch
+input:
+  type: observation
+  shape: [1, 8, 20]
+  sample_rate: 50
+  description: 8 history samples x 20 channels (7 joint positions, 7 joint rates, 6 second-arm joints)
+  features:
+    state_dims: 14
+    joints_per_arm: 7
+    conditioning_channels: 20
+    other_inputs: [noisy_action 1x16x7 float32, timestep 1 int64 0..19]
+output:
+  type: action
+  shape: [1, 16, 7]
+  description: predicted noise in the 16 x 7 chunk; 20 steps decode it to joint commands in radians
+  details:
+    waypoints: 16
+    joints: 7
+    units: radians
+    frame: displacement from the last observed pose, clamped to joint range and rate
+    denoise_steps: 20
+post_processing: The Cortex-M55 encodes the joint history, applies the DDPM update between calls and decodes joint commands.
+quantization:
+  weights: fp32
+  scheme: ptq
+  calibration: corpus
+program_caveats:
+  diffusion-policy_ethosu55-256.pte: Int8; about 1.5 times the fp32 chunk error, and misses the fp32 plan on the bundled input.
+license:
+  spdx: MIT
+  url: https://opensource.org/licenses/MIT
+  tier: commercial
+attribution: {kind: developed}
+upstream:
+  source: trained
+  paper: https://arxiv.org/abs/2303.04137
+  weights: trained-here
+  weights_note: "Trained on 15 LeRobot ALOHA static sets, later coffee and screwdriver episodes held out; the _synth.pth is synthetic."
+  training_corpora:
+  - {corpus: lerobot_aloha, reached: here}
+samples:
+- {filename: coffee_left.npz, label: 'Coffee, left arm', default: true}
+- {filename: coffee_right.npz, label: 'Coffee, right arm'}
+- {filename: screwdriver_left.npz, label: 'Screwdriver, left arm'}
+- {filename: screwdriver_right.npz, label: 'Screwdriver, right arm'}
+limitations:
+- Trained on ALOHA 7-joint arms at 50 Hz; out-of-range joint histories are refused; another arm needs a retrain.
+- Scored on held-out episodes of the training corpus, not on a robot in closed loop; not a task-success figure.
+- No vision input; it continues the motion the joint history implies and cannot see an object move.
+- A chunk is 20 denoising calls, so it costs more per chunk than a single-shot policy.
+- The int8 Ethos-U55-256 program has about 1.5 times the fp32 chunk error; the Ethos-U85 program matches fp32.
+references:
+- 'Chi et al., Diffusion Policy: Visuomotor Policy Learning via Action Diffusion, RSS 2023.'
+- 'https://arxiv.org/abs/2401.02117 (Fu, Zhao and Finn, Mobile ALOHA: Learning Bimanual Mobile Manipulation with Low-Cost Whole-Body Teleoperation, 2024); its static ALOHA co-training datasets, https://mobile-aloha.github.io, MIT, as republished by LeRobot at https://huggingface.co/lerobot (training, calibration, samples, evaluation).'
+- 'https://arxiv.org/abs/2304.13705 (Zhao, Kumar, Levine and Finn, Learning Fine-Grained Bimanual Manipulation with Low-Cost Hardware, RSS 2023: the ALOHA rig).'
+related: [robotics/vq-bet]
+tags: [robotics, policy, diffusion, unet, ddpm, action-chunking, imitation-learning]
+status: built

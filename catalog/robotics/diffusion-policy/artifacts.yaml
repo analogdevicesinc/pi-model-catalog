@@ -1,0 +1,97 @@
+# Generated. Edit metadata.yaml, not this file.
+format: 3
+model:
+  params: 1112647
+  macs: 4642816
+  act_peak_mb: 0.005
+app:
+  state_bytes: 0
+programs:
+- file: arm/npu/diffusion-policy_ethosu55-256.pte
+  sha256: a33638e0658aad47f8b4e691b69d9b57ac1bee556fa136fcb946c0b9d853fdbd
+  bytes: 1649072
+  npu: ethos-u55-256
+  core: cortex-m55-hp
+  clock_mhz: 400
+  quant: int8-sym-per-channel
+  input_shape:
+  - 1
+  - 8
+  - 20
+  build_default: false
+  graph:
+    partitions: 3
+    npu_ops: 662
+    cpu_ops: 12
+    cpu_compute_ops: 4
+    cpu_operators:
+    - aten::convolution
+    - dim_order_ops::_to_dim_order_copy
+  memory:
+    mode: Shared_Sram
+    arena: 14464
+    method: 10368
+    weights: 935680
+    cmd_stream: 48264
+  fit:
+    verdict: 'yes'
+    placement: fits_shared_sram
+    on_chip_kb: 25
+    external_ram: false
+  calibration:
+    source: corpus
+    n: 300
+  toolchain:
+    executorch: 1.2.0
+    vela: 5.2.0
+- file: arm/npu/diffusion-policy_ethosu85.pte
+  sha256: e80197d1eb01a02dd929378aa73df420dc83e1482ef8ff910e776c0c4f511f62
+  bytes: 2387328
+  npu: ethos-u85-256
+  clock_mhz: 400
+  quant: a16w8-sym-per-channel
+  input_shape:
+  - 1
+  - 8
+  - 20
+  build_default: true
+  graph:
+    partitions: 1
+    npu_ops: 669
+    cpu_ops: 4
+    cpu_compute_ops: 1
+    cpu_operators:
+    - dim_order_ops::_to_dim_order_copy
+  memory:
+    mode: Sram_Only
+    arena: 19232
+    method: 2579
+    weights: 2352048
+    cmd_stream: 31936
+  fit:
+    verdict: 'yes'
+    placement: fits_as_shipped
+    on_chip_kb: 2350
+    external_ram: false
+  calibration:
+    source: corpus
+    n: 300
+  toolchain:
+    executorch: 1.2.0
+    vela: 5.2.0
+board_images:
+- board: alif-e8
+  image: arm/prebuilt/diffusion-policy_alif-e8.elf
+  sha256: 3c1130c4b6ada60c91ff53c3b11c3627ed40922c2569165b6ccafd563f0effb0
+  program: arm/npu/diffusion-policy_ethosu85.pte
+  memory_layout: full8
+  needs_full_sram: true
+files:
+- path: weights/diffusion_policy.pth
+  sha256: 1631818861a9a6130c8b840f9f5957abefc63176a003abbb2671bf0e51c6cf39
+  bytes: 4475495
+- path: weights/diffusion_policy_synth.pth
+  sha256: d0c9252a5e3c950227bd6fac83a57df28799fad19976465d3ddca049382e0bd1
+  bytes: 4476664
+capabilities:
+- fits-sram

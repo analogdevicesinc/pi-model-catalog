@@ -1,0 +1,46 @@
+{
+  "model": "ds-cnn-s",
+  "description": "ExecuTorch ARM Ethos-U55 whole-graph lowering of ds-cnn-s (PT2E int8), compiled for the 128-MAC configuration.",
+  "vela": {
+    "accelerator": "ethos-u55-128",
+    "system_config": "Ethos_U55_High_End_Embedded",
+    "memory_mode": "Shared_Sram",
+    "npu_ops": 65,
+    "cpu_ops": 2,
+    "cpu_compute_ops": 0,
+    "cpu_compute_operators": [],
+    "partitions": 1
+  },
+  "sizes": {
+    "cmd_stream_bytes": 1692,
+    "weights_bytes": 29760,
+    "arena_bytes": 54800,
+    "runtime_bytes": 10481,
+    "sram_bytes": 96733,
+    "nvm_bytes": 31452
+  },
+  "input_shape": [
+    1,
+    1,
+    49,
+    40
+  ],
+  "resolved_via": "class:DSCNNSmall+ds_cnn_s.pt",
+  "weights_digest": "sd1:bb34509daecd2ff2d172ec9b2ba38db1298dd41c5da3e554a9be0c2b3e7bfe66",
+  "weights_digest_source": "state_dict",
+  "calibration": {
+    "source": "speech_commands",
+    "chain": "demo.compute_mel(demo.load_audio(path))",
+    "n": 256,
+    "note": "Speech Commands v2 official train list (CC BY 4.0), class-stratified over the twelve outputs: one-second windows, per class the train files sorted by path and every k-th taken; silence windows cut from the corpus background-noise recordings; no file or speaker from the validation or test list"
+  },
+  "toolchain": {
+    "executorch": "1.2.0",
+    "torch": "2.11.0",
+    "vela": "5.2.0"
+  },
+  "quantization": {
+    "activations": "int8"
+  },
+  "program_sha256": "b2c343756b434c7473648114a8278b39d1b870af3cfb795766dcb428d7d8216a"
+}

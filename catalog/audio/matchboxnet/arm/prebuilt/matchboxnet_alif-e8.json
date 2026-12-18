@@ -1,0 +1,105 @@
+{
+  "contract": 2,
+  "entry": "audio/matchboxnet",
+  "image": "matchboxnet_alif-e8.elf",
+  "image_sha256": "a66d64c68115cbd7ff234b371f906f9f43b3ec60da0557fd78306aea1d927b42",
+  "pte": "arm/npu/matchboxnet_ethosu85.pte",
+  "pte_sha256": "91a80aa43381777696b9097ba5ce637b5d45204a060f7752bfd6aabb80efb17e",
+  "pte_bytes": 95264,
+  "npu": "u85",
+  "target": {
+    "board": "Alif DK-E8",
+    "core": "Cortex-M55 HP",
+    "npu": "Ethos-U85-256",
+    "jlink_device": "AE822FA0E5597LS0_M55_HP"
+  },
+  "memory_map": "zoneAB",
+  "needs_sram1": false,
+  "memory": {
+    "map": "zoneAB",
+    "mailbox": 536870912,
+    "pte": 33685504,
+    "input_start": 33780800,
+    "input_end": 34799616,
+    "zone_b_start": 35651584,
+    "zone_b_end": 37748736,
+    "stack_top": 537919488,
+    "bulk_bytes": 0,
+    "method_pool": 53248,
+    "temp_pool": 73728,
+    "output_cap": 1953792,
+    "output_reserve": 0
+  },
+  "sections": {
+    ".vectors": {
+      "size": 1984,
+      "addr": 0
+    },
+    ".text": {
+      "size": 78072,
+      "addr": 1984
+    },
+    ".rodata": {
+      "size": 100900,
+      "addr": 536875008
+    },
+    ".ARM.exidx": {
+      "size": 8,
+      "addr": 536975908
+    },
+    ".data": {
+      "size": 504,
+      "addr": 536975920
+    },
+    ".bss": {
+      "size": 88776,
+      "addr": 536976440
+    },
+    ".heap": {
+      "size": 65536,
+      "addr": 537065216
+    },
+    ".stack": {
+      "size": 131072,
+      "addr": 537788416
+    },
+    ".model_pte": {
+      "size": 95296,
+      "addr": 33685504
+    }
+  },
+  "program": {
+    "planned_bytes": 40960,
+    "scratch_bytes": 69632,
+    "ethosu_delegates": 1,
+    "cpu_operators": []
+  },
+  "run": {
+    "input_kind": "pcm16",
+    "sample_rate": 16000,
+    "default_input": "input/real_yes.wav",
+    "timeout_s": 30
+  },
+  "defines": {},
+  "cmake_defines": {},
+  "cmake_vars": {},
+  "bulk_sources": [],
+  "sources": {
+    "arm/app.c": "bf26937b15ef86080b6f2ef4390aa82e75330036161f89ef8bfb3a43c6dfece5",
+    "arm/matchboxnet_mel.c": "7bb752b68455d09fd9fa5eb1dd994063f256aa35446025868195cbe5efb38db7",
+    "arm/pre_post.c": "1578eed8194e49d284b08f718b300f32dfef93f4f629b9330f5cd0fe67792143",
+    "arm/audio_pipelines/audio_mel.c": "4152afb9162ee19e65e46985d71e0e7511b59c7ff081175d1b746489239f2549",
+    "arm/audio_pipelines/audio_ringbuf.c": "ccb96c9d5f9dec11caf2d92a2a59588be0bc0d8077326683e980e1461d2fdf00",
+    "arm/audio_pipelines/audio_stft.c": "3746cc24015f33a487f0214a30a4b2e09b9d7041bc06ca11ad1bd4f2526e2de7"
+  },
+  "build_inputs_sha256": "eff60b2d8d45279f2685dd0d4acf31f287a57e8f7b1d21d930bfbe495e448eda",
+  "tools": {
+    "gcc": "arm-none-eabi-gcc 14.2.1 (Arm GNU Toolchain 14.2.rel1)",
+    "executorch_version": "1.4.0a0",
+    "executorch_commit": "45fe55c49c70a5fc741833eeb99fb023ffb4646f",
+    "ethos_u_driver_commit": "03567073fe2b9802c0bd73f9534da6f8a03924d1",
+    "cmsis": "ARM::CMSIS 6.3.0",
+    "dfp": "AlifSemiconductor::Ensemble 2.1.0",
+    "flatc": "flatc version 24.3.25"
+  }
+}

@@ -1,0 +1,58 @@
+# Generated. Edit metadata.yaml, not this file.
+format: 3
+model:
+  params: 48245
+  macs: 447824
+  act_peak_mb: 0.0059
+app:
+  state_bytes: 75264
+programs:
+- file: arm/npu/gtcrn_ethosu85.pte
+  sha256: fa5115e060668b3386e069c2f7fd2e0cfcebf4c4bd662117947e165fb90e3893
+  bytes: 615152
+  npu: ethos-u85-256
+  clock_mhz: 400
+  quant: a16w8-sym-per-channel
+  input_shape:
+  - 1
+  - 18819
+  build_default: true
+  graph:
+    partitions: 1
+    npu_ops: 6800
+    cpu_ops: 2
+    cpu_compute_ops: 0
+    cpu_operators: []
+  memory:
+    mode: Sram_Only
+    arena: 136416
+    method: 150064
+    weights: 295696
+    cmd_stream: 316944
+  fit:
+    verdict: 'yes'
+    placement: fits_as_shipped
+    on_chip_kb: 879
+    external_ram: false
+  calibration:
+    source: corpus
+    n: 256
+  toolchain:
+    executorch: 1.2.0
+    vela: 5.2.0
+board_images:
+- board: alif-e8
+  image: arm/prebuilt/gtcrn_alif-e8.elf
+  sha256: d9e8424355d82d8304579f6b6aa59be48da9447f123a4c69662b2546d2fa7ff6
+  program: arm/npu/gtcrn_ethosu85.pte
+  memory_layout: zoneAB
+  needs_full_sram: false
+files:
+- path: weights/model_trained_on_dns3.tar
+  sha256: a630d992cf792daf4ce2bb5bcf9c4d389f740a8f09c6e0971184697fe6371b79
+  bytes: 579819
+capabilities:
+- npu-whole-graph
+- fits-sram
+- streaming
+- real-time

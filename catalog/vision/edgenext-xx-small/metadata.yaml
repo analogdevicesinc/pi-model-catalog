@@ -1,0 +1,66 @@
+format: 3
+id: vision/edgenext-xx-small
+name: EdgeNeXt-XX-Small
+headline: ImageNet-1K image classification with a small CNN-attention hybrid
+description: EdgeNeXt mixes convolution stages with transposed channel attention; the timm ImageNet-1K checkpoint, at 224x224.
+intended_use: General image classification of a photograph into 1,000 object categories.
+shows: The whole CNN-attention graph runs on the Ethos-U85 in one partition, from on-chip SRAM.
+domain: vision
+task: classification
+architecture: cnn-transformer-hybrid
+framework: pytorch
+input:
+  type: image
+  shape: [1, 3, 224, 224]
+  mean: [0.485, 0.456, 0.406]
+  std: [0.229, 0.224, 0.225]
+  layout: rgb-chw
+  description: RGB photo, short side resized to 248, centre-cropped to 224, ImageNet-normalized
+  features:
+    resize_short_side: 248
+    interpolation: bicubic
+    crop: center
+output:
+  type: class-score
+  classes: 1000
+  description: 1000 ImageNet-1K logits
+post_processing: The Cortex-M55 resizes, crops and normalizes the image, then takes the softmax and the top 3 classes.
+quantization:
+  weights: fp32
+  scheme: ptq
+  calibration: corpus
+program_caveats:
+  edgenext-xx-small_ethosu85.pte: Int8; top-1 differs from fp32 on many everyday photos.
+license:
+  spdx: LicenseRef-ADI-MIT-NCRE
+  url: https://opensource.org/licenses/MIT
+  tier: research
+  note: Non-commercial research and educational use only.
+upstream:
+  source: https://github.com/mmaaz60/EdgeNeXt
+  paper: https://arxiv.org/abs/2206.10589
+  weights: upstream-pretrained
+  weights_note: The timm edgenext_xx_small.in1k ImageNet-1K checkpoint, unmodified.
+  training_corpora:
+  - {corpus: imagenet, reached: upstream}
+  - {corpus: open_images_v7, reached: calibration}
+samples:
+- {filename: golden-retriever.jpg, label: Golden retriever, default: true}
+- {filename: burger-fries.jpg, label: Burger and fries, description: "A composed meal; ImageNet has no single class for it"}
+- {filename: elephant.jpg, label: Elephant}
+- {filename: ginger-cat.jpg, label: Ginger cat}
+- {filename: mountain.jpg, label: Mountain landscape}
+- {filename: puppy.jpg, label: Puppy}
+- {filename: sports-car.jpg, label: Sports car}
+- {filename: sushi.jpg, label: Sushi platter, description: "ImageNet has no sushi class"}
+- {filename: tabby-cat.jpg, label: Tabby cat (closeup)}
+- {filename: zebra.jpg, label: Zebra}
+limitations:
+- Int8 changes the top-1 class on many everyday photos; check the program on your task.
+- Int8 ranges come from 200 people-free everyday photos; inputs far outside them can clip.
+- ImageNet top-1 is timm's figure at 256x256; this catalog's own accuracy check is 10 bundled photos.
+- Needs the ImageNet channel normalization; plain 0..1 pixels cost a large share of top-1.
+- 1000 ImageNet classes and no reject option; other domains need fine-tuning.
+related: []
+tags: [classification, imagenet, edge]
+status: built

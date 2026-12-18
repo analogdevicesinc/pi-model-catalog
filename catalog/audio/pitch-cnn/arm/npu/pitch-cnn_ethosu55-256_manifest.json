@@ -1,0 +1,44 @@
+{
+  "model": "pitch-cnn",
+  "description": "ExecuTorch ARM Ethos-U55 whole-graph lowering of pitch-cnn (PT2E int8), compiled for the 256-MAC configuration.",
+  "vela": {
+    "accelerator": "ethos-u55-256",
+    "system_config": "Ethos_U55_High_End_Embedded",
+    "memory_mode": "Shared_Sram",
+    "npu_ops": 129,
+    "cpu_ops": 2,
+    "cpu_compute_ops": 0,
+    "cpu_compute_operators": [],
+    "partitions": 1
+  },
+  "sizes": {
+    "cmd_stream_bytes": 8272,
+    "weights_bytes": 419056,
+    "arena_bytes": 149456,
+    "runtime_bytes": 5777,
+    "sram_bytes": 582561,
+    "nvm_bytes": 427328
+  },
+  "input_shape": [
+    1,
+    1024
+  ],
+  "quantization": {
+    "activations": "int8"
+  },
+  "resolved_via": "fn:load_model+pitch_cnn.pth",
+  "weights_digest": "sd1:e72495291a99b8ac70adcc62327f20e31dda1a9781eb6f68b7e3b7393a50eb3a",
+  "weights_digest_source": "state_dict",
+  "calibration": {
+    "source": "nsynth_librispeech_vctk_fsd50k_cc0_ccby",
+    "chain": "python/model.py::normalize (mean-centred, divided by the unbiased standard deviation, as arm/pre_post.c::pitch_cnn_normalize_frame), [1, 1024] float32",
+    "n": 256,
+    "note": "The training split of the pitch-green-v1 pool: LibriSpeech train-clean-100 and VCTK training speakers resynthesised with WORLD, NSynth train, synthetic tones, FSD50K CC0 / CC BY clips of training uploaders. 256 frames drawn at seed 20261026, stratified: 32 noise, 64 nsynth, 32 speech unvoiced, 96 speech voiced, 32 tone; disjoint from the validation split and from every PTDB-TUG evaluation frame. Stacked tensor sha256 9c36d069b558e056f5bd39d85f363562e9038f0a93684def1210509cd3c0d7fe."
+  },
+  "toolchain": {
+    "executorch": "1.2.0",
+    "torch": "2.11.0",
+    "vela": "5.2.0"
+  },
+  "program_sha256": "27b676f8aca3e93cfca592e36a4812ef306f05176eaeb35b117b36aa6af9381f"
+}

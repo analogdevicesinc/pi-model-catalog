@@ -1,0 +1,65 @@
+format: 3
+id: audio/gtcrn
+name: GTCRN
+headline: Streaming speech enhancement with a tiny recurrent mask network
+description: A small grouped temporal convolutional recurrent network predicts a complex mask for each 16 ms STFT frame, applied between a fixed STFT and inverse STFT.
+intended_use: Streaming noise suppression for wideband speech on devices with very little compute.
+shows: A recurrent enhancer runs whole on the Ethos-U85 from on-chip SRAM, one frame per call, its state carried as program input and output.
+domain: audio
+task: speech-enhancement
+architecture: hybrid-dsp-ml
+framework: pytorch
+input:
+  type: audio
+  shape: [1, 18819]
+  sample_rate: 16000
+  channels: 1
+  features:
+    window_ms: 32
+    hop_ms: 16
+  description: the current frame's STFT magnitude, real and imaginary parts (3 x 257), then 18,048 carried state values
+output:
+  type: audio
+  sample_rate: 16000
+  description: enhanced 16 kHz mono speech; each call returns the complex mask (2 x 257) and the new state
+post_processing: The Cortex-M55 runs the STFT, applies the complex mask, runs the inverse STFT and carries the state.
+streaming:
+  frame_ms: 32.0
+  hop_ms: 16.0
+quantization:
+  weights: fp32
+  scheme: ptq
+license:
+  spdx: MIT
+  url: https://github.com/Xiaobin-Rong/gtcrn/blob/main/LICENSE
+  tier: commercial
+upstream:
+  source: https://github.com/Xiaobin-Rong/gtcrn
+  paper: https://ieeexplore.ieee.org/document/10448310
+  weights: upstream-pretrained
+  weights_note: Upstream checkpoint trained on DNS Challenge 3, shipped unmodified.
+  training_corpora:
+  - {corpus: dns3, reached: upstream}
+  - {corpus: librispeech, reached: calibration}
+  - {corpus: fsd50k_cc0_ccby, reached: calibration}
+  weights_url: https://raw.githubusercontent.com/Xiaobin-Rong/gtcrn/main/checkpoints/model_trained_on_dns3.tar
+  weights_sha256: a630d992cf792daf4ce2bb5bcf9c4d389f740a8f09c6e0971184697fe6371b79
+  weights_size_bytes: 579819
+samples:
+- {filename: noisy_cafe.wav, label: Speech over crowd chatter, default: true}
+- {filename: noisy_keyboard.wav, label: Speech over keyboard typing}
+- {filename: noisy_traffic.wav, label: Speech in traffic noise}
+limitations:
+- No Ethos-U55 program; 8-bit activations lose the mask, so only a 16-bit-activation program ships.
+- Gain depends on input level; on one test mixture, 40 dB quieter keeps most but not all of it.
+- The program's 16-bit input scale was calibrated on speech up to -10 dBFS; louder input saturates it.
+- 16 kHz near-field speech; transient broadband noise is harder than stationary noise.
+- Test noise is Freesound audio, as is part of DNS3's training noise, so the test figures are an upper bound.
+references:
+- "Rong et al., GTCRN: A Speech Enhancement Model Requiring Ultralow Computational Resources, ICASSP 2024."
+- "Panayotov et al., LibriSpeech: an ASR corpus based on public domain audio books, ICASSP 2015 (CC BY 4.0; calibration speech and the bundled samples' speech)."
+- "Fonseca et al., FSD50K: an Open Dataset of Human-Labeled Sound Events, IEEE/ACM TASLP 2022 (CC0 and CC BY clips only; calibration noise and the bundled samples' noise)."
+- "Veaux, Yamagishi and MacDonald, CSTR VCTK Corpus, English Multi-speaker Corpus for CSTR Voice Cloning Toolkit, University of Edinburgh, 2019 (CC BY 4.0; test speech)."
+related: [audio/deepfilternet3]
+tags: [always-on, hybrid-dsp-ml, streaming, hearable]
+status: built

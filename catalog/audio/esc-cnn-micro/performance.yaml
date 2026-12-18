@@ -1,0 +1,182 @@
+# Generated. Edit metadata.yaml, not this file.
+format: 3
+latency:
+- program: arm/npu/esc-cnn-micro_ethosu55-128.pte
+  program_sha256: 000414383fadb799d756d509234e5ff432a48127244eb6f8d7b07337a57a86e2
+  npu: ethos-u55-128
+  measured_on: fvp
+  device: corstone-fvp
+  scope: whole_call
+  clock_mhz: 160
+  cycles: {npu: 103421, cpu: 47623, call: null}
+  ms: 0.944
+- program: arm/npu/esc-cnn-micro_ethosu55-256.pte
+  program_sha256: 1706a8c23d7bbd4bda39b886f5836dfcfc96d12d0fa62ec0df77af97438e811c
+  npu: ethos-u55-256
+  measured_on: silicon
+  device: alif-e8
+  scope: whole_call
+  clock_mhz: 400
+  cycles: {npu: null, cpu: null, call: 197803}
+  ms: 0.495
+  calls: 10
+  input: input/dog.wav
+  memory_layout: zoneAB
+- program: arm/npu/esc-cnn-micro_ethosu55-256.pte
+  program_sha256: 1706a8c23d7bbd4bda39b886f5836dfcfc96d12d0fa62ec0df77af97438e811c
+  npu: ethos-u55-256
+  measured_on: silicon
+  device: alif-e8
+  scope: npu_only
+  clock_mhz: 400
+  cycles: {npu: 53495, cpu: null, call: null}
+  ms: 0.134
+  calls: 9
+  placement: sram_staged
+  reference_check: {result: bit-exact, elements: 270, inputs: 9}
+- program: arm/npu/esc-cnn-micro_ethosu85.pte
+  program_sha256: d9302d717178ca56042e64b33d91e59bfa685b9248129a05ff7394c2dd551695
+  npu: ethos-u85-256
+  measured_on: silicon
+  device: alif-e8
+  scope: whole_call
+  clock_mhz: 400
+  cycles: {npu: null, cpu: null, call: 70181}
+  ms: 0.175
+  calls: 10
+  input: input/dog.wav
+  memory_layout: zoneAB
+- program: arm/npu/esc-cnn-micro_ethosu85.pte
+  program_sha256: d9302d717178ca56042e64b33d91e59bfa685b9248129a05ff7394c2dd551695
+  npu: ethos-u85-256
+  measured_on: silicon
+  device: alif-e8
+  scope: npu_only
+  clock_mhz: 400
+  cycles: {npu: 35840, cpu: null, call: null}
+  ms: 0.09
+  calls: 9
+  placement: sram_staged
+  reference_check: {result: bit-exact, elements: 270, inputs: 9}
+accuracy:
+- id: window_balanced_fsd_test
+  metric: Per-window balanced accuracy
+  model: fp32
+  value: 0.449
+  data: FSD50K eval-split CC0 / CC BY clips from Freesound uploaders not in training or validation, single-hit in one of the 30 classes, energy-gated 1 s windows at a 0.5 s stride; one answer per window
+  n: 39966
+  measured_on: host
+  source: measured
+  headline: true
+  baselines:
+  - {name: any constant answer, value: 0.0333, beats: true}
+- id: clip_balanced_fsd_test
+  metric: Per-clip balanced accuracy
+  model: fp32
+  value: 0.5621
+  data: the same test clips; a clip's answer is the argmax of the mean softmax over its windows
+  n: 2188
+  measured_on: host
+  source: measured
+  headline: false
+  baselines:
+  - {name: any constant answer, value: 0.0333, beats: true}
+- id: window_top1_fsd_test
+  metric: Per-window top-1 accuracy
+  model: fp32
+  value: 0.4281
+  data: the same test windows; engine is the most frequent class
+  n: 39966
+  measured_on: host
+  source: measured
+  headline: false
+- id: clip_top1_fsd_test
+  metric: Per-clip top-1 accuracy
+  model: fp32
+  value: 0.5251
+  data: the same test clips; engine is 13% of them
+  n: 2188
+  measured_on: host
+  source: measured
+  headline: false
+  baselines:
+  - {name: always "engine", value: 0.1321, beats: true}
+- id: clip_top5_fsd_test
+  metric: Per-clip top-5 accuracy
+  model: fp32
+  value: 0.8263
+  data: the same test clips; correct when the clip's class is among the five highest mean probabilities
+  n: 2188
+  measured_on: host
+  source: measured
+  headline: false
+- id: squeak_recall_fsd_test
+  metric: Squeak recall per clip, the weakest class
+  model: fp32
+  value: 0.1231
+  data: test-split squeak clips
+  n: 130
+  measured_on: host
+  source: measured
+  headline: false
+- id: speech_answered_librispeech
+  metric: Speech answered above 0.3
+  model: fp32
+  value: 0.895
+  data: the first 200 LibriSpeech test-clean utterances of the test cache; speech is not one of the 30 classes
+  n: 200
+  measured_on: host
+  source: measured
+  headline: false
+- id: no_class_answered_fsd_test
+  metric: Out-of-taxonomy clips answered above 0.3
+  model: fp32
+  value: 0.475
+  data: the first 200 test-split FSD50K clips that hit none of the 30 classes
+  n: 200
+  measured_on: host
+  source: measured
+  headline: false
+- id: window_balanced_test_cortexm
+  metric: Per-window balanced accuracy
+  unit: fraction
+  model: arm/cpu/esc-cnn-micro_cortexm.pte
+  value: 0.4482
+  data: FSD50K eval-split CC0 / CC BY clips from Freesound uploaders not in training or validation, single-hit in one of the 30 classes, energy-gated 1 s windows at a 0.5 s stride; one answer per window
+  n: 39966
+  measured_on: host
+  source: measured
+  headline: false
+  verdict: usable
+  vs_fp32: window_balanced_fsd_test
+- id: agree_u85_test
+  metric: Top-1 agreement with fp32
+  unit: fraction
+  model: arm/npu/esc-cnn-micro_ethosu85.pte
+  value: 0.9522
+  data: FSD50K eval-split CC0 / CC BY clips from Freesound uploaders not in training or validation, single-hit in one of the 30 classes, energy-gated 1 s windows at a 0.5 s stride; one answer per window
+  n: 39966
+  measured_on: host
+  source: measured
+  headline: false
+- id: agree_cortexm_test
+  metric: Top-1 agreement with fp32
+  unit: fraction
+  model: arm/cpu/esc-cnn-micro_cortexm.pte
+  value: 0.9654
+  data: FSD50K eval-split CC0 / CC BY clips from Freesound uploaders not in training or validation, single-hit in one of the 30 classes, energy-gated 1 s windows at a 0.5 s stride; one answer per window
+  n: 39966
+  measured_on: host
+  source: measured
+  headline: false
+- id: window_balanced_test_u85
+  metric: Per-window balanced accuracy
+  model: arm/npu/esc-cnn-micro_ethosu85.pte
+  value: 0.447
+  data: FSD50K eval-split CC0 / CC BY clips from Freesound uploaders not in training or validation, single-hit in one of the 30 classes, energy-gated 1 s windows at a 0.5 s stride
+  n: 39966
+  measured_on: host
+  source: measured
+  headline: false
+  verdict: usable
+  vs_fp32: window_balanced_fsd_test

@@ -1,0 +1,47 @@
+{
+  "input": {
+    "scale": 0.003919653594493866,
+    "zero_point": -128,
+    "note": "M55 preprocess: int8 = clip(round(rgb_float/scale)+zp)"
+  },
+  "outputs": [
+    {
+      "name": "box_p3",
+      "scale": 0.09161728620529175,
+      "zero_point": -63
+    },
+    {
+      "name": "cls_p3",
+      "scale": 0.10582352429628372,
+      "zero_point": 127
+    },
+    {
+      "name": "box_p4",
+      "scale": 0.07525569200515747,
+      "zero_point": -58
+    },
+    {
+      "name": "cls_p4",
+      "scale": 0.13939858973026276,
+      "zero_point": 118
+    },
+    {
+      "name": "box_p5",
+      "scale": 0.06986744701862335,
+      "zero_point": -44
+    },
+    {
+      "name": "cls_p5",
+      "scale": 0.16375519335269928,
+      "zero_point": 107
+    }
+  ],
+  "reg_max": 16,
+  "nc": 80,
+  "strides": [
+    8,
+    16,
+    32
+  ],
+  "anchors": 8400
+}

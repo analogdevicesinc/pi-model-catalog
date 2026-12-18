@@ -1,0 +1,44 @@
+# Every model in this release, in one environment: pip install -r requirements.txt
+# A model's own bounds are in its python/requirements.txt, included here.
+
+-r catalog/audio/cp-mobile-asc/python/requirements.txt
+-r catalog/audio/deepanc/python/requirements.txt
+-r catalog/audio/deepfilternet3/python/requirements.txt
+-r catalog/audio/ds-cnn-l/python/requirements.txt
+-r catalog/audio/ds-cnn-s/python/requirements.txt
+-r catalog/audio/efficientat-mn04/python/requirements.txt
+-r catalog/audio/efficientsed/python/requirements.txt
+-r catalog/audio/esc-cnn-micro/python/requirements.txt
+-r catalog/audio/fastenhancer/python/requirements.txt
+-r catalog/audio/gtcrn/python/requirements.txt
+-r catalog/audio/matchboxnet/python/requirements.txt
+-r catalog/audio/nsnet2/python/requirements.txt
+-r catalog/audio/pitch-cnn/python/requirements.txt
+-r catalog/audio/rnnoise/python/requirements.txt
+-r catalog/audio/speech-intent-micro/python/requirements.txt
+-r catalog/audio/whisper-tiny-en/python/requirements.txt
+-r catalog/audio/yamnet/python/requirements.txt
+-r catalog/language/tiny-slm-e8/python/requirements.txt
+-r catalog/robotics/diffusion-policy/python/requirements.txt
+-r catalog/robotics/quadruped-rl-policy/python/requirements.txt
+-r catalog/robotics/vq-bet/python/requirements.txt
+-r catalog/sensor/prnet/python/requirements.txt
+-r catalog/sensor/tinierhar/python/requirements.txt
+-r catalog/vision/edgenext-xx-small/python/requirements.txt
+-r catalog/vision/l2cs-gaze/python/requirements.txt
+-r catalog/vision/mobilenetv4-conv-s/python/requirements.txt
+-r catalog/vision/nanodet-plus-m/python/requirements.txt
+-r catalog/vision/repvit-m0.9/python/requirements.txt
+-r catalog/vision/squeezenet-1.1/python/requirements.txt
+-r catalog/vision/xlsr/python/requirements.txt
+-r catalog/vision/yolov10n/python/requirements.txt
+-r catalog/vision/yolov11n/python/requirements.txt
+-r catalog/vision/yolov11n-seg/python/requirements.txt
+-r catalog/vision/yolov26n/python/requirements.txt
+-r catalog/vision/yolov5n/python/requirements.txt
+-r catalog/vision/yolov8n/python/requirements.txt
+-r catalog/vision/yolov9t/python/requirements.txt
+
+# boards/alif-e8/run.py: the kit's J-Link, and decoding image inputs
+pylink-square>=2.0,<3
+Pillow>=10.0

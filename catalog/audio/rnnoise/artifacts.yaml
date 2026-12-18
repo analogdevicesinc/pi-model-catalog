@@ -1,0 +1,58 @@
+# Generated. Edit metadata.yaml, not this file.
+format: 3
+model:
+  params: 2884769
+  macs: 2927232
+  act_peak_mb: 0.0086
+app:
+  state_bytes: 25128
+programs:
+- file: arm/npu/rnnoise_ethosu85.pte
+  sha256: 8a94a9d12815dbd497629fa4774fd7cf6f57cf88cea9754c28a3ef3796ff60b1
+  bytes: 2989024
+  npu: ethos-u85-256
+  clock_mhz: 400
+  quant: int8-sym-per-channel
+  input_shape:
+  - 1
+  - 1603
+  build_default: true
+  graph:
+    partitions: 1
+    npu_ops: 320
+    cpu_ops: 2
+    cpu_compute_ops: 0
+    cpu_operators: []
+  memory:
+    mode: Sram_Only
+    arena: 7296
+    method: 9488
+    weights: 2979360
+    cmd_stream: 7280
+  fit:
+    verdict: 'yes'
+    placement: fits_as_shipped
+    on_chip_kb: 2934
+    external_ram: false
+  calibration:
+    source: corpus
+    n: 512
+  toolchain:
+    executorch: 1.2.0
+    vela: 5.2.0
+board_images:
+- board: alif-e8
+  image: arm/prebuilt/rnnoise_alif-e8.elf
+  sha256: 10207882b831f19e934b5c57c9491e50ece3a5549f55652cf7f2caf6a308614c
+  program: arm/npu/rnnoise_ethosu85.pte
+  memory_layout: full8
+  needs_full_sram: true
+files:
+- path: weights/rnnoise.pt
+  sha256: d17ce83ef6d466c887a3a1551ca5830fc8e8ba3f429ccef4029e51d8174f1e56
+  bytes: 11546271
+capabilities:
+- npu-whole-graph
+- fits-sram
+- streaming
+- real-time

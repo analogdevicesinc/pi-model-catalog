@@ -1,0 +1,134 @@
+# Generated. Edit metadata.yaml, not this file.
+format: 3
+model:
+  params: 983599
+  macs: 23351872
+  act_peak_mb: 0.6836
+programs:
+- file: arm/npu/efficientat-mn04_ethosu55-128.pte
+  sha256: d58b80f203495c0628c71668295da49c8bfc507523c0322d61811108f8366a0e
+  bytes: 1023856
+  npu: ethos-u55-128
+  core: cortex-m55-he
+  clock_mhz: 160
+  quant: int8-sym-per-channel
+  input_shape:
+  - 1
+  - 1
+  - 128
+  - 200
+  build_default: false
+  graph:
+    partitions: 1
+    npu_ops: 697
+    cpu_ops: 3
+    cpu_compute_ops: 0
+    cpu_operators: []
+  memory:
+    mode: Shared_Sram
+    arena: 308240
+    method: 128933
+    weights: 1004960
+    cmd_stream: 15700
+  fit:
+    verdict: 'yes'
+    placement: fits_shared_sram
+    on_chip_kb: 427
+    external_ram: false
+  calibration:
+    source: corpus
+    n: 200
+  toolchain:
+    executorch: 1.2.0
+    vela: 5.2.0
+- file: arm/npu/efficientat-mn04_ethosu55-256.pte
+  sha256: 9954835c3eb2b1855d2240f57a75dc2ab6922f9fcec5aaac545159a3f13d483c
+  bytes: 1023488
+  npu: ethos-u55-256
+  core: cortex-m55-hp
+  clock_mhz: 400
+  quant: int8-sym-per-channel
+  input_shape:
+  - 1
+  - 1
+  - 128
+  - 200
+  build_default: false
+  graph:
+    partitions: 1
+    npu_ops: 697
+    cpu_ops: 3
+    cpu_compute_ops: 0
+    cpu_operators: []
+  memory:
+    mode: Shared_Sram
+    arena: 308240
+    method: 128933
+    weights: 1004960
+    cmd_stream: 15344
+  fit:
+    verdict: 'yes'
+    placement: fits_shared_sram
+    on_chip_kb: 427
+    external_ram: false
+  calibration:
+    source: corpus
+    n: 200
+  toolchain:
+    executorch: 1.2.0
+    vela: 5.2.0
+- file: arm/npu/efficientat-mn04_ethosu85.pte
+  sha256: 6abe59dcd367526f75e96819a29ebbe178deb35457242e39fe17714f53243f3a
+  bytes: 1179552
+  npu: ethos-u85-256
+  clock_mhz: 400
+  quant: int8-sym-per-channel
+  input_shape:
+  - 1
+  - 1
+  - 128
+  - 200
+  build_default: true
+  graph:
+    partitions: 1
+    npu_ops: 697
+    cpu_ops: 3
+    cpu_compute_ops: 0
+    cpu_operators: []
+  memory:
+    mode: Sram_Only
+    arena: 307200
+    method: 128921
+    weights: 1160592
+    cmd_stream: 15900
+  fit:
+    verdict: 'yes'
+    placement: fits_as_shipped
+    on_chip_kb: 1575
+    external_ram: false
+  calibration:
+    source: corpus
+    n: 200
+  toolchain:
+    executorch: 1.2.0
+    vela: 5.2.0
+board_images:
+- board: alif-e8
+  image: arm/prebuilt/efficientat-mn04_alif-e8.elf
+  sha256: 9cf067eba68556f57f73a751d77fd81ec6da5222a7efda21da151177a0ae26f2
+  program: arm/npu/efficientat-mn04_ethosu85.pte
+  memory_layout: full8
+  needs_full_sram: true
+files:
+- path: weights/audioset_labels.csv
+  sha256: cdd1049833c4b86127c2773ac0d14a2754b6a6d0d1798002ed5c66e699708429
+  bytes: 14675
+- path: weights/mn04_as_mAP_432.pt
+  sha256: 899a8c6217063f6941793102a2780b3dd788ab11fce468d9cf5f0577c453321c
+  bytes: 4066513
+capabilities:
+- npu-whole-graph
+- fits-sram
+- streaming
+- real-time
+- low-power-core

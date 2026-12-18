@@ -1,0 +1,35 @@
+# Generated. Edit metadata.yaml, not this file.
+format: 3
+model:
+  params: 37760256
+  macs: 20271120384
+  act_peak_mb: 9.7046
+programs: []
+board_images:
+- board: alif-e8
+  image: arm/prebuilt/whisper-tiny-en_alif-e8.elf
+  sha256: 1fdec3cc99a3f196582b4c607032f05156bee9bc921bc4b24f5f828e2d02e5f4
+  program: weights/whisper_tiny_en_e8.cms.bin
+  runtime: none
+  memory_layout: full8
+  needs_full_sram: true
+files:
+- path: weights/hf/model.safetensors
+  sha256: db59695928ded6043adaef491a53ef4e12da9611184d77c53baa691a60b958ad
+  bytes: 151060136
+- path: weights/whisper_tiny_en_e8.cms.bin
+  sha256: 905dd6bd323a01cd0203a004ffc82cbd79832a73ce2890d358c4ed9d876eee20
+  bytes: 100096
+- path: weights/whisper_tiny_en_e8.psram.bin
+  sha256: 790c60360f0246a16f1090bb64bfbdbf7e19a28720e8abd8b0fc92486d06f332
+  bytes: 41661376
+- path: arm/prebuilt/whisper-tiny-en-decoder-step.pte
+  sha256: 78ca37766cdf66d924add26386334f919bbf489281f19d286f242d27ad32e419
+  bytes: 118335248
+- path: arm/prebuilt/whisper-tiny-en-encoder.pte
+  sha256: b2eafed0a749710778e08be9a789572692b32780214b3160107befb4e36c85b3
+  bytes: 32903552
+- path: arm/prebuilt/whisper-tiny-en-xnnpack.pte
+  sha256: 3b7ad849a240a68282316d9e170343cf5396ac4ad72f72a179660e91f22946a1
+  bytes: 11756288
+capabilities: []

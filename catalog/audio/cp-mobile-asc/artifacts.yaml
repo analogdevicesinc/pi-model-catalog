@@ -1,0 +1,129 @@
+# Generated. Edit metadata.yaml, not this file.
+format: 3
+model:
+  params: 55380
+  macs: 32141880
+  act_peak_mb: 1.5625
+programs:
+- file: arm/npu/cp-mobile-asc_ethosu55-128.pte
+  sha256: fc89832e63956b57a1599744ba4881f17a62c36968079799743fcbbac5f8a8ae
+  bytes: 117024
+  npu: ethos-u55-128
+  core: cortex-m55-he
+  clock_mhz: 160
+  quant: int8-sym-per-channel
+  input_shape:
+  - 1
+  - 1
+  - 256
+  - 100
+  build_default: false
+  graph:
+    partitions: 1
+    npu_ops: 491
+    cpu_ops: 2
+    cpu_compute_ops: 0
+    cpu_operators: []
+  memory:
+    mode: Shared_Sram
+    arena: 618416
+    method: 128673
+    weights: 71744
+    cmd_stream: 42640
+  fit:
+    verdict: 'yes'
+    placement: fits_shared_sram
+    on_chip_kb: 730
+    external_ram: false
+  calibration:
+    source: corpus
+    n: 256
+  toolchain:
+    executorch: 1.2.0
+    vela: 5.2.0
+- file: arm/npu/cp-mobile-asc_ethosu55-256.pte
+  sha256: 9552161bebfe7bd9912341b1138916f161f1a54488c2eca0fba4adfdfb0014dc
+  bytes: 117072
+  npu: ethos-u55-256
+  core: cortex-m55-hp
+  clock_mhz: 400
+  quant: int8-sym-per-channel
+  input_shape:
+  - 1
+  - 1
+  - 256
+  - 100
+  build_default: false
+  graph:
+    partitions: 1
+    npu_ops: 491
+    cpu_ops: 2
+    cpu_compute_ops: 0
+    cpu_operators: []
+  memory:
+    mode: Shared_Sram
+    arena: 618416
+    method: 128673
+    weights: 71760
+    cmd_stream: 42664
+  fit:
+    verdict: 'yes'
+    placement: fits_shared_sram
+    on_chip_kb: 730
+    external_ram: false
+  calibration:
+    source: corpus
+    n: 256
+  toolchain:
+    executorch: 1.2.0
+    vela: 5.2.0
+- file: arm/npu/cp-mobile-asc_ethosu85.pte
+  sha256: 58bafa293365c1543641e3c56ef5cb22f7f9dd31af7cf8dab7f60c44e1237f3c
+  bytes: 118272
+  npu: ethos-u85-256
+  clock_mhz: 400
+  quant: int8-sym-per-channel
+  input_shape:
+  - 1
+  - 1
+  - 256
+  - 100
+  build_default: true
+  graph:
+    partitions: 1
+    npu_ops: 154
+    cpu_ops: 2
+    cpu_compute_ops: 0
+    cpu_operators: []
+  memory:
+    mode: Sram_Only
+    arena: 615200
+    method: 128661
+    weights: 75152
+    cmd_stream: 40604
+  fit:
+    verdict: 'yes'
+    placement: fits_as_shipped
+    on_chip_kb: 840
+    external_ram: false
+  calibration:
+    source: corpus
+    n: 256
+  toolchain:
+    executorch: 1.2.0
+    vela: 5.2.0
+board_images:
+- board: alif-e8
+  image: arm/prebuilt/cp-mobile-asc_alif-e8.elf
+  sha256: b7fd8ca48f7eb7d8f79781cd726c8f6b7b1a635f5da81b654fb33b06b5842884
+  program: arm/npu/cp-mobile-asc_ethosu85.pte
+  memory_layout: full8
+  needs_full_sram: true
+files:
+- path: weights/cp-mobile-asc.pt
+  sha256: 3f5310785c69116d8b66bb738d6212810d3318cdeddde1db633fd223d1ef7ddc
+  bytes: 261499
+capabilities:
+- npu-whole-graph
+- fits-sram
+- low-power-core

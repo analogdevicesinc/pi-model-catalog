@@ -1,0 +1,192 @@
+# Generated. Edit metadata.yaml, not this file.
+format: 3
+latency:
+- program: arm/npu/tinierhar_ethosu55-128.pte
+  program_sha256: e5d4732654057bbb2bb6bab8b408ee1aa8614258e5ded8f5d13a0ab2fb9beab9
+  npu: ethos-u55-128
+  measured_on: fvp
+  device: corstone-fvp
+  scope: whole_call
+  clock_mhz: 160
+  cycles: {npu: 431471, cpu: 33991, call: null}
+  ms: 2.909
+- program: arm/npu/tinierhar_ethosu55-256.pte
+  program_sha256: b3d409ea4fc48e39eebdd8e36c1fef27f0e5e8092fc2c5d2999274bae2e715b9
+  npu: ethos-u55-256
+  measured_on: silicon
+  device: alif-e8
+  scope: whole_call
+  clock_mhz: 400
+  cycles: {npu: null, cpu: null, call: 377183}
+  ms: 0.943
+  calls: 10
+  input: input/walking.csv
+  memory_layout: zoneAB
+- program: arm/npu/tinierhar_ethosu55-256.pte
+  program_sha256: b3d409ea4fc48e39eebdd8e36c1fef27f0e5e8092fc2c5d2999274bae2e715b9
+  npu: ethos-u55-256
+  measured_on: silicon
+  device: alif-e8
+  scope: npu_only
+  clock_mhz: 400
+  cycles: {npu: 273830, cpu: null, call: null}
+  ms: 0.685
+  calls: 43
+  placement: sram_staged
+  reference_check: {result: bit-exact, elements: 258, inputs: 43}
+- program: arm/npu/tinierhar_ethosu85.pte
+  program_sha256: f7ac5fd1e768814eebefdbda7fa9ec9ff663b3c49f035793e01d9c8b2018914b
+  npu: ethos-u85-256
+  measured_on: silicon
+  device: alif-e8
+  scope: whole_call
+  clock_mhz: 400
+  cycles: {npu: null, cpu: null, call: 142740}
+  ms: 0.357
+  calls: 10
+  input: input/walking.csv
+  memory_layout: zoneAB
+- program: arm/npu/tinierhar_ethosu85.pte
+  program_sha256: f7ac5fd1e768814eebefdbda7fa9ec9ff663b3c49f035793e01d9c8b2018914b
+  npu: ethos-u85-256
+  measured_on: silicon
+  device: alif-e8
+  scope: npu_only
+  clock_mhz: 400
+  cycles: {npu: 111055, cpu: null, call: null}
+  ms: 0.278
+  calls: 43
+  placement: sram_staged
+  reference_check: {result: bit-exact, elements: 258, inputs: 43}
+accuracy:
+- id: balanced_acc_test
+  metric: Balanced accuracy
+  model: fp32
+  value: 0.7674
+  data: KU-HAR, HHAR and WISDM test subjects (27), split by subject, standardised windows
+  n: 15565
+  measured_on: host
+  source: measured
+  headline: true
+  baselines:
+  - {name: majority class, value: 0.1667, beats: true}
+  - {name: random initialisation, value: 0.1667, beats: true}
+- id: acc_test
+  metric: Accuracy
+  model: fp32
+  value: 0.7482
+  data: KU-HAR, HHAR and WISDM test subjects (27), split by subject, standardised windows
+  n: 15565
+  measured_on: host
+  source: measured
+  headline: false
+- id: recall_walking
+  metric: Recall, walking
+  model: fp32
+  value: 0.8913
+  data: pooled test subjects, walking windows (18 subjects)
+  n: 3836
+  measured_on: host
+  source: measured
+  headline: false
+- id: recall_walking_upstairs
+  metric: Recall, walking upstairs
+  model: fp32
+  value: 0.7727
+  data: pooled test subjects, walking upstairs windows (3 subjects)
+  n: 1566
+  measured_on: host
+  source: measured
+  headline: false
+- id: recall_walking_downstairs
+  metric: Recall, walking downstairs
+  model: fp32
+  value: 0.9621
+  data: pooled test subjects, walking downstairs windows (3 subjects)
+  n: 1426
+  measured_on: host
+  source: measured
+  headline: false
+- id: recall_sitting
+  metric: Recall, sitting
+  model: fp32
+  value: 0.5604
+  data: pooled test subjects, sitting windows (25 subjects)
+  n: 4397
+  measured_on: host
+  source: measured
+  headline: false
+- id: recall_standing
+  metric: Recall, standing
+  model: fp32
+  value: 0.7436
+  data: pooled test subjects, standing windows (25 subjects)
+  n: 3662
+  measured_on: host
+  source: measured
+  headline: false
+- id: recall_laying
+  metric: Recall, laying
+  model: fp32
+  value: 0.674
+  data: pooled test subjects, laying windows (13 subjects, KU-HAR only)
+  n: 678
+  measured_on: host
+  source: measured
+  headline: false
+- id: balanced_acc_ku_har
+  metric: Balanced accuracy, KU-HAR
+  model: fp32
+  value: 0.7482
+  data: KU-HAR test subjects (15), all six classes
+  n: 2329
+  measured_on: host
+  source: measured
+  headline: false
+- id: balanced_acc_hhar
+  metric: Balanced accuracy, HHAR
+  model: fp32
+  value: 0.83
+  data: HHAR test users (2), five classes (no laying)
+  n: 9066
+  measured_on: host
+  source: measured
+  headline: false
+- id: balanced_acc_wisdm
+  metric: Balanced accuracy, WISDM
+  model: fp32
+  value: 0.6113
+  data: WISDM test subjects (10), walking, sitting and standing
+  n: 4170
+  measured_on: host
+  source: measured
+  headline: false
+- id: balanced_acc_bandlimit_9hz
+  metric: Balanced accuracy, input low-passed at 9 Hz
+  model: fp32
+  value: 0.7179
+  data: the same 15,565 test windows, 4th-order zero-phase low-pass at 9 Hz before standardisation
+  n: 15565
+  measured_on: host
+  source: measured
+  headline: false
+- id: recall_laying_bandlimit_9hz
+  metric: Recall, laying, input low-passed at 9 Hz
+  model: fp32
+  value: 0.4027
+  data: the same 678 laying test windows (13 subjects, KU-HAR only), 4th-order zero-phase low-pass at 9 Hz before standardisation
+  n: 678
+  measured_on: host
+  source: measured
+  headline: false
+- id: int8_balanced_acc_test
+  metric: Balanced accuracy
+  model: arm/npu/tinierhar_ethosu85.pte
+  value: 0.7684
+  data: the same 15,565 test windows, the int8 graph on the host
+  n: 15565
+  measured_on: host
+  source: measured
+  headline: false
+  verdict: usable
+  vs_fp32: balanced_acc_test

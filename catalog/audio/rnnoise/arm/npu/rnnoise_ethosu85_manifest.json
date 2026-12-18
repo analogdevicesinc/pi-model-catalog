@@ -1,0 +1,43 @@
+{
+  "model": "rnnoise",
+  "description": "ExecuTorch ARM Ethos-U85 whole-graph lowering of rnnoise (PT2E int8), one 10 ms hop per call.",
+  "vela": {
+    "accelerator": "ethos-u85-256",
+    "system_config": "Ethos_U85_SYS_Flash_High",
+    "memory_mode": "Sram_Only",
+    "npu_ops": 320,
+    "cpu_ops": 2,
+    "cpu_compute_ops": 0,
+    "cpu_compute_operators": [],
+    "partitions": 1
+  },
+  "sizes": {
+    "cmd_stream_bytes": 7280,
+    "weights_bytes": 2979360,
+    "arena_bytes": 7296,
+    "runtime_bytes": 9488,
+    "sram_bytes": 3003424,
+    "nvm_bytes": 2986640
+  },
+  "input_shape": [
+    1,
+    1603
+  ],
+  "quantization": {
+    "activations": "int8"
+  },
+  "weights_digest": "sd1:c95b991165066aac635a7b5b86c56bbf1135d3e269c76a3213a153940fd41b97",
+  "weights_digest_source": "state_dict",
+  "calibration": {
+    "source": "vctk",
+    "chain": "python/rnnoise_dsp.py features -> packed IFM, state carried hop to hop from a fresh stream",
+    "n": 512,
+    "note": "32 training mixtures, VCTK 0.92 (CC BY 4.0) speech over FSD50K CC0 / CC BY training-bucket noise at 0, 5, 10 and 15 dB SNR, resampled 16 to 48 kHz, 16 hops each with the conv2 history and GRU states the streaming loop carries; no speaker or Freesound uploader from any validation or test set"
+  },
+  "toolchain": {
+    "executorch": "1.2.0",
+    "torch": "2.11.0",
+    "vela": "5.2.0"
+  },
+  "program_sha256": "8a94a9d12815dbd497629fa4774fd7cf6f57cf88cea9754c28a3ef3796ff60b1"
+}

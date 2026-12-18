@@ -1,0 +1,97 @@
+# Generated. Edit metadata.yaml, not this file.
+format: 3
+model:
+  params: 1186346
+  macs: 450712800
+programs:
+- file: arm/npu/nanodet-plus-m_ethosu55-256.pte
+  sha256: 103e6d5a54924b944d84e8bcb86907a1dfa2856d017852b1bf4c3b8f0c721cef
+  bytes: 3935200
+  npu: ethos-u55-256
+  core: cortex-m55-hp
+  clock_mhz: 400
+  quant: int8-sym-per-channel
+  input_shape:
+  - 1
+  - 3
+  - 320
+  - 320
+  build_default: false
+  graph:
+    partitions: 16
+    npu_ops: 2010
+    cpu_ops: 106
+    cpu_compute_ops: 26
+    cpu_operators:
+    - aten::permute_copy
+    - aten::upsample_bilinear2d
+    - dim_order_ops::_clone_dim_order
+  memory:
+    mode: Shared_Sram
+    arena: 2457600
+    method: 1971200
+    weights: 3668736
+    cmd_stream: 213080
+  fit:
+    verdict: 'yes'
+    placement: fits_shared_sram
+    on_chip_kb: 4325
+    external_ram: false
+  calibration:
+    source: corpus
+    n: 256
+  toolchain:
+    executorch: 1.2.0
+    vela: 5.2.0
+- file: arm/npu/nanodet-plus-m_ethosu85.pte
+  sha256: e7c2c87c68d424971432a18b2c6012a285e14ce5a5d4744f74641fa65bf70d9e
+  bytes: 3177200
+  npu: ethos-u85-256
+  clock_mhz: 400
+  quant: int8-sym-per-channel
+  input_shape:
+  - 1
+  - 3
+  - 320
+  - 320
+  build_default: true
+  graph:
+    partitions: 1
+    npu_ops: 2139
+    cpu_ops: 2
+    cpu_compute_ops: 0
+    cpu_operators: []
+  memory:
+    mode: Sram_Only
+    arena: 2457600
+    method: 1536669
+    weights: 3103472
+    cmd_stream: 71204
+  fit:
+    verdict: 'yes'
+    placement: fits_as_shipped
+    on_chip_kb: 7001
+    external_ram: false
+  calibration:
+    source: corpus
+    n: 256
+  toolchain:
+    executorch: 1.2.0
+    vela: 5.2.0
+board_images:
+- board: alif-e8
+  image: arm/prebuilt/nanodet-plus-m_alif-e8.elf
+  sha256: 684b4c454a7a9d5178f9b5f1afe9819c950affde5b3b677cc8cee49dd9878656
+  program: arm/npu/nanodet-plus-m_ethosu85.pte
+  memory_layout: full8
+  needs_full_sram: true
+files:
+- path: weights/nanodet-plus-m_320.onnx
+  sha256: 5a6ab31a1f6abea68ec233f4d3dd2406991c7618c0acc2eee8b83039459c2d83
+  bytes: 4786909
+- path: arm/prebuilt/nanodet-plus-m-xnnpack.pte
+  sha256: 1e5c57edf58a7f5f1a5696a6bb122d1d1fe9146ad0bbacf159d2d41d6d8ea910
+  bytes: 4903872
+capabilities:
+- npu-whole-graph
+- fits-sram

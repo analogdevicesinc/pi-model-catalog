@@ -1,0 +1,71 @@
+# Generated. Edit metadata.yaml, not this file.
+format: 3
+model:
+  params: 3718537
+  macs: 69444672
+app:
+  state_bytes: 14220
+programs:
+- file: arm/npu/yamnet_ethosu85.pte
+  sha256: c90733fd3ea49bd5e847b9f23e771744d957f3e2e55d484fc1fa802b16b14eb5
+  bytes: 4031808
+  npu: ethos-u85-256
+  clock_mhz: 400
+  quant: a16w8-sym-per-channel
+  input_shape:
+  - 1
+  - 1
+  - 96
+  - 64
+  build_default: true
+  graph:
+    partitions: 1
+    npu_ops: 242
+    cpu_ops: 3
+    cpu_compute_ops: 0
+    cpu_operators: []
+  memory:
+    mode: Sram_Only
+    arena: 589824
+    method: 36864
+    weights: 4011040
+    cmd_stream: 17840
+  fit:
+    verdict: 'yes'
+    placement: fits_as_shipped
+    on_chip_kb: 4547
+    external_ram: false
+  calibration:
+    source: corpus
+    n: 512
+  toolchain:
+    executorch: 1.2.0
+    vela: 5.2.0
+board_images:
+- board: alif-e8
+  image: arm/prebuilt/yamnet_alif-e8.elf
+  sha256: aa1b95a48755051ffaa6cc1dadb2eb44445ebffa58e0d01f987903216ab84728
+  program: arm/npu/yamnet_ethosu85.pte
+  memory_layout: full8
+  needs_full_sram: true
+files:
+- path: weights/yamnet.safetensors
+  sha256: 6d8588c44ba07a41040ac72f613e741e3b73742d2e5dc89164fb816c5f5176b8
+  bytes: 14923052
+- path: weights/yamnet_class_map.csv
+  sha256: cdf24d193e196d9e95912a2667051ae203e92a2ba09449218ccb40ef787c6df2
+  bytes: 14096
+- path: weights/yamnet_int8.onnx
+  sha256: df5d6b492248a346d205ca8c2f3e20702901567eb1d30e74e3b9f1f4996f92c6
+  bytes: 6806897
+- path: arm/prebuilt/yamnet-xnnpack.pte
+  sha256: 2e524abab83314039a0163e32eb46677d090c4530a851a828941235347eaa156
+  bytes: 14943652
+- path: arm/prebuilt/yamnet_int8.onnx
+  sha256: df5d6b492248a346d205ca8c2f3e20702901567eb1d30e74e3b9f1f4996f92c6
+  bytes: 6806897
+capabilities:
+- npu-whole-graph
+- fits-sram
+- streaming
+- real-time

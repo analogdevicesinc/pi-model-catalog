@@ -1,0 +1,22 @@
+# Generated. Edit metadata.yaml, not this file.
+format: 3
+model:
+  params: 28869920
+  macs: 3138336
+programs: []
+board_images:
+- board: alif-e8
+  image: arm/prebuilt/tiny-slm-e8_alif-e8.elf
+  sha256: 67e67de78cfd8ab61f2e5b941fc84be536f04ede14989b08d8ea7662b52e9310
+  program: weights/head_u85.bin
+  runtime: none
+  memory_layout: full8
+  needs_full_sram: true
+files:
+- path: weights/head_u85.bin
+  sha256: 7a5beac67215d831bc368cae1d92c2cea28e1f8f24c9a25ad02ff0c3e879e68f
+  bytes: 1902592
+- path: weights/model.bin
+  sha256: 1d8326c05c383ccfa615f5455575802817cb453dbc7ab28875d41a9dbb45477e
+  bytes: 14912348
+capabilities: []

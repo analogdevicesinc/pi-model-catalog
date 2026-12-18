@@ -1,0 +1,140 @@
+# Generated. Edit metadata.yaml, not this file.
+format: 3
+model:
+  params: 34049
+  macs: 2154496
+app:
+  state_bytes: 0
+programs:
+- file: arm/npu/prnet_ethosu55-128.pte
+  sha256: 4350a2ddb8b3389ab2909d6c5312f798cc57f7026a938f338c543d10375d70ee
+  bytes: 41680
+  npu: ethos-u55-128
+  core: cortex-m55-he
+  clock_mhz: 160
+  quant: int8-sym-per-channel
+  input_shape:
+  - 1
+  - 64
+  - 6
+  build_default: false
+  graph:
+    partitions: 1
+    npu_ops: 43
+    cpu_ops: 2
+    cpu_compute_ops: 0
+    cpu_operators: []
+  memory:
+    mode: Shared_Sram
+    arena: 16640
+    method: 2593
+    weights: 38096
+    cmd_stream: 944
+  fit:
+    verdict: 'yes'
+    placement: fits_shared_sram
+    on_chip_kb: 19
+    external_ram: false
+  calibration:
+    source: generator
+    n: 200
+  toolchain:
+    executorch: 1.2.0
+    vela: 5.2.0
+- file: arm/npu/prnet_ethosu55-256.pte
+  sha256: b9da2221b72107de9a03cdac19cd10f4698329524cd4a583a09001b2a7466127
+  bytes: 41680
+  npu: ethos-u55-256
+  core: cortex-m55-hp
+  clock_mhz: 400
+  quant: int8-sym-per-channel
+  input_shape:
+  - 1
+  - 64
+  - 6
+  build_default: false
+  graph:
+    partitions: 1
+    npu_ops: 43
+    cpu_ops: 2
+    cpu_compute_ops: 0
+    cpu_operators: []
+  memory:
+    mode: Shared_Sram
+    arena: 16640
+    method: 2593
+    weights: 38096
+    cmd_stream: 944
+  fit:
+    verdict: 'yes'
+    placement: fits_shared_sram
+    on_chip_kb: 19
+    external_ram: false
+  calibration:
+    source: generator
+    n: 200
+  toolchain:
+    executorch: 1.2.0
+    vela: 5.2.0
+- file: arm/npu/prnet_ethosu85.pte
+  sha256: d3a9f2c12b965d20e5630e135f447d827c4ece47630f42bef183b00c62b3bbc5
+  bytes: 52896
+  npu: ethos-u85-256
+  clock_mhz: 400
+  quant: a16w8-sym-per-channel
+  input_shape:
+  - 1
+  - 64
+  - 6
+  build_default: true
+  graph:
+    partitions: 1
+    npu_ops: 43
+    cpu_ops: 2
+    cpu_compute_ops: 0
+    cpu_operators: []
+  memory:
+    mode: Sram_Only
+    arena: 65536
+    method: 2965
+    weights: 43808
+    cmd_stream: 6564
+  fit:
+    verdict: 'yes'
+    placement: fits_as_shipped
+    on_chip_kb: 117
+    external_ram: false
+  calibration:
+    source: generator
+    n: 200
+  toolchain:
+    executorch: 1.2.0
+    vela: 5.2.0
+board_images:
+- board: alif-e8
+  image: arm/prebuilt/prnet_alif-e8.elf
+  sha256: 7557ec9123e1dbceb08c818339e49c70605e802e04236aa5ec732604d68c92eb
+  program: arm/npu/prnet_ethosu85.pte
+  memory_layout: zoneAB
+  needs_full_sram: false
+files:
+- path: weights/prnet.onnx
+  sha256: 9a5b62da05bcac1293b307db87a9f5e0b6df91cc0111955c4b5e8a4b605ad1a6
+  bytes: 138627
+- path: weights/prnet.pt
+  sha256: 97ec4536989c33a95ec6b1710df7c6ad41f4aea8fb8368ab9a5fbc8819ac95b7
+  bytes: 140453
+- path: weights/prnet_int8.onnx
+  sha256: e69fb0c5b1b144c7994a10c124919c1aec9a8c9f50af808c863301621887ccf7
+  bytes: 41748
+- path: weights/prnet_int8.tflite
+  sha256: 1c4ee8c7a63b2ff7cab78ed511e991eeaf2b6334108c9b4965a7a16532463beb
+  bytes: 48008
+- path: arm/prebuilt/prnet_int8.onnx
+  sha256: e69fb0c5b1b144c7994a10c124919c1aec9a8c9f50af808c863301621887ccf7
+  bytes: 41748
+capabilities:
+- npu-whole-graph
+- fits-sram
+- streaming
+- real-time

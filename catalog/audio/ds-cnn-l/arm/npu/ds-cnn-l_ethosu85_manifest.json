@@ -1,0 +1,47 @@
+{
+  "model": "ds-cnn-l",
+  "description": "ExecuTorch ARM Ethos-U85 whole-graph lowering of ds-cnn-l (PT2E int8).",
+  "vela": {
+    "accelerator": "ethos-u85-256",
+    "system_config": "Ethos_U85_SYS_Flash_High",
+    "memory_mode": "Sram_Only",
+    "npu_ops": 77,
+    "cpu_ops": 2,
+    "cpu_compute_ops": 0,
+    "cpu_compute_operators": [],
+    "partitions": 1
+  },
+  "sizes": {
+    "cmd_stream_bytes": 1644,
+    "weights_bytes": 518512,
+    "arena_bytes": 218880,
+    "runtime_bytes": 10469,
+    "sram_bytes": 749505,
+    "nvm_bytes": 520156
+  },
+  "input_shape": [
+    1,
+    1,
+    49,
+    40
+  ],
+  "resolved_via": "class:DSCNNLarge+ds_cnn_l.pt",
+  "weights_digest": "sd1:85c256e1fa62fc176f0c3fca88d69f815483114e3e9e88be1f2c2d2d90f42113",
+  "weights_digest_source": "state_dict",
+  "calibration": {
+    "source": "speech_commands",
+    "chain": "demo.compute_mel(demo.load_audio(path))",
+    "n": 256,
+    "tensor_sha256": "807a22124efef72c061ed01797a8eae73aac980cca7d853d8781e3b73b28edf6",
+    "note": "Speech Commands v2 official train list (CC BY 4.0), class-stratified over the twelve outputs: one-second windows, per class the train files sorted by path and every k-th taken; silence windows cut from the corpus background-noise recordings; no file or speaker from the validation or test list"
+  },
+  "toolchain": {
+    "executorch": "1.2.0",
+    "torch": "2.11.0",
+    "vela": "5.2.0"
+  },
+  "quantization": {
+    "activations": "int8"
+  },
+  "program_sha256": "d264e650fd179fd643d2a9f1866eb07c61de3130661fa9314e73e01ecaf3b903"
+}

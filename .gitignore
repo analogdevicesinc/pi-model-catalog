@@ -1,0 +1,19 @@
+# What creating the environment, running and building leave in a clone, and editor settings.
+
+# Python environment and bytecode
+.venv/
+__pycache__/
+*.pyc
+
+# Editor settings
+.vscode/
+
+# Toolchain, ExecuTorch and packs that boards/alif-e8/setup.py fetches, and its build cache
+/boards/alif-e8/deps/
+/boards/alif-e8/build/
+
+# Images that boards/alif-e8/build.py writes into a model's arm/build/
+/catalog/*/*/arm/build/
+
+# Audio that boards/alif-e8/run.py writes for models that produce audio
+*_e8.wav

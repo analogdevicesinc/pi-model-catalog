@@ -1,0 +1,54 @@
+{
+  "model": "vq-bet",
+  "description": "ExecuTorch ARM Ethos-U85 lowering of vq-bet (PT2E int8). 3 delegated partition(s) cover part of the graph; 40 compute kernel call(s) run on the Cortex-M55 per inference.",
+  "vela": {
+    "accelerator": "ethos-u85-256",
+    "system_config": "Ethos_U85_SYS_Flash_High",
+    "memory_mode": "Sram_Only",
+    "npu_ops": 1178,
+    "cpu_ops": 48,
+    "cpu_compute_ops": 40,
+    "cpu_compute_operators": [
+      "aten::arange",
+      "aten::argmax",
+      "aten::ge",
+      "aten::scalar_tensor",
+      "aten::sub",
+      "aten::unsqueeze_copy",
+      "aten::where",
+      "dim_order_ops::_to_dim_order_copy"
+    ],
+    "partitions": 3
+  },
+  "sizes": {
+    "cmd_stream_bytes": 34992,
+    "weights_bytes": 638752,
+    "arena_bytes": 20736,
+    "runtime_bytes": 16445,
+    "sram_bytes": 710925,
+    "nvm_bytes": 673744
+  },
+  "input_shape": [
+    1,
+    8,
+    20
+  ],
+  "quantization": {
+    "activations": "int8"
+  },
+  "resolved_via": "fn:load_model",
+  "weights_digest": "sd1:c2ef922245aa27f2dc1608c0290b0212062294e607fdbb50af8c4103c94219f6",
+  "weights_digest_source": "state_dict",
+  "weights_digest_basis": "byte-identical reproduction",
+  "calibration": {
+    "source": "supplied by the entry's exporter",
+    "n": 256,
+    "note": "The first 256 windows of the training split, one batch each."
+  },
+  "toolchain": {
+    "executorch": "1.2.0",
+    "torch": "2.11.0",
+    "vela": "5.2.0"
+  },
+  "program_sha256": "66ab27cb5cc76b219ffb70e3f67783f1023e36a4c4f89bab99b701013ec1bbdc"
+}

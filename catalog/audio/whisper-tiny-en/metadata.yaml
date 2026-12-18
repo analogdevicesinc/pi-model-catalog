@@ -1,0 +1,72 @@
+format: 3
+id: audio/whisper-tiny-en
+name: Whisper-tiny.en
+headline: English speech recognition with a small encoder-decoder transformer
+description: A transformer encoder reads an 80-band log-mel spectrogram of a fixed 30 s window, and a decoder greedily writes BPE text tokens.
+intended_use: Transcribing English speech to text on the device, for voice notes, captions and voice interfaces.
+shows: On the DK-E8 its own firmware runs Whisper as 39 Ethos-U85 programs, with the front end, LayerNorms and decoder attention on the Cortex-M55.
+domain: audio
+task: asr
+architecture: encoder-decoder-transformer
+framework: pytorch
+input:
+  type: audio
+  sample_rate: 16000
+  channels: 1
+  features:
+    window_ms: 30000
+    feature: log-mel
+    n_mels: 80
+    n_fft: 400
+    hop_length: 160
+    window_samples: 480000
+    encoder_input_shape: [1, 80, 3000]
+  description: 16 kHz mono audio, padded or cut to 30 s, as an 80 x 3000 log-mel spectrogram
+output:
+  type: tokens
+  details:
+    vocab_size: 51864
+    tokenizer: whisper-tiny.en-bpe
+  description: BPE token ids decoded to text by the whisper tokenizer; English-only variant.
+post_processing: The Cortex-M55 computes the log-mel, the LayerNorms and the decoder attention, and runs the greedy decode.
+quantization:
+  weights: fp32
+  scheme: ptq
+  calibration: corpus
+license:
+  spdx: MIT
+  url: https://github.com/openai/whisper/blob/main/LICENSE
+  tier: commercial
+upstream:
+  source: https://huggingface.co/openai/whisper-tiny.en
+  paper: https://cdn.openai.com/papers/whisper.pdf
+  weights: upstream-pretrained
+  weights_note: OpenAI whisper-tiny.en checkpoint from Hugging Face, unmodified.
+  training_corpora:
+  - {corpus: whisper_mix, reached: upstream}
+  - {corpus: librispeech, reached: calibration}
+  weights_url: https://huggingface.co/openai/whisper-tiny.en/resolve/main/model.safetensors
+  weights_sha256: db59695928ded6043adaef491a53ef4e12da9611184d77c53baa691a60b958ad
+  weights_size_bytes: 151060136
+  weights_hf_id: openai/whisper-tiny.en
+samples:
+- {filename: speech_clean_16k.wav, label: Clean speech, default: true}
+- {filename: clean_speech.wav, label: 'Read speech, studio quality'}
+- {filename: noisy_cafe.wav, label: Speech in cafe noise}
+- {filename: phone_quality.wav, label: Phone-quality speech}
+- {filename: accented_speech.wav, label: Accented speech proxy}
+- {filename: librispeech_1089.wav, label: '30 s of read speech, speaker 1089'}
+- {filename: librispeech_2830.wav, label: '30 s of read speech, speaker 2830'}
+notices:
+- 'Output of this model is AI-generated and may be inaccurate. The reference implementation marks each output in a machine-readable format as artificially generated using an `ai_generated: true` field in every result of the laptop demo and the DK-E8 runner. Do not remove or disable this marking.'
+limitations:
+- 'An encoder with 8-bit activations throughout transcribes nothing; the DK-E8 image keeps 16 bits.'
+- 'Does not fit on chip; the DK-E8 image keeps its model in external PSRAM and uses all 8 MiB of SRAM.'
+- 'English only; on the DK-E8 a window holds at most 10 s of audio, and longer audio is decoded in windows.'
+- 'Word error rate is an upper bound; the unpublished training audio may include the LibriSpeech test speakers.'
+- 'Hallucinates on silence, tones and noise, and long hallucinations stretch decode time; gate it with a VAD.'
+references:
+- Radford et al., Robust Speech Recognition via Large-Scale Weak Supervision, OpenAI, 2022.
+related: []
+tags: [audio, asr, speech-recognition, transformer, encoder-decoder, english, whisper]
+status: built

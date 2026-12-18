@@ -1,0 +1,151 @@
+# Generated. Edit metadata.yaml, not this file.
+format: 3
+latency:
+- program: arm/npu/xlsr_ethosu55-256.pte
+  program_sha256: 85012568c32928e5db4a5dd491aebef75ab67b42fda27f877962d4dec51f0c60
+  npu: ethos-u55-256
+  measured_on: silicon
+  device: alif-e8
+  scope: npu_only
+  clock_mhz: 400
+  cycles: {npu: 20614587, cpu: null, call: null}
+  ms: 51.536
+  calls: 1
+  placement: sram_staged
+  reference_check: {result: bit-exact, elements: 1572864, inputs: 1}
+- program: arm/npu/xlsr_ethosu55-256.pte
+  program_sha256: 85012568c32928e5db4a5dd491aebef75ab67b42fda27f877962d4dec51f0c60
+  npu: ethos-u55-256
+  measured_on: fvp
+  device: corstone-fvp
+  scope: whole_call
+  clock_mhz: 400
+  cycles: {npu: 22481436, cpu: 112427393, call: null}
+  ms: 337.272
+- program: arm/npu/xlsr_ethosu85.pte
+  program_sha256: a2a848c5581f3a1ccec2396c6480e505585899bea763ed0f1b5f95e0cea3a7f3
+  npu: ethos-u85-256
+  measured_on: silicon
+  device: alif-e8
+  scope: whole_call
+  clock_mhz: 400
+  cycles: {npu: null, cpu: null, call: 20696117}
+  ms: 51.74
+  calls: 10
+  input: input/cat.jpg
+  memory_layout: full8
+- program: arm/npu/xlsr_ethosu85.pte
+  program_sha256: a2a848c5581f3a1ccec2396c6480e505585899bea763ed0f1b5f95e0cea3a7f3
+  npu: ethos-u85-256
+  measured_on: silicon
+  device: alif-e8
+  scope: npu_only
+  clock_mhz: 400
+  cycles: {npu: 17754230, cpu: null, call: null}
+  ms: 44.386
+  calls: 4
+  placement: sram_staged
+  reference_check: {result: bit-exact, elements: 3145728, inputs: 4}
+accuracy:
+- id: psnr_13_fp32
+  metric: PSNR, 13 held-out images
+  unit: dB
+  model: fp32
+  value: 30.6178
+  data: QDQ-folded float graph, 10 photographs and 3 rendered patterns not used for calibration
+  n: 13
+  measured_on: host
+  source: measured
+  headline: false
+- id: psnr_photos
+  metric: PSNR
+  unit: dB
+  model: weights/xlsr_w8a8.onnx
+  value: 29.5995
+  data: w8a8 ONNX checkpoint, 11 photographs, each against a 512x512 reference built from itself
+  n: 11
+  measured_on: host
+  source: measured
+  headline: true
+  baselines:
+  - {name: bicubic x4, value: 29.1692, beats: true}
+- id: psnr_13_u85
+  metric: PSNR, 13 held-out images
+  unit: dB
+  model: arm/npu/xlsr_ethosu85.pte
+  value: 30.3755
+  data: 10 photographs and 3 rendered patterns not used for calibration
+  n: 13
+  measured_on: host
+  source: measured
+  headline: true
+  verdict: usable
+  vs_fp32: psnr_13_fp32
+- id: photo_win_rate
+  metric: Photographs beating bicubic
+  unit: fraction
+  model: weights/xlsr_w8a8.onnx
+  value: 0.9091
+  data: the same 11 photographs
+  n: 11
+  measured_on: host
+  source: measured
+  headline: false
+- id: render_gain
+  metric: PSNR gain over bicubic, drawings
+  unit: dB
+  model: weights/xlsr_w8a8.onnx
+  value: 1.957
+  data: the two bundled drawings, street.jpg and face.jpg
+  n: 2
+  measured_on: host
+  source: measured
+  headline: false
+- id: psnr_street
+  metric: PSNR, street.jpg
+  unit: dB
+  model: weights/xlsr_w8a8.onnx
+  value: 32.15
+  data: bundled street.jpg, a drawing, against a reference built from itself
+  n: 1
+  measured_on: host
+  source: measured
+  headline: false
+  baselines:
+  - {name: bicubic x4, value: 29.374, beats: true}
+- id: psnr_cat
+  metric: PSNR, cat.jpg
+  unit: dB
+  model: weights/xlsr_w8a8.onnx
+  value: 28.768
+  data: bundled cat.jpg, a photograph, against a reference built from itself
+  n: 1
+  measured_on: host
+  source: measured
+  headline: false
+  baselines:
+  - {name: bicubic x4, value: 28.607, beats: true}
+- id: psnr_face
+  metric: PSNR, face.jpg
+  unit: dB
+  model: weights/xlsr_w8a8.onnx
+  value: 38.652
+  data: bundled face.jpg, a drawing, against a reference built from itself
+  n: 1
+  measured_on: host
+  source: measured
+  headline: false
+  baselines:
+  - {name: bicubic x4, value: 37.514, beats: true}
+- id: psnr_13_onnx
+  metric: PSNR, 13 held-out images
+  unit: dB
+  model: weights/xlsr_w8a8.onnx
+  value: 30.4805
+  data: w8a8 ONNX checkpoint, 10 photographs and 3 rendered patterns not used for calibration
+  n: 13
+  measured_on: host
+  source: measured
+  headline: false
+  baselines:
+  - {name: bicubic x4, value: 30.2018, beats: true}

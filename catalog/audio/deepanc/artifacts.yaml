@@ -1,0 +1,129 @@
+# Generated. Edit metadata.yaml, not this file.
+format: 3
+model:
+  params: 93409
+  macs: 1478656
+  act_peak_mb: 0.0111
+app:
+  state_bytes: 648
+programs:
+- file: arm/npu/deepanc_ethosu55-128.pte
+  sha256: e4fd8218546b10bab04e1518a334377025446a9954f0e7a784ac22a56c02e6e4
+  bytes: 202400
+  npu: ethos-u55-128
+  core: cortex-m55-he
+  clock_mhz: 160
+  quant: int8-sym-per-channel
+  input_shape:
+  - 1
+  - 178
+  build_default: false
+  graph:
+    partitions: 1
+    npu_ops: 187
+    cpu_ops: 2
+    cpu_compute_ops: 0
+    cpu_operators: []
+  memory:
+    mode: Shared_Sram
+    arena: 11392
+    method: 1761
+    weights: 182720
+    cmd_stream: 17036
+  fit:
+    verdict: 'yes'
+    placement: fits_shared_sram
+    on_chip_kb: 13
+    external_ram: false
+  calibration:
+    source: corpus
+    n: 256
+  toolchain:
+    executorch: 1.2.0
+    vela: 5.2.0
+- file: arm/npu/deepanc_ethosu55-256.pte
+  sha256: 8212908eabc6499d78ad29afd666f5cd6726a455ae34252d7a59a252c398e65d
+  bytes: 202240
+  npu: ethos-u55-256
+  core: cortex-m55-hp
+  clock_mhz: 400
+  quant: int8-sym-per-channel
+  input_shape:
+  - 1
+  - 178
+  build_default: false
+  graph:
+    partitions: 1
+    npu_ops: 187
+    cpu_ops: 2
+    cpu_compute_ops: 0
+    cpu_operators: []
+  memory:
+    mode: Shared_Sram
+    arena: 11392
+    method: 1761
+    weights: 182688
+    cmd_stream: 16900
+  fit:
+    verdict: 'yes'
+    placement: fits_shared_sram
+    on_chip_kb: 13
+    external_ram: false
+  calibration:
+    source: corpus
+    n: 256
+  toolchain:
+    executorch: 1.2.0
+    vela: 5.2.0
+- file: arm/npu/deepanc_ethosu85.pte
+  sha256: 1d5c88421a2504ab29ef0205bf6ee0136c1bdbef43460c89b62100c8dee93c2a
+  bytes: 292288
+  npu: ethos-u85-256
+  clock_mhz: 400
+  quant: a16w8-sym-per-channel
+  input_shape:
+  - 1
+  - 178
+  build_default: true
+  graph:
+    partitions: 1
+    npu_ops: 272
+    cpu_ops: 2
+    cpu_compute_ops: 0
+    cpu_operators: []
+  memory:
+    mode: Sram_Only
+    arena: 62448
+    method: 2101
+    weights: 231152
+    cmd_stream: 58612
+  fit:
+    verdict: 'yes'
+    placement: fits_as_shipped
+    on_chip_kb: 347
+    external_ram: false
+  calibration:
+    source: corpus
+    n: 512
+  toolchain:
+    executorch: 1.2.0
+    vela: 5.2.0
+board_images:
+- board: alif-e8
+  image: arm/prebuilt/deepanc_alif-e8.elf
+  sha256: 98f09783a943483dfb82b0acc59b03c7c34144f8ec9cdd1df3d7da7f0f0c8417
+  program: arm/npu/deepanc_ethosu85.pte
+  memory_layout: zoneAB
+  needs_full_sram: false
+files:
+- path: weights/deepanc.pt
+  sha256: bfff163eaf5071e06f7bca302a46102e7cf283ef1deafadc57edeb9ce1d67479
+  bytes: 376645
+- path: arm/prebuilt/deepanc-xnnpack.pte
+  sha256: d394f4b1cbb351da5e1e7805cdaa47766cede71749ec0508af5de6e6d45dcc02
+  bytes: 413188
+capabilities:
+- npu-whole-graph
+- fits-sram
+- streaming
+- real-time

@@ -1,0 +1,61 @@
+{
+  "model": "xlsr",
+  "description": "ExecuTorch ARM Ethos-U55 lowering of xlsr (PT2E int8), compiled for the 256-MAC configuration.",
+  "vela": {
+    "accelerator": "ethos-u55-256",
+    "system_config": "Ethos_U55_High_End_Embedded",
+    "memory_mode": "Shared_Sram",
+    "npu_ops": 67,
+    "cpu_ops": 4,
+    "cpu_compute_ops": 1,
+    "cpu_compute_operators": [
+      "aten::permute_copy"
+    ],
+    "partitions": 2
+  },
+  "sizes": {
+    "cmd_stream_bytes": 30048,
+    "weights_bytes": 31185,
+    "arena_bytes": 1572864,
+    "runtime_bytes": 6291456,
+    "sram_bytes": 7925553,
+    "nvm_bytes": 61233
+  },
+  "input_shape": [
+    1,
+    3,
+    128,
+    128
+  ],
+  "outputs": [
+    {
+      "name": "image",
+      "shape": [
+        1,
+        3,
+        512,
+        512
+      ],
+      "dtype": "int8",
+      "scale": 0.004946368280798197,
+      "zero_point": -107
+    }
+  ],
+  "resolved_via": "onnx+fold_qdq_rawhead:none",
+  "weights_digest": "sd1:33385175d018fdfe0f888300db9e2f3c9d48e16a214b95c9a31dc1f79a06fd18",
+  "weights_digest_source": "onnx:weights/xlsr_w8a8.onnx",
+  "weights_digest_basis": "byte-identical reproduction",
+  "calibration": {
+    "source": "open_images_v7",
+    "chain": "demo.py degradation: centre square crop, bicubic 512x512, area 128x128, RGB / 255",
+    "n": 200,
+    "note": "200 Open Images V7 training-subset photographs (CC BY 2.0, one per Flickr author, credited in NOTICE), each degraded to the 128x128 tile python/demo.py feeds the model; disjoint by image and by author from every photograph the int8 programs are scored on"
+  },
+  "io_boundary": "int8",
+  "toolchain": {
+    "executorch": "1.2.0",
+    "torch": "2.11.0",
+    "vela": "5.2.0"
+  },
+  "program_sha256": "85012568c32928e5db4a5dd491aebef75ab67b42fda27f877962d4dec51f0c60"
+}

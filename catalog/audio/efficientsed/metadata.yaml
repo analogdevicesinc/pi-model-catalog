@@ -1,0 +1,73 @@
+format: 3
+id: audio/efficientsed
+name: EfficientSED fmn04+TF
+headline: Frame-level sound event detection over 447 AudioSet classes
+description: A width-0.4 MobileNetV3 reads a 10 s log-mel window and a two-layer rotary-attention head scores every 40 ms frame.
+intended_use: Detecting which sound events occur in an audio clip and when each one starts and ends.
+shows: A CNN with a rotary-attention head runs whole on the Ethos-U85 as an a16w8 program, sigmoids and softmaxes at 8-bit activations.
+domain: audio
+task: sound-event-detection
+architecture: frame-mobilenetv3-roformer
+framework: pytorch
+input:
+  type: audio
+  shape: [1, 1, 128, 1000]
+  sample_rate: 16000
+  channels: 1
+  features:
+    window_ms: 10000
+    hop_ms: 10
+    n_mels: 128
+    fmax_hz: 7000
+  description: one 10 s window of normalised log-mel, 128 bands by 1000 frames of 10 ms
+output:
+  type: class-score
+  shape: [1, 250, 447]
+  classes: 447
+  threshold: 0.3
+  details:
+    program_output: logits
+    activation: sigmoid
+    frame_ms: 40
+    median_filter_frames: 9
+  description: class logits for each of 250 frames of 40 ms; after the sigmoid, events are runs above the threshold
+post_processing: The Cortex-M55 computes the log-mel window, then median-filters and thresholds the logits into events.
+quantization:
+  weights: fp32
+  scheme: ptq
+  calibration: corpus
+license:
+  spdx: MIT
+  url: https://github.com/theMoro/EfficientSED/blob/main/LICENSE
+  tier: commercial
+upstream:
+  source: https://github.com/theMoro/EfficientSED
+  paper: https://arxiv.org/abs/2503.11373
+  weights: upstream-pretrained
+  weights_note: The authors' AudioSet Strong checkpoint fmn04+tf-104, unused clip-level head removed.
+  training_corpora:
+  - {corpus: audioset, reached: upstream}
+  - {corpus: fsd50k_cc0_ccby, reached: calibration}
+  weights_url: https://github.com/theMoro/EfficientSED/releases/download/v0.0.1/fmn04%2Btf-104_strong.pt
+  weights_sha256: d89e51d976f3b0f9676082416e983a874c837cebd37113f75498ae54d93366cd
+  weights_size_bytes: 3817996
+samples:
+- {filename: scene_speech_alarm_music.wav, label: 'Speech, alarm, music', default: true}
+- {filename: frying_bacon.wav, label: Bacon frying in a pan}
+- {filename: birds_and_wind.wav, label: Birds and wind}
+- {filename: knock_office_door.wav, label: Knocking on a door}
+- {filename: silence.wav, label: Silence}
+limitations:
+- No 8-bit or Ethos-U55 program; at 8-bit activations the network loses more than a quarter of its FSD50K mAP.
+- An idle input is not silent; faint white noise reads as Background noise. Gate on input level.
+- Finds under a fifth of assembled-scene events, few over steady sound; a level detector told the class wins.
+- One threshold serves all 447 classes, unevenly calibrated; no instrument classes, so instruments read Music.
+- Not streaming (10 s windows). Clip tagging ties audio/efficientat-mn04 run on its own training front end.
+references:
+- Morocutti et al., Exploring Performance-Complexity Trade-Offs in Sound Event Detection Models, EUSIPCO 2025 (code and checkpoint MIT).
+- Gemmeke et al., Audio Set, ICASSP 2017; Hershey et al., temporally-strong labels, ICASSP 2021 (labels CC BY 4.0; upstream training only).
+- Fonseca et al., FSD50K, an Open Dataset of Human-Labeled Sound Events, IEEE/ACM TASLP 2022 (CC0 and CC BY clips only).
+- Panayotov et al., LibriSpeech, an ASR corpus based on public domain audio books, ICASSP 2015 (CC BY 4.0).
+related: [audio/efficientat-mn04, audio/yamnet]
+tags: [sound-event-detection, audioset-strong, frame-level, multi-label, transformer, rotary-attention, mobilenetv3]
+status: built

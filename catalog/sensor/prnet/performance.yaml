@@ -1,0 +1,75 @@
+# Generated. Edit metadata.yaml, not this file.
+format: 3
+latency:
+- program: arm/npu/prnet_ethosu55-128.pte
+  program_sha256: 4350a2ddb8b3389ab2909d6c5312f798cc57f7026a938f338c543d10375d70ee
+  npu: ethos-u55-128
+  measured_on: fvp
+  device: corstone-fvp
+  scope: whole_call
+  clock_mhz: 160
+  cycles: {npu: 38925, cpu: 18022, call: null}
+  ms: 0.356
+- program: arm/npu/prnet_ethosu55-256.pte
+  program_sha256: b9da2221b72107de9a03cdac19cd10f4698329524cd4a583a09001b2a7466127
+  npu: ethos-u55-256
+  measured_on: silicon
+  device: alif-e8
+  scope: whole_call
+  clock_mhz: 400
+  cycles: {npu: null, cpu: null, call: 78953}
+  ms: 0.197
+  calls: 10
+  input: input/gnss_epoch.csv
+  memory_layout: zoneAB
+- program: arm/npu/prnet_ethosu55-256.pte
+  program_sha256: b9da2221b72107de9a03cdac19cd10f4698329524cd4a583a09001b2a7466127
+  npu: ethos-u55-256
+  measured_on: silicon
+  device: alif-e8
+  scope: npu_only
+  clock_mhz: 400
+  cycles: {npu: 17019, cpu: null, call: null}
+  ms: 0.043
+  calls: 4
+  placement: sram_staged
+  reference_check: {result: bit-exact, elements: 256, inputs: 4}
+- program: arm/npu/prnet_ethosu85.pte
+  program_sha256: d3a9f2c12b965d20e5630e135f447d827c4ece47630f42bef183b00c62b3bbc5
+  npu: ethos-u85-256
+  measured_on: silicon
+  device: alif-e8
+  scope: whole_call
+  clock_mhz: 400
+  cycles: {npu: null, cpu: null, call: 142769}
+  ms: 0.357
+  calls: 10
+  input: input/gnss_epoch.csv
+  memory_layout: zoneAB
+- program: arm/npu/prnet_ethosu85.pte
+  program_sha256: d3a9f2c12b965d20e5630e135f447d827c4ece47630f42bef183b00c62b3bbc5
+  npu: ethos-u85-256
+  measured_on: silicon
+  device: alif-e8
+  scope: npu_only
+  clock_mhz: 400
+  cycles: {npu: 87835, cpu: null, call: null}
+  ms: 0.22
+  calls: 4
+  placement: sram_staged
+  reference_check: {result: bit-exact, elements: 256, inputs: 4}
+accuracy:
+- id: position_error_after_m
+  metric: Position error after correction
+  unit: m
+  model: weights/prnet_int8.onnx
+  value: 0.5715
+  data: bundled synthetic epochs from the training bias model, 21 satellites, laptop int8 ONNX model
+  measured_on: host
+  source: measured
+  headline: true
+  baselines:
+  - {name: no correction, value: 3.138, beats: true}
+  - {name: scaled residual copy, value: 0.112, beats: false}
+  - {name: three-term least squares, value: 0.5215, beats: false}
+  - {name: constant mean bias, value: 3.138, beats: true}

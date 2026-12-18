@@ -1,0 +1,44 @@
+{
+  "model": "deepanc",
+  "description": "ExecuTorch ARM Ethos-U55 whole-graph lowering of deepanc (PT2E int8), compiled for the 256-MAC configuration.",
+  "vela": {
+    "accelerator": "ethos-u55-256",
+    "system_config": "Ethos_U55_High_End_Embedded",
+    "memory_mode": "Shared_Sram",
+    "npu_ops": 187,
+    "cpu_ops": 2,
+    "cpu_compute_ops": 0,
+    "cpu_compute_operators": [],
+    "partitions": 1
+  },
+  "sizes": {
+    "cmd_stream_bytes": 16900,
+    "weights_bytes": 182688,
+    "arena_bytes": 11392,
+    "runtime_bytes": 1761,
+    "sram_bytes": 212741,
+    "nvm_bytes": 199588
+  },
+  "input_shape": [
+    1,
+    178
+  ],
+  "quantization": {
+    "activations": "int8"
+  },
+  "resolved_via": "weights/deepanc.pt",
+  "weights_digest": "sd1:8efe1d7a0cad664f881f312de3a46f60ce4b8f47ff8bf396a6d78b357f9aee9c",
+  "weights_digest_source": "state_dict",
+  "weights_sha256": "bfff163eaf5071e06f7bca302a46102e7cf283ef1deafadc57edeb9ce1d67479",
+  "calibration": {
+    "source": "fsd50k_cc0_ccby",
+    "n": 256,
+    "note": "8 one-second segments of the noise training split (licence-filtered FSD50K without voice or music labels, MUSAN noise, Speech Commands background noise), chosen by rule, each run hop by hop from a zero state with the recurrent state carried, 32 evenly spaced hops kept per segment, at the demo level; no item or uploader from the validation or test split"
+  },
+  "toolchain": {
+    "executorch": "1.2.0",
+    "torch": "2.11.0",
+    "vela": "5.2.0"
+  },
+  "program_sha256": "8212908eabc6499d78ad29afd666f5cd6726a455ae34252d7a59a252c398e65d"
+}

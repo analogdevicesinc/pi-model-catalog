@@ -1,0 +1,64 @@
+format: 3
+id: vision/yolov26n
+name: YOLOv26n
+headline: 80-class COCO object detection, NMS-free YOLO26 nano tier
+description: The Ultralytics YOLO26 nano detector, unmodified, compiled at six input sizes from 256 to 640.
+intended_use: Detecting and locating everyday objects in a camera frame, at an input size chosen to trade speed against accuracy.
+shows: The CNN detector runs on the Ethos-U85; inside each call the Cortex-M55 quantizes the input and dequantizes the six heads, which takes most of the call.
+domain: vision
+task: detection
+architecture: yolo-cnn-nms-free
+framework: pytorch
+input:
+  type: image
+  shape: [1, 3, 640, 640]
+  layout: rgb-chw-0to1
+  mean: [0.0, 0.0, 0.0]
+  std: [1.0, 1.0, 1.0]
+  description: RGB, letterboxed square, scaled to [0, 1]
+output:
+  type: bbox
+  classes: 80
+  details:
+    decode: 'End-to-end NMS-free head: 300 decoded rows of [x1, y1, x2, y2, score, class] in input-pixel coords; no NMS on the laptop path.'
+  description: boxes with COCO class and score, no NMS on the laptop path
+post_processing: In each call the Cortex-M55 converts the fp32 input and six heads; it then decodes the boxes and runs class-aware NMS.
+quantization:
+  weights: fp16
+  scheme: ptq
+license:
+  spdx: AGPL-3.0-only
+  url: https://github.com/ultralytics/ultralytics/blob/main/LICENSE
+  tier: copyleft
+  note: A product using it must be AGPL-3.0 or hold an Ultralytics licence.
+upstream:
+  source: https://github.com/ultralytics/ultralytics
+  paper: https://docs.ultralytics.com/models/yolo26/
+  weights: upstream-pretrained
+  weights_note: Ultralytics YOLO26n COCO checkpoint, stored fp16, unmodified.
+  training_corpora:
+  - {corpus: coco, reached: upstream}
+  - {corpus: clean_gallery_v1, reached: calibration}
+  weights_url: https://github.com/ultralytics/assets/releases/download/v8.4.0/yolo26n.pt
+  weights_sha256: 9b09cc8bf347f0fc8a5f7657480587f25db09b34bf33b0652110fb03a8ad4fef
+  weights_size_bytes: 5544453
+samples:
+- {filename: street_654e1dbd150d1887.jpg, label: City avenue in traffic, default: true}
+- {filename: dog_46a739a7d6d7c7e1.jpg, label: Dog}
+- {filename: highway_ee2e0a16fc5da0d6.jpg, label: Mountain motorway}
+- {filename: intersection_4e6065d090fb5f7c.jpg, label: Junction from above}
+- {filename: kitchen_ec411105110b2c56.jpg, label: Kitchen counter}
+- {filename: living-room_03283ae91d87a97b.jpg, label: Living room}
+- {filename: parked-cars_7508a50e613a0337.jpg, label: Car park from above}
+- {filename: soccer_0a22ab770bbf9ccc.jpg, label: Football match}
+- {filename: tennis_e7720a2a5e869f27.jpg, label: Tennis player}
+- {filename: wildlife_2947f0ba0babf16b.jpg, label: "Giraffe, ostrich and oryx"}
+limitations:
+- AGPL-3.0 weights; vision/nanodet-plus-m is the permissive alternative.
+- The NPU programs drop the NMS-free head; they decode the one-to-many head with NMS on the Cortex-M55.
+- The 512 and 640 programs do not fit on chip; smaller inputs lose accuracy (see the 256 and 640 rows).
+- mAP is an upper bound; upstream picked the checkpoint on COCO val2017.
+- int8 calibrated on everyday Open Images photographs; industrial or unusual views may need recalibration.
+related: [vision/yolov11n, vision/nanodet-plus-m]
+tags: [detection, coco, yolo, edge, nms-free]
+status: built

@@ -1,0 +1,51 @@
+{
+  "input": {
+    "scale": 0.003919653594493866,
+    "zero_point": -128,
+    "note": "the program quantises its own float32 input with this scale; an application feeding the ExecuTorch method passes float32 and does not apply it"
+  },
+  "output_order": "executorch_method_output",
+  "output_layout": "NCHW",
+  "output_layout_note": "c*H*W + y*W + x. Not NHWC; see manifest io.ifm.layout_note",
+  "outputs": [
+    {
+      "name": "box_p3",
+      "scale": 0.044737398624420166,
+      "zero_point": -114
+    },
+    {
+      "name": "cls_p3",
+      "scale": 0.12778407335281372,
+      "zero_point": 127
+    },
+    {
+      "name": "box_p4",
+      "scale": 0.04890616610646248,
+      "zero_point": -125
+    },
+    {
+      "name": "cls_p4",
+      "scale": 0.19566138088703156,
+      "zero_point": 117
+    },
+    {
+      "name": "box_p5",
+      "scale": 0.04083600640296936,
+      "zero_point": -126
+    },
+    {
+      "name": "cls_p5",
+      "scale": 0.29349851608276367,
+      "zero_point": 118
+    }
+  ],
+  "reg_max": 1,
+  "nc": 80,
+  "strides": [
+    8,
+    16,
+    32
+  ],
+  "anchors": 2100,
+  "size": 320
+}

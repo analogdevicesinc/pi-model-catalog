@@ -1,0 +1,138 @@
+# Generated. Edit metadata.yaml, not this file.
+format: 3
+model:
+  params: 11912
+  macs: 11776
+app:
+  state_bytes: 4
+programs:
+- file: arm/npu/quadruped-rl-policy_ethosu55-128.pte
+  sha256: a99415333052f5558f1e74b08b4040103e9ca587a35c9fe22fc014eaddecbb7b
+  bytes: 17328
+  npu: ethos-u55-128
+  core: cortex-m55-he
+  clock_mhz: 160
+  quant: int8-sym-per-channel
+  input_shape:
+  - 1
+  - 112
+  build_default: false
+  graph:
+    partitions: 1
+    npu_ops: 21
+    cpu_ops: 2
+    cpu_compute_ops: 0
+    cpu_operators: []
+  memory:
+    mode: Shared_Sram
+    arena: 176
+    method: 1217
+    weights: 14112
+    cmd_stream: 568
+  fit:
+    verdict: 'yes'
+    placement: fits_shared_sram
+    on_chip_kb: 2
+    external_ram: false
+  calibration:
+    source: generator
+    n: 256
+  toolchain:
+    executorch: 1.2.0
+    vela: 5.2.0
+- file: arm/npu/quadruped-rl-policy_ethosu55-256.pte
+  sha256: ade21a14b78eb620669fe9ff640e34ed442d5cabdb621aedadb31455c57a5d31
+  bytes: 17328
+  npu: ethos-u55-256
+  core: cortex-m55-hp
+  clock_mhz: 400
+  quant: int8-sym-per-channel
+  input_shape:
+  - 1
+  - 112
+  build_default: false
+  graph:
+    partitions: 1
+    npu_ops: 21
+    cpu_ops: 2
+    cpu_compute_ops: 0
+    cpu_operators: []
+  memory:
+    mode: Shared_Sram
+    arena: 176
+    method: 1217
+    weights: 14112
+    cmd_stream: 568
+  fit:
+    verdict: 'yes'
+    placement: fits_shared_sram
+    on_chip_kb: 2
+    external_ram: false
+  calibration:
+    source: generator
+    n: 256
+  toolchain:
+    executorch: 1.2.0
+    vela: 5.2.0
+- file: arm/npu/quadruped-rl-policy_ethosu85.pte
+  sha256: 1640c2d976ab3a2fd4f490d1fe61c4f7c0cec37ac749d272f4923a5d8601441a
+  bytes: 17968
+  npu: ethos-u85-256
+  clock_mhz: 400
+  quant: int8-sym-per-channel
+  input_shape:
+  - 1
+  - 112
+  build_default: true
+  graph:
+    partitions: 1
+    npu_ops: 21
+    cpu_ops: 2
+    cpu_compute_ops: 0
+    cpu_operators: []
+  memory:
+    mode: Sram_Only
+    arena: 176
+    method: 1205
+    weights: 14848
+    cmd_stream: 600
+  fit:
+    verdict: 'yes'
+    placement: fits_as_shipped
+    on_chip_kb: 17
+    external_ram: false
+  calibration:
+    source: generator
+    n: 256
+  toolchain:
+    executorch: 1.2.0
+    vela: 5.2.0
+board_images:
+- board: alif-e8
+  image: arm/prebuilt/quadruped-rl-policy_alif-e8.elf
+  sha256: 926a258fa16e47b641dac24821923aa0f3d7bd9ef51ee5f621f0ad78c775d7b0
+  program: arm/npu/quadruped-rl-policy_ethosu85.pte
+  memory_layout: zoneAB
+  needs_full_sram: false
+files:
+- path: weights/quadruped-rl-policy_fp32.onnx
+  sha256: e356254e7d139980818904495ecedec5265e02492e6dc1c2b6335749d7bd6735
+  bytes: 48392
+- path: weights/quadruped-rl-policy_int8.onnx
+  sha256: 6f54196e03112fcb0b15651dab0a82c207a22d91169d48132c9f4ce51f2ecce0
+  bytes: 16488
+- path: weights/quadruped-rl-policy_int8.tflite
+  sha256: e7187dd793306e533c0ddc0287d598f836cfff4125d9869c645422c449914f6a
+  bytes: 18160
+- path: weights/quadruped_actor.pt
+  sha256: 8a827e881e48e0e52f716b363e4208dd891b6b154277c52c64ee4a886251d27d
+  bytes: 50741
+- path: arm/prebuilt/quadruped-rl-policy_int8.onnx
+  sha256: 6f54196e03112fcb0b15651dab0a82c207a22d91169d48132c9f4ce51f2ecce0
+  bytes: 16488
+capabilities:
+- npu-whole-graph
+- fits-sram
+- streaming
+- real-time
+- low-power-core

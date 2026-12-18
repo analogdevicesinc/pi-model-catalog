@@ -1,0 +1,10 @@
+# What the laptop demo needs: a C compiler, which is not a Python package, and this.
+#
+# The forward pass is the entry's own C, compiled from arm/ on first use, so there is
+# no framework here and no board. `tokenizers` is needed because the prompt is turned
+# into token ids on the host, which is the same division of labour the device uses;
+# boards/alif-e8/run.py uses it too, through python/tiny_slm/board_io.py.
+#
+# Not listed: numpy, which nothing on this path imports, and pylink-square, which only
+# the DK-E8 runner needs (boards/alif-e8/README.md).
+tokenizers>=0.20

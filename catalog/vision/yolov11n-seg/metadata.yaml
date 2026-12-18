@@ -1,0 +1,70 @@
+format: 3
+id: vision/yolov11n-seg
+name: YOLOv11n-seg
+headline: Real-time 80-class COCO instance segmentation
+description: The Ultralytics YOLO11 nano segmenter, unmodified, a YOLO11n detector plus 32 mask coefficients per box and a stride-4 prototype head.
+intended_use: Outlining each everyday object in a camera frame with a box and a pixel mask.
+shows: The whole segmentation graph, prototype head included, runs on the Ethos-U85 and fits on chip at 256.
+domain: vision
+task: instance-segmentation
+architecture: yolo-cnn-seg
+framework: pytorch
+input:
+  type: image
+  shape: [1, 3, 640, 640]
+  layout: rgb-chw-0to1
+  mean: [0.0, 0.0, 0.0]
+  std: [1.0, 1.0, 1.0]
+  description: RGB, letterboxed square, scaled to [0, 1]; the segmentation program takes 256
+output:
+  type: mask
+  classes: 80
+  details:
+    decode: dfl+class-logits + 32 mask coefficients per anchor, 3 strides (8,16,32); prototype masks at stride 4; per-instance mask = sigmoid(coeffs x protos) cropped to box
+  description: per instance a box, COCO class, score and binary mask
+post_processing: The Cortex-M55 runs DFL box decode, NMS, mask assembly from the prototypes and a 64x64 occupancy grid.
+quantization:
+  weights: fp16
+  scheme: ptq
+program_caveats:
+  yolov11n-seg_320_ethosu85.pte: Detector cut, box and class heads only; it returns no masks.
+  yolov11n-seg_384_ethosu85.pte: Detector cut, box and class heads only; it returns no masks.
+  yolov11n-seg_448_ethosu85.pte: Detector cut, box and class heads only; it returns no masks.
+  yolov11n-seg_512_ethosu85.pte: Detector cut, box and class heads only; it returns no masks.
+  yolov11n-seg_640_ethosu85.pte: Detector cut, box and class heads only; it returns no masks.
+license:
+  spdx: AGPL-3.0-only
+  url: https://github.com/ultralytics/ultralytics/blob/main/LICENSE
+  tier: copyleft
+  note: A product using it must be AGPL-3.0 or hold an Ultralytics licence.
+upstream:
+  source: https://github.com/ultralytics/ultralytics
+  paper: https://docs.ultralytics.com/models/yolo11/
+  weights: upstream-pretrained
+  weights_note: Ultralytics YOLO11n-seg COCO checkpoint, stored fp16, unmodified.
+  training_corpora:
+  - {corpus: coco, reached: upstream}
+  - {corpus: clean_gallery_v1, reached: calibration}
+  weights_url: https://github.com/ultralytics/assets/releases/download/v8.4.0/yolo11n-seg.pt
+  weights_sha256: 55ed65c56c91713d23e8402371c6c49a6fd84f257f7dce452e8d70e41dcbe152
+  weights_size_bytes: 6182636
+samples:
+- {filename: street_654e1dbd150d1887.jpg, label: City avenue in traffic, default: true}
+- {filename: intersection_4e6065d090fb5f7c.jpg, label: Junction from above}
+- {filename: parked-cars_7508a50e613a0337.jpg, label: Car park from above}
+- {filename: dog_46a739a7d6d7c7e1.jpg, label: Dog}
+- {filename: highway_ee2e0a16fc5da0d6.jpg, label: Mountain motorway}
+- {filename: kitchen_ec411105110b2c56.jpg, label: Kitchen counter}
+- {filename: living-room_03283ae91d87a97b.jpg, label: Living room}
+- {filename: soccer_0a22ab770bbf9ccc.jpg, label: Football match}
+- {filename: tennis_e7720a2a5e869f27.jpg, label: Tennis player}
+- {filename: wildlife_2947f0ba0babf16b.jpg, label: "Giraffe, ostrich and oryx"}
+limitations:
+- AGPL-3.0 weights; vision/mobilesam is the permissive segmentation alternative.
+- Only the 256 program segments; it fits on chip, but not beside the app's mask buffers. 512 and 640 do not fit.
+- mAP is measured at 640 and is an upper bound; upstream picked the checkpoint on COCO val2017.
+- Thin structures drop at 256; int8 mask fidelity is measured on the head tensors, not as mask mAP.
+- Trained on COCO photographs; straight-down aerial views need fine-tuning.
+related: [vision/yolov11n]
+tags: [segmentation, instance-segmentation, coco, yolo, edge, drone]
+status: built

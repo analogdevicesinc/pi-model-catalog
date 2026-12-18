@@ -1,0 +1,45 @@
+{
+  "model": "quadruped-rl-policy",
+  "description": "ExecuTorch ARM Ethos-U55 whole-graph lowering of quadruped-rl-policy (PT2E int8), compiled for the 128-MAC configuration.",
+  "vela": {
+    "accelerator": "ethos-u55-128",
+    "system_config": "Ethos_U55_High_End_Embedded",
+    "memory_mode": "Shared_Sram",
+    "npu_ops": 21,
+    "cpu_ops": 2,
+    "cpu_compute_ops": 0,
+    "cpu_compute_operators": [],
+    "partitions": 1
+  },
+  "sizes": {
+    "cmd_stream_bytes": 568,
+    "weights_bytes": 14112,
+    "arena_bytes": 176,
+    "runtime_bytes": 1217,
+    "sram_bytes": 16073,
+    "nvm_bytes": 14680
+  },
+  "input_shape": [
+    1,
+    112
+  ],
+  "resolved_via": "class@actor:QuadrupedActor+quadruped_actor.pt",
+  "weights_digest": "sd1:c0cf6fa4544d3ac97276e3b9ec147f03cbf7f7e93a37e1d1be8ac8f122005a93",
+  "weights_digest_source": "torch:weights/quadruped_actor.pt",
+  "weights_digest_basis": "recorded at export",
+  "calibration": {
+    "source": "generated in code (closed-loop MuJoCo Ant-v5 rollouts of this actor)",
+    "chain": "raw 112-dim RL-Zoo Ant-v3 observation, one row per batch, [1, 112] float32",
+    "n": 256,
+    "note": "256 simulated observations from 16 rollouts from reset, seeds 1 to 16, 400 steps each: 4 steps per rollout from the reset transient (steps 0 to 31, where the joint velocities peak) and 12 from steps 32 to 399. Seed 0 and the two input/ trajectories are not used. Stacked tensor sha256 d4455f7cdaa6b1d05a1d4ff3c3764b4aa7710e788140b5b43a8685a5b81e4767."
+  },
+  "toolchain": {
+    "executorch": "1.2.0",
+    "torch": "2.11.0",
+    "vela": "5.2.0"
+  },
+  "quantization": {
+    "activations": "int8"
+  },
+  "program_sha256": "a99415333052f5558f1e74b08b4040103e9ca587a35c9fe22fc014eaddecbb7b"
+}

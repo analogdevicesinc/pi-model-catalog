@@ -1,0 +1,141 @@
+# Generated. Edit metadata.yaml, not this file.
+format: 3
+latency:
+- program: arm/npu/nsnet2_ethosu55-128.pte
+  program_sha256: 5a6725d2e2641f08182225e4d30bc2102c0fc6a7a96bf77528f81758c456394a
+  npu: ethos-u55-128
+  measured_on: fvp
+  device: corstone-fvp
+  scope: whole_call
+  clock_mhz: 160
+  cycles: {npu: 1610191, cpu: 56454, call: null}
+  ms: 10.417
+- program: arm/npu/nsnet2_ethosu55-256.pte
+  program_sha256: 6c3ce01fdec4e08dbc8c187d90b3a9cc206d566c6c7c8c4d7f414be51861f3fd
+  npu: ethos-u55-256
+  measured_on: silicon
+  device: alif-e8
+  scope: npu_only
+  clock_mhz: 400
+  cycles: {npu: 275084, cpu: null, call: null}
+  ms: 0.688
+  calls: 4
+  placement: sram_staged
+  reference_check: {result: bit-exact, elements: 4228, inputs: 4}
+- program: arm/npu/nsnet2_ethosu55-256.pte
+  program_sha256: 6c3ce01fdec4e08dbc8c187d90b3a9cc206d566c6c7c8c4d7f414be51861f3fd
+  npu: ethos-u55-256
+  measured_on: fvp
+  device: corstone-fvp
+  scope: whole_call
+  clock_mhz: 400
+  cycles: {npu: 1607526, cpu: 56454, call: null}
+  ms: 4.16
+- program: arm/npu/nsnet2_ethosu85.pte
+  program_sha256: cb95e391e5310364b9a3f266b4ac20d292aef33de85551ae5bec46ee8cbb17da
+  npu: ethos-u85-256
+  measured_on: silicon
+  device: alif-e8
+  scope: whole_call
+  clock_mhz: 400
+  cycles: {npu: null, cpu: null, call: 184744}
+  ms: 0.462
+  calls: 10
+  input: input/noisy_cafe.wav
+  memory_layout: full8
+- program: arm/npu/nsnet2_ethosu85.pte
+  program_sha256: cb95e391e5310364b9a3f266b4ac20d292aef33de85551ae5bec46ee8cbb17da
+  npu: ethos-u85-256
+  measured_on: silicon
+  device: alif-e8
+  scope: npu_only
+  clock_mhz: 400
+  cycles: {npu: 145075, cpu: null, call: null}
+  ms: 0.363
+  calls: 4
+  placement: sram_staged
+  reference_check: {result: bit-exact, elements: 4228, inputs: 4}
+accuracy:
+- id: si_sdri_vbdstyle
+  metric: SI-SDR improvement
+  unit: dB
+  model: fp32
+  value: 8.1281
+  data: VCTK speakers p232 and p257 under FSD50K noise at 2.5 to 17.5 dB SNR (VBD-style test)
+  n: 824
+  measured_on: host
+  source: measured
+  headline: true
+  baselines:
+  - {name: unprocessed, value: 0.0, beats: true}
+  - {name: Wiener mask, value: 0.3923, beats: true}
+  - {name: spectral subtraction, value: 0.4567, beats: true}
+  - {name: 'same graph, random init', value: -0.2201, beats: true}
+- id: pesq_wb_vbdstyle
+  metric: PESQ-wb
+  model: fp32
+  value: 2.4691
+  data: VCTK speakers p232 and p257 under FSD50K noise at 2.5 to 17.5 dB SNR (VBD-style test)
+  n: 824
+  measured_on: host
+  source: measured
+  headline: true
+  baselines:
+  - {name: unprocessed, value: 1.6328, beats: true}
+- id: stoi_vbdstyle
+  metric: STOI
+  model: fp32
+  value: 0.8815
+  data: VCTK speakers p232 and p257 under FSD50K noise at 2.5 to 17.5 dB SNR (VBD-style test)
+  n: 824
+  measured_on: host
+  source: measured
+  headline: false
+  baselines:
+  - {name: unprocessed, value: 0.8405, beats: true}
+- id: pct_improved_vbdstyle
+  metric: Clips improved
+  unit: percent
+  model: fp32
+  value: 99.6359
+  data: VCTK speakers p232 and p257 under FSD50K noise at 2.5 to 17.5 dB SNR (VBD-style test)
+  n: 824
+  measured_on: host
+  source: measured
+  headline: false
+- id: si_sdri_libri_green
+  metric: SI-SDR improvement, LibriSpeech
+  unit: dB
+  model: fp32
+  value: 8.0131
+  data: 300 LibriSpeech test-clean utterances under FSD50K test-split noise at 0, 5 and 10 dB SNR
+  n: 300
+  measured_on: host
+  source: measured
+  headline: false
+  baselines:
+  - {name: unprocessed, value: 0.0, beats: true}
+  - {name: Wiener mask, value: 0.2618, beats: true}
+  - {name: 'same graph, random init', value: -0.0379, beats: true}
+- id: si_sdri_vbdstyle100_fp32
+  metric: SI-SDR improvement (100 mixtures)
+  unit: dB
+  model: fp32
+  value: 7.4313
+  data: first 100 mixtures of the VBD-style test (VCTK p232 under FSD50K noise)
+  n: 100
+  measured_on: host
+  source: measured
+  headline: false
+- id: si_sdri_vbdstyle100_int8
+  metric: SI-SDR improvement (100 mixtures)
+  unit: dB
+  model: arm/npu/nsnet2_ethosu85.pte
+  value: 6.6988
+  data: first 100 mixtures of the VBD-style test (VCTK p232 under FSD50K noise)
+  n: 100
+  measured_on: host
+  source: measured
+  headline: false
+  verdict: usable
+  vs_fp32: si_sdri_vbdstyle100_fp32

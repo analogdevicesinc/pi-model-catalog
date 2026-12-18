@@ -1,0 +1,146 @@
+{
+  "contract": 2,
+  "entry": "language/tiny-slm-e8",
+  "image": "tiny-slm-e8_alif-e8.elf",
+  "image_sha256": "67e67de78cfd8ab61f2e5b941fc84be536f04ede14989b08d8ea7662b52e9310",
+  "pte": "weights/head_u85.bin",
+  "pte_sha256": "7a5beac67215d831bc368cae1d92c2cea28e1f8f24c9a25ad02ff0c3e879e68f",
+  "pte_bytes": 1902592,
+  "npu": "u85",
+  "target": {
+    "board": "Alif DK-E8",
+    "core": "Cortex-M55 HP",
+    "npu": "Ethos-U85-256",
+    "jlink_device": "AE822FA0E5597LS0_M55_HP"
+  },
+  "memory_map": "full8",
+  "needs_sram1": true,
+  "memory": {
+    "map": "full8",
+    "mailbox": 536870912,
+    "pte": 33558528,
+    "input_start": 38086656,
+    "input_end": 41877504,
+    "zone_b_start": 41877504,
+    "zone_b_end": 41943040,
+    "stack_top": 537919488,
+    "bulk_bytes": 2625536,
+    "method_pool": 0,
+    "temp_pool": 0,
+    "output_cap": 49152,
+    "output_reserve": 4096,
+    "stage": 537708176
+  },
+  "sections": {
+    ".vectors": {
+      "size": 1984,
+      "addr": 0
+    },
+    ".text": {
+      "size": 78872,
+      "addr": 1984
+    },
+    ".rodata": {
+      "size": 5348,
+      "addr": 536875008
+    },
+    ".ARM.exidx": {
+      "size": 8,
+      "addr": 536880356
+    },
+    ".data": {
+      "size": 472,
+      "addr": 536880368
+    },
+    ".bss": {
+      "size": 827768,
+      "addr": 536880864
+    },
+    ".e8_bulk": {
+      "size": 2625536,
+      "addr": 35461120
+    },
+    ".heap": {
+      "size": 65536,
+      "addr": 537708632
+    },
+    ".stack": {
+      "size": 131072,
+      "addr": 537788416
+    },
+    ".model_pte": {
+      "size": 1902592,
+      "addr": 33558528
+    }
+  },
+  "program": {
+    "planned_bytes": 0,
+    "scratch_bytes": 0,
+    "ethosu_delegates": 1,
+    "cpu_operators": []
+  },
+  "run": {
+    "input_kind": "bytes",
+    "codec": "python/tiny_slm/board_io.py",
+    "default_input": "input/prompt_story.txt",
+    "max_new_tokens": 64,
+    "timeout_s": 120,
+    "input_bytes": 1024,
+    "output_bytes": 4096
+  },
+  "defines": {},
+  "cmake_defines": {
+    "RTSS_HP": "",
+    "ETHOSU85": "",
+    "SLM_FAST_MATH": "1",
+    "LLM_INT8_ACT": "1",
+    "LLM_PROFILE": "1",
+    "SLM_HAVE_U85": "1",
+    "SLM_FORWARD_E8": "1",
+    "NDEBUG": ""
+  },
+  "cmake_vars": {},
+  "bulk_sources": [],
+  "runtime": "none",
+  "psram": [
+    {
+      "file": "weights/model.bin",
+      "offset": 0,
+      "bytes": 14912348,
+      "sha256": "1d8326c05c383ccfa615f5455575802817cb453dbc7ab28875d41a9dbb45477e",
+      "crc32": "0xbc1a5608"
+    }
+  ],
+  "sources": {
+    "arm/app.c": "46a07ca47639a92335cf8f96d468cb62c53e6407811e1ce34dc75cacc41808f2",
+    "arm/status.c": "6e63229bdb735897c34c1a6ec52efe4326f25825375e6e31e699017a3ba7f6bc",
+    "arm/model.c": "4d61d44f4ce4ab34c467dff2b0bc92ad5918e1543febed4c054b5c614396fc37",
+    "arm/npu.c": "9468f6dff11e2745c2354b216ff9fee2270e9f3f147b3ab8ab28556f3317f33a",
+    "arm/forward_e8.c": "8307249228b3303f8460e9245473a90a712ca3ce7ae056fb2d1ba137e2d4bca2",
+    "arm/kernels/kern_attn.c": "42c01bd0499d90742f6b68284b239f229b2edc203955d04f77531ebdc3687ffc",
+    "arm/head.c": "4e682251123e762dbd75428da62fba64d74bd108ff117df82f0a1b3cb1b6e905",
+    "arm/sample.c": "dcced15ee9eb725e4d13a4e92b722a2eb37e1a498b2bb3f43918e77a836ef713",
+    "arm/fastmath.c": "3d330917fac9a4852b4195bba5c209563b226c826414f1580aee320bf6c79831",
+    "arm/kernels/kern_ref.c": "dc5935d808ca8957862f288149ff143ea6340e42752bbf6e1399e21952f09720",
+    "arm/kernels/kern_mve_act.c": "752b262c8d25019726dfadad840002aa0aaf7da3a9477e56049f6e4a04f7921b",
+    "arm/kernels/kern_mve_q4.c": "232422824bc52ea619067db68ed74d288dccc705d58312469af66130ab07c523",
+    "arm/kernels/kern_mve_q8.c": "86b48ae12ab0b98f237cd1734e8b3a8c3934363dca9629146ade43260d6fb2ba",
+    "arm/kernels/kern_head.c": "fde8316ed652d6926ea97e68578059628102e533c02ebd1bac54dfa0d938592b",
+    "arm/kernels/kern_dispatch.c": "e53f8081ea23988640934aafb0f4d8b6c97bc1a2c900be85f8a0608df42f37d4",
+    "arm/kernels/kern_selftest.c": "8d04a1c1adac80b2167d0cb1f4f9caaa99743451a8f77b3800760ecf280b6763",
+    "arm/platform/e8_time.c": "bf43180a8ea90b5dcb84ab2d2533fcc254b1e1dc8fec2bd271f514aad0a4b639",
+    "arm/platform/e8_mem.c": "3581ee9098a31b2fdff7f417f378808d556189d6ead0ebe4e2c7042ecc44bc3f",
+    "arm/platform/e8_cache.c": "32e39bf1a06e004cc3566cf0761b85c87592b4e3026e824bf7b66f8ad2206360",
+    "arm/pre_post.c": "4da5aa3db8b4343674a5a391b79f3221d54fa936734eab6629c98af24df10ab6"
+  },
+  "build_inputs_sha256": "81d940128a871cf1ca10ccb801e54be2deb3caa4bb3499a098fc7301a7b8f031",
+  "tools": {
+    "gcc": "arm-none-eabi-gcc 14.2.1 (Arm GNU Toolchain 14.2.rel1)",
+    "executorch_version": "1.4.0a0",
+    "executorch_commit": "45fe55c49c70a5fc741833eeb99fb023ffb4646f",
+    "ethos_u_driver_commit": "03567073fe2b9802c0bd73f9534da6f8a03924d1",
+    "cmsis": "ARM::CMSIS 6.3.0",
+    "dfp": "AlifSemiconductor::Ensemble 2.1.0",
+    "flatc": "flatc version 24.3.25"
+  }
+}

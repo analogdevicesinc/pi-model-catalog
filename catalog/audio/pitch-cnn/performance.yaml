@@ -1,0 +1,123 @@
+# Generated. Edit metadata.yaml, not this file.
+format: 3
+latency:
+- program: arm/npu/pitch-cnn_ethosu55-128.pte
+  program_sha256: a36d951c25dc39153ebf8a4cf8656809cc54823492bc54853e7a1852bb321f79
+  npu: ethos-u55-128
+  measured_on: fvp
+  device: corstone-fvp
+  scope: whole_call
+  clock_mhz: 160
+  cycles: {npu: 5516176, cpu: 49122, call: null}
+  ms: 34.783
+- program: arm/npu/pitch-cnn_ethosu55-256.pte
+  program_sha256: 27b676f8aca3e93cfca592e36a4812ef306f05176eaeb35b117b36aa6af9381f
+  npu: ethos-u55-256
+  measured_on: silicon
+  device: alif-e8
+  scope: npu_only
+  clock_mhz: 400
+  cycles: {npu: 4727860, cpu: null, call: null}
+  ms: 11.82
+  calls: 4
+  placement: sram_staged
+  reference_check: {result: bit-exact, elements: 1440, inputs: 4}
+- program: arm/npu/pitch-cnn_ethosu55-256.pte
+  program_sha256: 27b676f8aca3e93cfca592e36a4812ef306f05176eaeb35b117b36aa6af9381f
+  npu: ethos-u55-256
+  measured_on: fvp
+  device: corstone-fvp
+  scope: whole_call
+  clock_mhz: 400
+  cycles: {npu: 5366986, cpu: 49122, call: null}
+  ms: 13.54
+- program: arm/npu/pitch-cnn_ethosu85.pte
+  program_sha256: e5a6b8a6d73769475d812987398dddb81e544b673ccb25785be307b9dd08b1cd
+  npu: ethos-u85-256
+  measured_on: silicon
+  device: alif-e8
+  scope: whole_call
+  clock_mhz: 400
+  cycles: {npu: null, cpu: null, call: 10737895}
+  ms: 26.845
+  calls: 10
+  input: input/pitch_tone.wav
+  memory_layout: zoneAB
+- program: arm/npu/pitch-cnn_ethosu85.pte
+  program_sha256: e5a6b8a6d73769475d812987398dddb81e544b673ccb25785be307b9dd08b1cd
+  npu: ethos-u85-256
+  measured_on: silicon
+  device: alif-e8
+  scope: npu_only
+  clock_mhz: 400
+  cycles: {npu: 10702245, cpu: null, call: null}
+  ms: 26.756
+  calls: 4
+  placement: sram_staged
+  reference_check: {result: bit-exact, elements: 1440, inputs: 4}
+accuracy:
+- id: rpa50
+  metric: Raw pitch accuracy within 50 cents
+  model: fp32
+  value: 0.8589
+  data: PTDB-TUG voiced frames from all 20 speakers, a corpus the weights never saw
+  n: 3360
+  measured_on: host
+  source: measured
+  headline: true
+  baselines:
+  - {name: 'autocorrelation peak, 50-500 Hz', value: 0.7696, beats: true}
+  - {name: corpus median F0 every frame, value: 0.0289, beats: true}
+  - {name: random initialisation, value: 0.086, beats: true}
+  - {name: upstream CREPE-tiny weights, value: 0.867, beats: false}
+- id: rca50
+  metric: Raw chroma accuracy within 50 cents
+  model: fp32
+  value: 0.8705
+  data: PTDB-TUG voiced frames from all 20 speakers, octave errors forgiven
+  n: 3360
+  measured_on: host
+  source: measured
+  headline: false
+- id: voicing_auc
+  metric: Voicing ROC-AUC
+  model: fp32
+  value: 0.9783
+  data: PTDB-TUG, voiced against unvoiced frames, from the network confidence
+  n: 4560
+  measured_on: host
+  source: measured
+  headline: false
+- id: voiced_recall
+  metric: Voiced recall at the 0.4 threshold
+  model: fp32
+  value: 0.8586
+  data: PTDB-TUG voiced frames from all 20 speakers
+  n: 3360
+  measured_on: host
+  source: measured
+  headline: false
+  baselines:
+  - {name: upstream CREPE-tiny weights, value: 0.9051, beats: false}
+- id: unvoiced_false_alarm
+  metric: Unvoiced false-alarm rate at the 0.4 threshold
+  model: fp32
+  value: 0.0208
+  data: PTDB-TUG unvoiced frames from all 20 speakers
+  n: 1200
+  measured_on: host
+  source: measured
+  headline: false
+  baselines:
+  - {name: upstream CREPE-tiny weights, value: 0.0725, beats: true}
+- id: rpa50_u85
+  metric: Raw pitch accuracy within 50 cents
+  model: arm/npu/pitch-cnn_ethosu85.pte
+  value: 0.8607
+  data: PTDB-TUG voiced frames from all 20 speakers, host int8 arithmetic of the program's quantization
+  n: 3360
+  measured_on: host
+  source: measured
+  headline: true
+  verdict: usable
+  vs_fp32: rpa50

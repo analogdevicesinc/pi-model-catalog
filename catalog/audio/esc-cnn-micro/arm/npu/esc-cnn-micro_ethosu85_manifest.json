@@ -1,0 +1,46 @@
+{
+  "model": "esc-cnn-micro",
+  "description": "ExecuTorch ARM Ethos-U85 whole-graph lowering of esc-cnn-micro (PT2E int8).",
+  "vela": {
+    "accelerator": "ethos-u85-256",
+    "system_config": "Ethos_U85_SYS_Flash_High",
+    "memory_mode": "Sram_Only",
+    "npu_ops": 57,
+    "cpu_ops": 2,
+    "cpu_compute_ops": 0,
+    "cpu_compute_operators": [],
+    "partitions": 1
+  },
+  "sizes": {
+    "cmd_stream_bytes": 1644,
+    "weights_bytes": 48800,
+    "arena_bytes": 72000,
+    "runtime_bytes": 6661,
+    "sram_bytes": 129105,
+    "nvm_bytes": 50444
+  },
+  "input_shape": [
+    1,
+    1,
+    30,
+    40
+  ],
+  "quantization": {
+    "activations": "int8"
+  },
+  "resolved_via": "fn:_load_model",
+  "weights_digest": "sd1:5c516993bfef0f8346497091beb05aed7971f82a87b4be6d33090826264297ec",
+  "weights_digest_source": "state_dict",
+  "calibration": {
+    "source": "fsd50k_cc0_ccby",
+    "chain": "python/demo.py load_audio framing, then compute_mel (no normalisation)",
+    "n": 256,
+    "note": "one-second windows from the training split only: 8 per class over the 30 classes and 16 clips with none of the classes, all FSD50K (CC0 / CC BY 3.0 per clip); no clip or Freesound uploader from the validation or test split"
+  },
+  "toolchain": {
+    "executorch": "1.2.0",
+    "torch": "2.11.0",
+    "vela": "5.2.0"
+  },
+  "program_sha256": "d9302d717178ca56042e64b33d91e59bfa685b9248129a05ff7394c2dd551695"
+}

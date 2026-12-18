@@ -1,0 +1,47 @@
+{
+  "model": "edgenext-xx-small",
+  "description": "ExecuTorch ARM Ethos-U85 whole-graph lowering of edgenext-xx-small (PT2E int8).",
+  "vela": {
+    "accelerator": "ethos-u85-256",
+    "system_config": "Ethos_U85_SYS_Flash_High",
+    "memory_mode": "Sram_Only",
+    "npu_ops": 2157,
+    "cpu_ops": 2,
+    "cpu_compute_ops": 0,
+    "cpu_compute_operators": [],
+    "partitions": 1
+  },
+  "sizes": {
+    "cmd_stream_bytes": 124852,
+    "weights_bytes": 1691568,
+    "arena_bytes": 476672,
+    "runtime_bytes": 753301,
+    "sram_bytes": 3046393,
+    "nvm_bytes": 1816420
+  },
+  "input_shape": [
+    1,
+    3,
+    224,
+    224
+  ],
+  "quantization": {
+    "activations": "int8"
+  },
+  "resolved_via": "fn:load_model+edgenext-xx-small.pth",
+  "weights_digest": "sd1:e61e2d863eaf5e879bddd83873d89a8d0e2e985796dc4efecc1cfd687a2924c2",
+  "weights_digest_source": "state_dict",
+  "weights_digest_basis": "byte-identical reproduction",
+  "calibration": {
+    "source": "open_images_v7",
+    "chain": "demo.preprocess(path)",
+    "n": 200,
+    "note": "200 Open Images V7 training-subset photographs (CC BY 2.0, one per Flickr author, credited in NOTICE), read through python/demo.py::preprocess; disjoint by image and by author from every photograph the int8 program is scored on"
+  },
+  "toolchain": {
+    "executorch": "1.2.0",
+    "torch": "2.11.0",
+    "vela": "5.2.0"
+  },
+  "program_sha256": "a3527251c4c8c80387960cf3f4f3b28c2dfb547228dfd832ce1efc7fb37f0cf3"
+}

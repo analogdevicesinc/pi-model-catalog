@@ -1,0 +1,90 @@
+# Generated. Edit metadata.yaml, not this file.
+format: 3
+latency:
+- program: arm/npu/mobilenetv4-conv-s_ethosu55-128.pte
+  program_sha256: e423a3616c83353390c6eaf5a90dfd579619efde505dea155ebaacb063f19863
+  npu: ethos-u55-128
+  measured_on: fvp
+  device: corstone-fvp
+  scope: whole_call
+  clock_mhz: 160
+  cycles: {npu: 5820324, cpu: 6055884, call: null}
+  ms: 74.226
+- program: arm/npu/mobilenetv4-conv-s_ethosu55-256.pte
+  program_sha256: 382968a11f59b8fc99d1e93ed101f01be104075f5a80389b2d861a65caeefc33
+  npu: ethos-u55-256
+  measured_on: silicon
+  device: alif-e8
+  scope: whole_call
+  clock_mhz: 400
+  cycles: {npu: null, cpu: null, call: 18535057}
+  ms: 46.338
+  calls: 10
+  input: input/golden-retriever.jpg
+  memory_layout: full8
+- program: arm/npu/mobilenetv4-conv-s_ethosu85.pte
+  program_sha256: e2feb8d6388ec0beb66bf699922d0d1110abb8f3d4a4e475a124a5e1030bd153
+  npu: ethos-u85-256
+  measured_on: silicon
+  device: alif-e8
+  scope: whole_call
+  clock_mhz: 400
+  cycles: {npu: null, cpu: null, call: 2562752}
+  ms: 6.407
+  calls: 10
+  input: input/golden-retriever.jpg
+  memory_layout: full8
+- program: arm/npu/mobilenetv4-conv-s_ethosu85.pte
+  program_sha256: e2feb8d6388ec0beb66bf699922d0d1110abb8f3d4a4e475a124a5e1030bd153
+  npu: ethos-u85-256
+  measured_on: silicon
+  device: alif-e8
+  scope: npu_only
+  clock_mhz: 400
+  cycles: {npu: 1323870, cpu: null, call: null}
+  ms: 3.31
+  calls: 4
+  placement: sram_staged
+  reference_check: {result: bit-exact, elements: 4000, inputs: 4}
+accuracy:
+- id: top1_family_accuracy
+  metric: Top-1 family match
+  model: fp32
+  value: 0.7
+  data: the 10 bundled photographs, not ImageNet; top-1 names the subject's class family
+  n: 10
+  measured_on: host
+  source: measured
+  headline: true
+  baselines:
+  - {name: always the cat family, value: 0.2, beats: true}
+  - {name: random initialisation, value: 0.0, beats: true}
+- id: top5_family_accuracy
+  metric: Top-5 family match
+  model: fp32
+  value: 0.9
+  data: the 10 bundled photographs, not ImageNet; top-5 holds the subject's class family
+  n: 10
+  measured_on: host
+  source: measured
+  headline: false
+- id: top1_upstream
+  metric: Top-1 accuracy
+  unit: percent
+  model: fp32
+  value: 73.756
+  data: ImageNet-1K validation at 224x224, as timm reports it for this checkpoint
+  n: 50000
+  measured_on: host
+  source: upstream
+  headline: false
+- id: top1_agreement_u85
+  metric: Top-1 agreement with fp32
+  model: arm/npu/mobilenetv4-conv-s_ethosu85.pte
+  value: 0.7451
+  data: 2,503 Open Images V7 test photos outside calibration, host-side int8 graph
+  n: 2503
+  measured_on: host
+  source: measured
+  headline: false
+  verdict: degraded

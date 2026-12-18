@@ -1,0 +1,58 @@
+format: 3
+id: robotics/vq-bet
+name: VQ-BeT
+headline: Robot-arm behavior cloning with vector-quantized action tokens
+description: A GPT-style transformer predicts two residual VQ-VAE codebook indices per step, decoded to an 8-step, 7-D action sequence.
+intended_use: Research and demonstration of behavior cloning for a robot arm with vector-quantized action tokens.
+shows: The Ethos-U85 runs the transformer and codebook lookups in three partitions from on-chip SRAM; the Ethos-U55 leaves lookups to the Cortex-M55.
+domain: robotics
+task: policy
+architecture: residual-vqvae+gpt-transformer
+framework: pytorch
+input:
+  type: observation
+  shape: [1, 8, 20]
+  description: 8-step observation history, 20-dim robot and object state per step, native units
+output:
+  type: action
+  shape: [1, 8, 7]
+  description: 8 steps of 7-D actions, pose delta plus gripper opening, decoded from codebook indices
+post_processing: The Cortex-M55 hands the 8-step window over unscaled; the decoded actions need no further work.
+streaming:
+  frame_ms: 10.0
+  hop_ms: 10.0
+  budget_ms: 10.0
+quantization:
+  weights: fp32
+  scheme: ptq
+  calibration: generator
+program_caveats:
+  vq-bet_ethosu85.pte: Int8; fewer action components land within tolerance than in fp32.
+  vq-bet_ethosu55-256.pte: Its silicon call is longer than the hop, so not real time; accuracy not measured.
+license:
+  spdx: MIT
+  url: https://opensource.org/licenses/MIT
+  tier: commercial
+attribution: {kind: developed}
+upstream:
+  source: trained
+  paper: https://arxiv.org/abs/2403.03181
+  weights: synthetic
+  weights_note: Trained here on scripted pick, push, stack and free-motion demonstrations.
+  training_corpora: []
+samples:
+- {filename: pick_block.npz, label: "Pick a block", default: true}
+- {filename: free_motion.npz, label: Free motion}
+- {filename: push_block.npz, label: Push a block}
+- {filename: stack.npz, label: Stack blocks}
+limitations:
+- Synthetic-trained on scripted demonstrations, no robot or simulator in the loop; retrain on task data.
+- Scored on held-out windows from the training generator, not recorded data; read accuracy as an upper bound.
+- The Ethos-U85 int8 program is less accurate than fp32; the laptop demo runs fp32.
+- 128-entry codebooks and a fixed 8-step horizon limit the action vocabulary and sequence length.
+- No vision encoder; camera observations need a separate image backbone.
+references:
+- Lee et al., Behavior Generation with Latent Actions, ICML 2024.
+related: [robotics/diffusion-policy]
+tags: [robotics, policy, transformer, vq-vae, discrete-actions, demo-trained]
+status: built

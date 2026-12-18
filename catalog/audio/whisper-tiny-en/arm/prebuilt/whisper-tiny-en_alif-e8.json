@@ -1,0 +1,153 @@
+{
+  "contract": 2,
+  "entry": "audio/whisper-tiny-en",
+  "image": "whisper-tiny-en_alif-e8.elf",
+  "image_sha256": "1fdec3cc99a3f196582b4c607032f05156bee9bc921bc4b24f5f828e2d02e5f4",
+  "pte": "weights/whisper_tiny_en_e8.cms.bin",
+  "pte_sha256": "905dd6bd323a01cd0203a004ffc82cbd79832a73ce2890d358c4ed9d876eee20",
+  "pte_bytes": 100096,
+  "npu": "u85",
+  "target": {
+    "board": "Alif DK-E8",
+    "core": "Cortex-M55 HP",
+    "npu": "Ethos-U85-256",
+    "jlink_device": "AE822FA0E5597LS0_M55_HP"
+  },
+  "memory_map": "full8",
+  "needs_sram1": true,
+  "memory": {
+    "map": "full8",
+    "mailbox": 536870912,
+    "pte": 33558528,
+    "input_start": 39790336,
+    "input_end": 41877504,
+    "zone_b_start": 41877504,
+    "zone_b_end": 41943040,
+    "stack_top": 537919488,
+    "bulk_bytes": 6131712,
+    "method_pool": 0,
+    "temp_pool": 0,
+    "output_cap": 49152,
+    "output_reserve": 16384,
+    "stage": 537655904
+  },
+  "sections": {
+    ".vectors": {
+      "size": 1984,
+      "addr": 0
+    },
+    ".text": {
+      "size": 93008,
+      "addr": 1984
+    },
+    ".rodata": {
+      "size": 28260,
+      "addr": 536875008
+    },
+    ".ARM.exidx": {
+      "size": 8,
+      "addr": 536903268
+    },
+    ".data": {
+      "size": 3664,
+      "addr": 536903280
+    },
+    ".bss": {
+      "size": 749384,
+      "addr": 536906976
+    },
+    ".e8_bulk": {
+      "size": 6131712,
+      "addr": 33658624
+    },
+    ".heap": {
+      "size": 65536,
+      "addr": 537656360
+    },
+    ".stack": {
+      "size": 131072,
+      "addr": 537788416
+    },
+    ".model_pte": {
+      "size": 100096,
+      "addr": 33558528
+    }
+  },
+  "program": {
+    "planned_bytes": 0,
+    "scratch_bytes": 0,
+    "ethosu_delegates": 1,
+    "cpu_operators": []
+  },
+  "run": {
+    "input_kind": "bytes",
+    "codec": "python/whisper_tiny_e8/board_io.py",
+    "default_input": "input/speech_clean_16k.wav",
+    "sample_rate": 16000,
+    "timeout_s": 300,
+    "input_bytes": 1920016,
+    "output_bytes": 16384,
+    "call": {
+      "program": "command streams of the 39 Ethos-U85 programs",
+      "per": "decoded token",
+      "over": "tokens of a greedy transcription of",
+      "what": "A token is one decoder step: per layer the self- and cross-attention projections and the MLP on the Ethos-U85 and the attention and LayerNorms on the Cortex-M55, then the output head on the Ethos-U85, whose weights it reads from the PSRAM, and the argmax. The cost of a step grows with the token's position, so the median describes this recording."
+    }
+  },
+  "defines": {},
+  "cmake_defines": {
+    "RTSS_HP": "",
+    "ETHOSU85": "",
+    "RTE_Drivers_DMA": "",
+    "WH_CONFIG_ID": "3",
+    "WH_SRAM_COMBINED_LIMIT": "8380416",
+    "WH_CFG_HAS_PSRAM": "1",
+    "WH_CFG_HAS_SD": "0",
+    "WH_HAVE_DMA": "1",
+    "WH_LIVE_CTRL_DEFAULT": "2u",
+    "WH_LIVE_HOST_WATCHDOG": "0"
+  },
+  "cmake_vars": {},
+  "bulk_sources": [],
+  "runtime": "none",
+  "psram": [
+    {
+      "file": "weights/whisper_tiny_en_e8.psram.bin",
+      "offset": 0,
+      "bytes": 41661376,
+      "sha256": "790c60360f0246a16f1090bb64bfbdbf7e19a28720e8abd8b0fc92486d06f332",
+      "crc32": "0xdd9fce4d"
+    }
+  ],
+  "sources": {
+    "arm/app.c": "76a5d222b5773fb50782fea81a458c7a63f23e590651d5690760b77d7301ea47",
+    "arm/platform/wh_time.c": "0fdc97c7c29eabaf5336e01c18a9f4546cb88ef4cb33fdecb6f291ce8e20bb49",
+    "arm/platform/wh_mem.c": "410508006d47700701804bbc4c67b292202b91959ab44aaa86f979105a21c093",
+    "arm/platform/wh_string.c": "accd04a8420b951de4cee899fb4402ca6b407efc9a7732df0b454249c86d21b3",
+    "arm/platform/wh_cache.c": "d4a4f0c8bc214aeeac046252141d49e8b371efe9d8497ab823c556919f182282",
+    "arm/platform/wh_stream.c": "7ec047115b227fb3d69bd4ed433a1eb8e851369057f527821ac9ffc911f5fef7",
+    "arm/platform/wh_npu.c": "adc58816607c1a57c941f6533ee63072e276c1397c25ad73693257e23f0df6a2",
+    "arm/platform/wh_pdm_none.c": "d42de8212b32743b4b3310635b4939fc6b5e544b0788c588acea0be3b66bb910",
+    "arm/app/wh_model.c": "a20bcfaa206f9b58f9d86bd80858f8d72d231cb24ccec91be983158e0f747e98",
+    "arm/app/wh_audio.c": "4148ef57b758e399a40eed490d1c235633470cc046e4c26b23ce47b76867d745",
+    "arm/app/wh_mel.c": "558f541a31f5633c68ca62821c8f58c86a3ae3e017f370deac8438143b5f4cbb",
+    "arm/pre_post.c": "43b98a47f2c21860996a31d8b427e5b2d941872df2c7dfbc634e60d865d53519",
+    "arm/app/wh_stages.c": "d629eb51ca78b40943a1d35a3b83f298464a8cf530ae83d7cff98718d0099bbb",
+    "arm/app/wh_engine.c": "abdf79b80ca7b8e4e872549491e07e9f43e388a44c0d3c3685edc76b8189be2c",
+    "arm/app/wh_quant.c": "4b5fc62aa5a8d7ed596bf7fc9d6584c2fb45c440048b31f302d5889f2d27e65a",
+    "arm/app/wh_encoder.c": "6eaf6f5457e3389f43a75dcd2287df1c20787b672d6bdfc6b7bba73ecfe94c0f",
+    "arm/app/wh_decoder_tiny.c": "065d893b3c12ed9ff90ff0617e9dbd5c8ce892caa380f882024d2cddfb05be93",
+    "arm/app/wh_tk.c": "e89308c4cc9c00cf6c067b4595425ad357714c6a662bce4cef131632b1c03441",
+    "arm/app/wh_live.c": "035150a299ec56e8df7e6f6ca3ddc189ceb51668b575da99ecc9105234b366f3"
+  },
+  "build_inputs_sha256": "9cb68730f442600051ffb9ba3c48298ade61c4dd47a46ccdd9a96af35e27722b",
+  "tools": {
+    "gcc": "arm-none-eabi-gcc 14.2.1 (Arm GNU Toolchain 14.2.rel1)",
+    "executorch_version": "1.4.0a0",
+    "executorch_commit": "45fe55c49c70a5fc741833eeb99fb023ffb4646f",
+    "ethos_u_driver_commit": "03567073fe2b9802c0bd73f9534da6f8a03924d1",
+    "cmsis": "ARM::CMSIS 6.3.0",
+    "dfp": "AlifSemiconductor::Ensemble 2.1.0",
+    "flatc": "flatc version 24.3.25"
+  }
+}

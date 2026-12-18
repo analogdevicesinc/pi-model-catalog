@@ -1,0 +1,252 @@
+{
+  "model": "deepfilternet3",
+  "description": "ExecuTorch ARM Ethos-U85 whole-graph lowering of deepfilternet3 (PT2E, 8-bit activations, 8-bit per-channel weights). One call is one 10 ms hop at 48 kHz: the input is one flat tensor of 2720 values holding this hop's ERB and spectral features and the network's state from the previous hop, the output one flat tensor of 3489 values holding the ERB gain, the deep-filter coefficients, the local SNR and the state for the next hop. The STFT, ERB filter bank, feature normalisation, mask, deep filter and iSTFT run on the Cortex-M55.",
+  "vela": {
+    "accelerator": "ethos-u85-256",
+    "system_config": "Ethos_U85_SYS_Flash_High",
+    "memory_mode": "Sram_Only",
+    "npu_ops": 1845,
+    "delegated_subgraphs": 1,
+    "cpu_ops": 2,
+    "cpu_compute_ops": 0,
+    "cpu_compute_operators": [],
+    "partitions": 1
+  },
+  "sizes": {
+    "cmd_stream_bytes": 48640,
+    "weights_bytes": 2314016,
+    "arena_bytes": 70832,
+    "runtime_bytes": 17472,
+    "sram_bytes": 2450960,
+    "nvm_bytes": 2362656
+  },
+  "input_shape": [
+    1,
+    2720
+  ],
+  "input_description": "one 10 ms hop: ifm[2720] = feat_erb[32] | feat_spec[192] | h_enc[256] | h_erb[512] | h_df[512] | c_erb[64] | c_spec[1152]; ofm[3489] = m_erb[32] | df_coefs[960] | lsnr[1] | h_enc[256] | h_erb[512] | h_df[512] | c_erb[64] | c_spec[1152]",
+  "io": {
+    "ifm": [
+      {
+        "name": "feat_erb",
+        "offset": 0,
+        "count": 32,
+        "shape": [
+          1,
+          1,
+          1,
+          32
+        ],
+        "gain": 1.0
+      },
+      {
+        "name": "feat_spec",
+        "offset": 32,
+        "count": 192,
+        "shape": [
+          1,
+          2,
+          1,
+          96
+        ],
+        "gain": 1.0
+      },
+      {
+        "name": "h_enc",
+        "offset": 224,
+        "count": 256,
+        "shape": [
+          1,
+          1,
+          256
+        ],
+        "gain": 2.0
+      },
+      {
+        "name": "h_erb",
+        "offset": 480,
+        "count": 512,
+        "shape": [
+          2,
+          1,
+          256
+        ],
+        "gain": 2.0
+      },
+      {
+        "name": "h_df",
+        "offset": 992,
+        "count": 512,
+        "shape": [
+          2,
+          1,
+          256
+        ],
+        "gain": 2.0
+      },
+      {
+        "name": "c_erb",
+        "offset": 1504,
+        "count": 64,
+        "shape": [
+          1,
+          1,
+          2,
+          32
+        ],
+        "gain": 1.0
+      },
+      {
+        "name": "c_spec",
+        "offset": 1568,
+        "count": 1152,
+        "shape": [
+          1,
+          2,
+          6,
+          96
+        ],
+        "gain": 1.0
+      }
+    ],
+    "ofm": [
+      {
+        "name": "m_erb",
+        "offset": 0,
+        "count": 32,
+        "shape": [
+          1,
+          1,
+          1,
+          32
+        ],
+        "gain": 2.0
+      },
+      {
+        "name": "df_coefs",
+        "offset": 32,
+        "count": 960,
+        "shape": [
+          1,
+          1,
+          96,
+          10
+        ],
+        "gain": 2.0
+      },
+      {
+        "name": "lsnr",
+        "offset": 992,
+        "count": 1,
+        "shape": [
+          1,
+          1,
+          1
+        ],
+        "gain": 2.0
+      },
+      {
+        "name": "h_enc",
+        "offset": 993,
+        "count": 256,
+        "shape": [
+          1,
+          1,
+          256
+        ],
+        "gain": 2.0
+      },
+      {
+        "name": "h_erb",
+        "offset": 1249,
+        "count": 512,
+        "shape": [
+          2,
+          1,
+          256
+        ],
+        "gain": 2.0
+      },
+      {
+        "name": "h_df",
+        "offset": 1761,
+        "count": 512,
+        "shape": [
+          2,
+          1,
+          256
+        ],
+        "gain": 2.0
+      },
+      {
+        "name": "c_erb",
+        "offset": 2273,
+        "count": 64,
+        "shape": [
+          1,
+          1,
+          2,
+          32
+        ],
+        "gain": 1.0
+      },
+      {
+        "name": "c_spec",
+        "offset": 2337,
+        "count": 1152,
+        "shape": [
+          1,
+          2,
+          6,
+          96
+        ],
+        "gain": 1.0
+      }
+    ],
+    "state": [
+      "h_enc",
+      "h_erb",
+      "h_df",
+      "c_erb",
+      "c_spec"
+    ],
+    "lsnr_db": "50 * lsnr + (-15)"
+  },
+  "quantization": {
+    "description": "PT2E symmetric, per-channel 8-bit weights, 8-bit per-tensor activations; ranges observed on packed inputs the streaming loop builds over the clips listed in calibration.files. One input scale and one output scale cover every slice, so the bounded slices are carried with a gain (h_enc x2, h_erb x2, h_df x2, m_erb x2, df_coefs x2, lsnr x2) that the program removes.",
+    "activations": "int8"
+  },
+  "weights_digest": "sd1:fdd74747cfb485f652e2aedc39a82e29b9a3926a36c85e3c740b6798c36944e4",
+  "weights_digest_source": "state_dict",
+  "calibration": {
+    "source": "supplied by the entry's exporter",
+    "n": 252,
+    "files": [
+      "mix_00_snr00.wav",
+      "mix_01_snr05.wav",
+      "mix_02_snr10.wav",
+      "mix_03_snr15.wav",
+      "mix_04_snr00.wav",
+      "mix_05_snr05.wav",
+      "mix_06_snr10.wav",
+      "mix_07_snr15.wav",
+      "mix_08_snr00.wav",
+      "mix_09_snr05.wav",
+      "mix_10_snr10.wav",
+      "mix_11_snr15.wav"
+    ],
+    "note": "Packed IFMs from the streaming loop over the calibration clips."
+  },
+  "rewrites": [
+    "gru_cell_unroll x3",
+    "transposed_conv_densify x2",
+    "grouped_linear_split x8"
+  ],
+  "io_boundary": "fp32",
+  "toolchain": {
+    "executorch": "1.2.0",
+    "torch": "2.11.0",
+    "vela": "5.2.0"
+  },
+  "program_sha256": "7a80c8db0e87b5e88c902801934a76bfd68431f0c1956a99d20370dea4da75d0"
+}

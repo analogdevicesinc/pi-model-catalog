@@ -1,0 +1,282 @@
+# Generated. Edit metadata.yaml, not this file.
+format: 3
+model:
+  params: 3157200
+  macs: 4371993600
+  act_peak_mb: 10.9375
+programs:
+- file: arm/npu/yolov8n_256_ethosu85.pte
+  sha256: ec576dc406ba5f9462cdf0f18789502e7b415c96c27ac76d7e5e351230c50245
+  bytes: 3007760
+  npu: ethos-u85-256
+  clock_mhz: 400
+  quant: int8-sym-per-channel
+  input_shape:
+  - 1
+  - 3
+  - 256
+  - 256
+  input_size: 256
+  build_default: false
+  graph:
+    partitions: 1
+    npu_ops: 640
+    cpu_ops: 0
+    cpu_compute_ops: 0
+    cpu_operators: []
+  memory:
+    mode: Shared_Sram
+    arena: 1316240
+    method: 390144
+    weights: 2985936
+    cmd_stream: 19136
+  fit:
+    verdict: 'yes'
+    placement: fits_shared_sram
+    on_chip_kb: 1667
+    external_ram: false
+  calibration:
+    source: corpus
+    n: 240
+  toolchain:
+    executorch: 1.2.0
+    vela: 5.2.0
+- file: arm/npu/yolov8n_320_ethosu85.pte
+  sha256: cce6b6e4a3a140e277c4e8acc4b428701387f22cc4bcb5d4278228c06a2f6304
+  bytes: 3226832
+  npu: ethos-u85-256
+  clock_mhz: 400
+  quant: a16w8-sym-per-channel
+  input_shape:
+  - 1
+  - 3
+  - 320
+  - 320
+  input_size: 320
+  build_default: false
+  graph:
+    partitions: 1
+    npu_ops: 663
+    cpu_ops: 0
+    cpu_compute_ops: 0
+    cpu_operators: []
+  memory:
+    mode: Shared_Sram
+    arena: 2462384
+    method: 609600
+    weights: 3161504
+    cmd_stream: 62636
+  fit:
+    verdict: 'yes'
+    placement: fits_shared_sram
+    on_chip_kb: 3000
+    external_ram: false
+  calibration:
+    source: corpus
+    n: 200
+  toolchain:
+    executorch: 1.2.0
+    vela: 5.2.0
+- file: arm/npu/yolov8n_384_ethosu85.pte
+  sha256: bd50f9eb27d857ed0bb612698ecefca8606d16fe717587616497e2bb7747e0ba
+  bytes: 3014528
+  npu: ethos-u85-256
+  clock_mhz: 400
+  quant: int8-sym-per-channel
+  input_shape:
+  - 1
+  - 3
+  - 384
+  - 384
+  input_size: 384
+  build_default: false
+  graph:
+    partitions: 1
+    npu_ops: 640
+    cpu_ops: 0
+    cpu_compute_ops: 0
+    cpu_operators: []
+  memory:
+    mode: Shared_Sram
+    arena: 2954640
+    method: 877824
+    weights: 2988400
+    cmd_stream: 23432
+  fit:
+    verdict: 'yes'
+    placement: fits_shared_sram
+    on_chip_kb: 3743
+    external_ram: false
+  calibration:
+    source: corpus
+    n: 240
+  toolchain:
+    executorch: 1.2.0
+    vela: 5.2.0
+- file: arm/npu/yolov8n_448_ethosu85.pte
+  sha256: 3b45999ec38d8b66d873152d7349c35555b78504a83750541fca1464020f1f1d
+  bytes: 3014592
+  npu: ethos-u85-256
+  clock_mhz: 400
+  quant: int8-sym-per-channel
+  input_shape:
+  - 1
+  - 3
+  - 448
+  - 448
+  input_size: 448
+  build_default: false
+  graph:
+    partitions: 1
+    npu_ops: 640
+    cpu_ops: 0
+    cpu_compute_ops: 0
+    cpu_operators: []
+  memory:
+    mode: Shared_Sram
+    arena: 4019600
+    method: 1194816
+    weights: 2990064
+    cmd_stream: 21840
+  fit:
+    verdict: 'yes'
+    placement: fits_shared_sram
+    on_chip_kb: 5093
+    external_ram: false
+  calibration:
+    source: corpus
+    n: 240
+  toolchain:
+    executorch: 1.2.0
+    vela: 5.2.0
+- file: arm/npu/yolov8n_512_ethosu55-256.pte
+  sha256: e6a157c51c46a7317aad6da388346570a2b185f3da6bf7b3f4a08d77728e2dea
+  bytes: 2877504
+  npu: ethos-u55-256
+  core: cortex-m55-hp
+  clock_mhz: 400
+  quant: int8-sym-per-channel
+  input_shape:
+  - 1
+  - 3
+  - 512
+  - 512
+  input_size: 512
+  build_default: false
+  graph:
+    partitions: 3
+    npu_ops: 634
+    cpu_ops: 6
+    cpu_compute_ops: 2
+    cpu_operators:
+    - aten::upsample_nearest2d
+  memory:
+    mode: Shared_Sram
+    arena: 2031616
+    method: 3080192
+    weights: 2807440
+    cmd_stream: 62860
+  fit:
+    verdict: 'yes'
+    placement: fits_shared_sram
+    on_chip_kb: 4992
+    external_ram: false
+  calibration:
+    source: corpus
+    n: 240
+  toolchain:
+    executorch: 1.2.0
+    vela: 5.2.0
+- file: arm/npu/yolov8n_512_ethosu85.pte
+  sha256: 4a81c9ac7794638e1a202e3092ef00581fb6bcdfe27d5e23b0673c9ed61bda0f
+  bytes: 3008416
+  npu: ethos-u85-256
+  clock_mhz: 400
+  quant: int8-sym-per-channel
+  input_shape:
+  - 1
+  - 3
+  - 512
+  - 512
+  input_size: 512
+  build_default: true
+  graph:
+    partitions: 1
+    npu_ops: 640
+    cpu_ops: 0
+    cpu_compute_ops: 0
+    cpu_operators: []
+  memory:
+    mode: Shared_Sram
+    arena: 5248400
+    method: 1560576
+    weights: 2986128
+    cmd_stream: 19592
+  fit:
+    verdict: 'yes'
+    placement: fits_shared_sram
+    on_chip_kb: 6650
+    external_ram: false
+  calibration:
+    source: corpus
+    n: 240
+  toolchain:
+    executorch: 1.2.0
+    vela: 5.2.0
+- file: arm/npu/yolov8n_640_ethosu85.pte
+  sha256: 12534a312cc24b4c4735e3465e16d82af654e13e708614eb10453ceb07b5eb90
+  bytes: 3010032
+  npu: ethos-u85-256
+  clock_mhz: 400
+  quant: int8-sym-per-channel
+  input_shape:
+  - 1
+  - 3
+  - 640
+  - 640
+  input_size: 640
+  build_default: false
+  graph:
+    partitions: 1
+    npu_ops: 640
+    cpu_ops: 0
+    cpu_compute_ops: 0
+    cpu_operators: []
+  memory:
+    mode: Shared_Sram
+    arena: 8197520
+    method: 2438400
+    weights: 2989904
+    cmd_stream: 17436
+  fit:
+    verdict: 'no'
+    placement: no_fit
+    on_chip_kb: 10387
+    external_ram: true
+  calibration:
+    source: corpus
+    n: 240
+  toolchain:
+    executorch: 1.2.0
+    vela: 5.2.0
+board_images:
+- board: alif-e8
+  image: arm/prebuilt/yolov8n_alif-e8.elf
+  sha256: c118081784ea4ae72e64c9d7802e26c4ee7a1c695dc541197a00d6aab2061d20
+  program: arm/npu/yolov8n_320_ethosu85.pte
+  memory_layout: full8
+  needs_full_sram: true
+files:
+- path: weights/yolov8n.onnx
+  sha256: dd2f408a3a7b71a7fada1ca9f9bdbcfca6db338f28a80c2903f79ed469161cb9
+  bytes: 12938726
+- path: weights/yolov8n.pt
+  sha256: f59b3d833e2ff32e194b5bb8e08d211dc7c5bdf144b90d2c8412c47ccfc83b36
+  bytes: 6549796
+- path: weights/yolov8n_dynamic.onnx
+  sha256: 8b340ef763d7b599a306379145e98e4534bf67287099f877aee7262a5ddee252
+  bytes: 12676930
+capabilities:
+- npu-whole-graph
+- fits-sram
+- multi-resolution

@@ -1,0 +1,131 @@
+# Generated. Edit metadata.yaml, not this file.
+format: 3
+model:
+  params: 5067056
+  macs: 815617344
+  act_peak_mb: 1.7227
+programs:
+- file: arm/npu/repvit-m0.9_ethosu55-128.pte
+  sha256: e77040b14789256a60f8f28a2120a705f661894e67a4d7f884ef3cff5060f191
+  bytes: 4908256
+  npu: ethos-u55-128
+  core: cortex-m55-he
+  clock_mhz: 160
+  quant: int8-sym-per-channel
+  input_shape:
+  - 1
+  - 3
+  - 224
+  - 224
+  build_default: false
+  graph:
+    partitions: 1
+    npu_ops: 824
+    cpu_ops: 2
+    cpu_compute_ops: 0
+    cpu_operators: []
+  memory:
+    mode: Shared_Sram
+    arena: 606928
+    method: 753313
+    weights: 4878144
+    cmd_stream: 27464
+  fit:
+    verdict: 'yes'
+    placement: fits_shared_sram
+    on_chip_kb: 1329
+    external_ram: false
+  calibration:
+    source: corpus
+    n: 210
+  toolchain:
+    executorch: 1.2.0
+    vela: 5.2.0
+- file: arm/npu/repvit-m0.9_ethosu55-256.pte
+  sha256: a05faecf3785cf2b69cf76a965e64786683f6c6b249b32f7d5431b57b5c252a1
+  bytes: 4916288
+  npu: ethos-u55-256
+  core: cortex-m55-hp
+  clock_mhz: 400
+  quant: int8-sym-per-channel
+  input_shape:
+  - 1
+  - 3
+  - 224
+  - 224
+  build_default: false
+  graph:
+    partitions: 1
+    npu_ops: 824
+    cpu_ops: 2
+    cpu_compute_ops: 0
+    cpu_operators: []
+  memory:
+    mode: Shared_Sram
+    arena: 606928
+    method: 753313
+    weights: 4879840
+    cmd_stream: 33796
+  fit:
+    verdict: 'yes'
+    placement: fits_shared_sram
+    on_chip_kb: 1329
+    external_ram: false
+  calibration:
+    source: corpus
+    n: 210
+  toolchain:
+    executorch: 1.2.0
+    vela: 5.2.0
+- file: arm/npu/repvit-m0.9_ethosu85.pte
+  sha256: 892498664f4c5b87c3b99067b1804abed6015b17515351d729d20742100cb9c3
+  bytes: 5393712
+  npu: ethos-u85-256
+  clock_mhz: 400
+  quant: int8-sym-per-channel
+  input_shape:
+  - 1
+  - 3
+  - 224
+  - 224
+  build_default: true
+  graph:
+    partitions: 1
+    npu_ops: 824
+    cpu_ops: 2
+    cpu_compute_ops: 0
+    cpu_operators: []
+  memory:
+    mode: Sram_Only
+    arena: 1204224
+    method: 753301
+    weights: 5367872
+    cmd_stream: 23316
+  fit:
+    verdict: 'yes'
+    placement: fits_as_shipped
+    on_chip_kb: 7177
+    external_ram: false
+  calibration:
+    source: corpus
+    n: 210
+  toolchain:
+    executorch: 1.2.0
+    vela: 5.2.0
+board_images:
+- board: alif-e8
+  image: arm/prebuilt/repvit-m0.9_alif-e8.elf
+  sha256: c41e4a62012a805a115b6822f40cc968f472710166ae40c5d63036fd017e903e
+  program: arm/npu/repvit-m0.9_ethosu85.pte
+  memory_layout: full8
+  needs_full_sram: true
+files:
+- path: weights/repvit-m0.9.pth
+  sha256: 90b86d46f83acb437001c2ab07ecde4defa104953d4b3065c785f21979c02d8b
+  bytes: 22410601
+- path: weights/repvit-m0.9_int8.onnx
+  sha256: 898b3cc7d80cb538c8dda6a4983eb525730d3b34ecafb51f4dc1f639c1517f56
+  bytes: 5699541
+capabilities:
+- npu-whole-graph
+- fits-sram

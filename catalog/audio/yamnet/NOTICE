@@ -1,0 +1,137 @@
+Credits for the Creative Commons Attribution audio the Ethos-U85 program was calibrated on
+==============================================================================
+
+The weights are Google's YAMNet release (see LICENSE). The activation scales of
+arm/npu/yamnet_ethosu85.pte were set from one 0.96 s log-mel patch of each of
+512 FSD50K development clips licensed CC0 1.0 or CC BY 3.0. No audio from
+these clips ships in this entry. Clips dedicated to the public domain under CC0
+need no credit and are not listed.
+
+Freesound sounds under CC BY 3.0 (300 sounds by 119 Freesound users)
+------------------------------------------------------------------------------
+Via FSD50K (E. Fonseca, X. Favory, J. Pons, F. Font, X. Serra, "FSD50K: an
+Open Dataset of Human-Labeled Sound Events", IEEE/ACM TASLP 2022,
+https://zenodo.org/records/4060432). Each line is a Freesound user and the ids
+of their sounds; sound <id> is at https://freesound.org/s/<id>/. Licence:
+CC BY 3.0 https://creativecommons.org/licenses/by/3.0/. Each sound was
+resampled to 16 kHz and reduced to a log-mel patch.
+
+18hiltc: 238242
+_def: 346520
+aaronsiler: 128979
+aboe: 68897
+abomfim: 256323
+AcousticMemory: 368943
+Al Magnifico: 26086
+allesmachine: 367510
+andre.rocha.nascimento: 50112, 244193
+BConstructSound: 360397
+beejeeb1314: 197743
+Benboncan: 63831, 73005, 74864
+bmoreno: 147924
+Bram: 15543
+CGEffex: 89554, 89581, 94171, 96637, 158986
+clruwe: 119209, 119269, 119290, 119349, 119370, 119378, 119381, 119384, 121508
+Corsica_S: 51423, 65719, 148241, 171410
+CosmicEmbers: 387477
+csengeri: 53505, 58255
+davilcol: 404070
+deleted_user_4401185: 245167
+delphidebrain: 46316
+digifishmusic: 32244, 43358, 54362, 54925
+dkustic: 377029
+dobroide: 24644, 39983, 95531, 108045, 123000, 315734
+Dpoggioli: 263541
+eardeer: 337363, 337486, 337488
+enric592: 185745
+ermfilm: 107355
+estlacksensory: 118721
+Flick3r: 49316
+Fran89: 322535
+Fratz: 19120, 19123
+freemaster2: 371314
+FreqMan: 24520, 42898
+gadzooks: 18350, 39413
+GammaScorpii: 250991
+GB01: 142643
+GET_Accel: 427238
+GlennM: 386530
+Goup_1: 176475
+HollowRiku: 90779
+IFartInUrGeneralDirection: 38594, 63226, 64137, 69452, 80391, 88669, 91471, 100305
+Insestanyricarda: 209028
+InspectorJ: 339809, 346212, 352181, 360329, 394456, 398707
+Jagadamba: 254754, 257031, 387709
+JBP: 428932
+JohanDeecke: 368335
+jonccox: 175261
+jorickhoofd: 176632, 179236
+Jovica: 6376, 12789, 15083, 222378
+jzielke011: 338090
+KAMARIN: 398462
+Kingcornz: 342129
+kingsrow: 425995
+kpaul: 31905
+Lalks: 336891
+listenaround: 251670
+LittleLuigi: 362739
+lsprice: 88872
+ludist: 204449
+markkuyp: 345531
+michael_kur95: 255193, 255194
+milo: 1734
+missozzy: 169801
+mojomills: 173745, 173756, 173821
+movingplaid: 76187
+msantoro11: 351117
+MTG: 246725, 246729, 246748, 246763, 246861, 246975, 246987, 247017, 247062, 247127, 247265, 247356, 247585, 247722, 247987, 248541, 248600, 248676, 248697, 249025, 249136, 354206, 354209, 354343, 354367, 354452, 354466, 354624, 354690, 354834, 355079, 355085, 355113, 355141, 355163, 355279, 356355, 356455, 356544, 356623, 356646, 356703, 356888, 356937, 356980, 357330, 357494, 357515, 357674, 357741, 357747, 357755, 358157, 358293, 358356, 358392, 358600, 358656, 358924, 358958, 359452, 359506, 359590, 359788, 359979
+MWLANDI: 85822
+n_audioman: 325391, 325393, 330772, 331053
+Nanakisan: 132747
+Natty23: 411749
+neonaeon: 16569
+nicola_ariutti: 331674
+Nightflame: 422502
+NoiseCollector: 9616, 24279, 41661, 42988, 55222, 58040, 58055, 58083, 58100, 73327, 75452, 75978, 76001, 96344, 106067, 113342, 196335
+Otakua: 217901, 217981
+OwlStorm: 209012
+Parasonya: 434237, 434265
+Pax11: 429432
+phonoflora: 201182
+pjcohen: 146912, 382837, 382883, 414567, 414609, 414646
+plingativator: 114282
+PrimeJunt: 135631, 135644
+PTSPProductions: 189556
+quartertone: 137469, 137484, 137488, 137534, 137621, 137635, 137645, 137656, 138822, 142243, 142278, 142862, 143337, 143392, 143468, 144743, 146645, 150597, 182961, 182975, 183082, 200073, 200108, 200724, 239714, 239835, 239888
+Raggaman: 25484
+rdaly95: 387162
+rfhache: 44766
+ross_stack: 220774, 220806
+roubignolle: 34696
+RSilveira_88: 216207, 216272, 216273
+rtorga: 257039
+samaramc: 94192
+Samulis: 255683
+sandyrb: 86362, 92186, 92593, 93172
+Satoration: 58504
+schluppipuppie: 7893, 12887
+sergeeo: 202583
+sforsman: 382238
+sharkmail: 57464
+sinatra314: 67676
+Slave2theLight: 157041
+sofi.om: 428430
+sorohanro: 77715
+soundplusdesign: 66291
+StephenSaldanha: 122770
+synthetic-oz: 162735, 162736
+tec studios: 362427
+thanvannispen: 30280, 36394
+the_toilet_guy: 98777
+thecheeseman: 51361
+THEWULFMAN: 215137
+toadpuppy: 398111
+tomc1985: 84681
+vinjatovix: 109535, 110352
+Zabuhailo: 166021, 168703
+zerolagtime: 89795

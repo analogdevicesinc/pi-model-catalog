@@ -1,0 +1,71 @@
+format: 3
+id: vision/nanodet-plus-m
+name: NanoDet-Plus-m
+headline: Lightweight 80-class COCO object detection under Apache-2.0
+description: A ShuffleNetV2 backbone and Ghost-PAN neck feed an anchor-free GFL head that scores 80 COCO classes at four strides.
+intended_use: Detecting and locating everyday objects in a camera frame on a low-power device.
+shows: The int8 detector runs whole on the Ethos-U85 as one NPU partition; only decode and NMS stay on the Cortex-M55.
+domain: vision
+task: detection
+architecture: shufflenetv2-ghostpan-gfl
+framework: pytorch
+input:
+  type: image
+  shape: [1, 3, 320, 320]
+  features:
+    mean_bgr: [103.53, 116.28, 123.675]
+    std_bgr: [57.375, 57.12, 58.395]
+  description: 320x320 frame in BGR order, normalized (x - mean) / std, NCHW
+output:
+  type: bbox
+  classes: 80
+  details:
+    raw_shape: [1, 2125, 112]
+    decoding: gfl-dfl
+    reg_max: 7
+    strides: [8, 16, 32, 64]
+  description: per anchor, 80 class scores and 4x8 DFL bins, decoded to boxes after NMS
+post_processing: The Cortex-M55 swaps the frame to BGR and normalizes it, then decodes GFL boxes and runs per-class NMS.
+quantization:
+  weights: fp32
+  scheme: ptq
+  calibration: corpus
+program_caveats:
+  nanodet-plus-m_ethosu55-256.pte: 16 NPU partitions; bilinear upsamples and permutes run on the Cortex-M55.
+license:
+  spdx: LicenseRef-ADI-APL2-NC
+  url: https://www.apache.org/licenses/LICENSE-2.0
+  tier: research
+  note: Non-commercial use only.
+upstream:
+  source: https://github.com/RangiLyu/nanodet
+  paper: https://arxiv.org/abs/2006.04388
+  weights: upstream-pretrained
+  weights_note: Upstream NanoDet-Plus-m 320 COCO release, re-saved with initializers dropped from graph inputs; weights unchanged.
+  training_corpora:
+  - {corpus: coco, reached: upstream}
+  - {corpus: open_images_v7, reached: calibration}
+  weights_url: https://github.com/RangiLyu/nanodet/releases/download/v1.0.0-alpha-1/nanodet-plus-m_320.onnx
+  weights_sha256: 4f12723cce3d48e47ca92cb925ba74d97a965c069208edca660bbb9f7ce2c610
+  weights_size_bytes: 4793615
+samples:
+- {filename: dog.jpg, label: Dog, default: true}
+- {filename: intersection.jpg, label: Intersection from above}
+- {filename: kitchen.jpg, label: Kitchen appliances}
+- {filename: living-room.jpg, label: Living room}
+- {filename: parked-cars.jpg, label: One parked car}
+- {filename: wildlife.jpg, label: Antelope herd}
+limitations:
+- Scored on COCO photos without people, cars, motorbikes, buses or trucks; not comparable with full COCO.
+- COCO-80 classes, general-purpose weights (retrain for a custom set); expects BGR, so check the camera's order.
+- Often misses small objects; one 0.6 NMS IoU for all classes; the demo threshold favours precision.
+- In cluttered scenes the int8 program drops or shifts boxes near the score threshold that the fp32 demo keeps.
+- On the Ethos-U55-256 the graph splits into 16 NPU partitions with upsamples on the Cortex-M55.
+references:
+- RangiLyu, NanoDet-Plus, https://github.com/RangiLyu/nanodet, 2021.
+- Li et al., Generalized Focal Loss, NeurIPS 2020.
+- 'Lin et al., Microsoft COCO, ECCV 2014; annotations CC BY 4.0; accuracy is scored on val2017 images licensed CC BY 2.0.'
+- 'Kuznetsova et al., The Open Images Dataset V4, IJCV 2020; calibration photographs CC BY 2.0, credited in NOTICE.'
+related: [vision/yolov8n]
+tags: [detection, coco, nanodet, gfl, apache-2]
+status: built

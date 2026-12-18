@@ -1,0 +1,129 @@
+# Generated. Edit metadata.yaml, not this file.
+format: 3
+latency:
+- program: arm/npu/gtcrn_ethosu85.pte
+  program_sha256: fa5115e060668b3386e069c2f7fd2e0cfcebf4c4bd662117947e165fb90e3893
+  npu: ethos-u85-256
+  measured_on: silicon
+  device: alif-e8
+  scope: whole_call
+  clock_mhz: 400
+  cycles: {npu: null, cpu: null, call: 2669795}
+  ms: 6.674
+  calls: 10
+  input: input/noisy_cafe.wav
+  memory_layout: zoneAB
+- program: arm/npu/gtcrn_ethosu85.pte
+  program_sha256: fa5115e060668b3386e069c2f7fd2e0cfcebf4c4bd662117947e165fb90e3893
+  npu: ethos-u85-256
+  measured_on: silicon
+  device: alif-e8
+  scope: npu_only
+  clock_mhz: 400
+  cycles: {npu: 473635, cpu: null, call: null}
+  ms: 1.184
+  calls: 4
+  placement: sram_staged
+  reference_check: {result: bit-exact, elements: 74248, inputs: 4}
+accuracy:
+- id: si_sdri_vbdstyle
+  metric: SI-SDR improvement
+  unit: dB
+  model: fp32
+  value: 6.6617
+  data: VCTK speakers p232 and p257 under FSD50K noise at 2.5 to 17.5 dB SNR (VBD-style test)
+  n: 824
+  measured_on: host
+  source: measured
+  headline: true
+  baselines:
+  - {name: passthrough, value: 0.0, beats: true}
+  - {name: random initialisation, value: -15.0240, beats: true}
+  - {name: Wiener mask, value: 0.4132, beats: true}
+- id: clips_improved_vbdstyle
+  metric: Clips improved
+  unit: percent
+  model: fp32
+  value: 96.3592
+  data: VCTK speakers p232 and p257 under FSD50K noise at 2.5 to 17.5 dB SNR (VBD-style test)
+  n: 824
+  measured_on: host
+  source: measured
+  headline: false
+- id: stoi_vbdstyle
+  metric: STOI
+  model: fp32
+  value: 0.8576
+  data: VCTK speakers p232 and p257 under FSD50K noise at 2.5 to 17.5 dB SNR (VBD-style test)
+  n: 824
+  measured_on: host
+  source: measured
+  headline: false
+  baselines:
+  - {name: passthrough, value: 0.8405, beats: true}
+- id: pesq_wb_vbdstyle
+  metric: PESQ-wb
+  model: fp32
+  value: 2.3109
+  data: VCTK speakers p232 and p257 under FSD50K noise at 2.5 to 17.5 dB SNR (VBD-style test)
+  n: 824
+  measured_on: host
+  source: measured
+  headline: false
+  baselines:
+  - {name: passthrough, value: 1.6328, beats: true}
+- id: si_sdri_libri_green
+  metric: SI-SDR improvement
+  unit: dB
+  model: fp32
+  value: 7.7921
+  data: LibriSpeech test-clean under FSD50K noise at 0, 5 and 10 dB SNR
+  n: 300
+  measured_on: host
+  source: measured
+  headline: false
+  baselines:
+  - {name: passthrough, value: 0.0, beats: true}
+  - {name: Wiener mask, value: 0.3005, beats: true}
+- id: si_sdri_noisy_cafe
+  metric: SI-SDR improvement
+  unit: dB
+  model: fp32
+  value: 3.306
+  data: bundled noisy_cafe.wav, +5 dB SNR crowd chatter
+  n: 1
+  measured_on: host
+  source: measured
+  headline: false
+- id: si_sdri_noisy_keyboard
+  metric: SI-SDR improvement
+  unit: dB
+  model: fp32
+  value: 8.152
+  data: bundled noisy_keyboard.wav, +5 dB SNR keyboard typing
+  n: 1
+  measured_on: host
+  source: measured
+  headline: false
+- id: si_sdri_noisy_traffic
+  metric: SI-SDR improvement
+  unit: dB
+  model: fp32
+  value: 4.648
+  data: bundled noisy_traffic.wav, +5 dB SNR road traffic
+  n: 1
+  measured_on: host
+  source: measured
+  headline: false
+- id: si_sdri_vbdstyle_u85
+  metric: SI-SDR improvement
+  unit: dB
+  model: arm/npu/gtcrn_ethosu85.pte
+  value: 6.7478
+  data: VCTK speakers p232 and p257 under FSD50K noise at 2.5 to 17.5 dB SNR (VBD-style test)
+  n: 824
+  measured_on: host
+  source: measured
+  headline: true
+  verdict: usable
+  vs_fp32: si_sdri_vbdstyle

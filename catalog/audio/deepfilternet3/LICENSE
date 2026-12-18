@@ -1,0 +1,81 @@
+MIT License
+
+Copyright (c) 2022-2024 Hendrik Schroeter
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+
+-------------------------------------------------------------------------------
+Data behind the weights, the int8 program and the bundled samples
+-------------------------------------------------------------------------------
+
+The weights in weights/dfn3/ are the upstream author's released DeepFilterNet3
+checkpoint, unchanged. Upstream trained it on DNS Challenge 4 data plus an
+internal wideband corpus; the terms of those training mixtures are not
+published. The DNS Challenge 4 data paper (H. Dubey et al., ICASSP 2022,
+https://arxiv.org/abs/2202.13288, Sec. 3.1.2) says its noise set includes
+clips from the DEMAND database (J. Thiemann, N. Ito, E. Vincent,
+https://zenodo.org/records/1227121), whose description licenses the audio
+under Creative Commons Attribution-ShareAlike 3.0 Unported
+(https://creativecommons.org/licenses/by-sa/3.0/). This catalog trained
+nothing.
+
+The int8 activation scales of arm/npu/deepfilternet3_ethosu85.pte were set on
+twelve mixtures of the following sources, none of which ships:
+
+- Clean speech from the VoiceBank-DEMAND training set (C. Valentini-Botinhao,
+  University of Edinburgh, https://datashare.ed.ac.uk/handle/10283/2791),
+  Creative Commons Attribution 4.0 International
+  (https://creativecommons.org/licenses/by/4.0/). The speech is from the CSTR
+  VCTK corpus (C. Veaux, J. Yamagishi, K. MacDonald, University of Edinburgh,
+  https://doi.org/10.7488/ds/1994), Creative Commons Attribution 4.0
+  International. Only the clean recordings are used, not the noisy ones.
+- Twelve FSD50K clips (E. Fonseca, X. Favory, J. Pons, F. Font, X. Serra,
+  "FSD50K: An Open Dataset of Human-Labeled Sound Events", IEEE/ACM TASLP
+  2022, https://zenodo.org/records/4060432), each used under its own licence.
+  Freesound sound 56071 "violin tremolo D#4.aif" by ldk1609 is dedicated to
+  the public domain under CC0 1.0. The other eleven are licensed under
+  Creative Commons Attribution 3.0 (https://creativecommons.org/licenses/by/3.0/):
+  18070 "squeak_7.aif" by Corsica_S; 85892 "BRASS END IN A 001.wav" by
+  sandyrb; 119369 "Alto Sax 2 smear a4.wav" by clruwe; 153310 "Boots walking"
+  by felipelnv; 182944 "GtrClass-00f,3s(55)~v01.wav" by quartertone; 216571
+  "Letter Box" by qubodup; 255700 "Henkilöauto, äänimerkki, auton torvi / A
+  car, horn honking, various, Citroen 2 CV, a 1981 model" by YleArkisto;
+  329049 "Sound of moving keys" by apolloaiello; 357313 "Clarinet - Dsharp
+  major - bad-dynamics" by MTG; 381726 "Biting hard on a crunch carrot" by
+  pfranzen; 415536 "Paper ripping.m4a" by TheScarlettWitch89. Each was
+  resampled to 48 kHz, cut to 3 s and mixed.
+
+The published quality numbers are measured on LibriSpeech test-clean speech
+(V. Panayotov, G. Chen, D. Povey, S. Khudanpur, "LibriSpeech: an ASR corpus
+based on public domain audio books", ICASSP 2015, https://www.openslr.org/12,
+Creative Commons Attribution 4.0 International) mixed with FSD50K eval-split
+clips licensed CC0 1.0 or CC BY 3.0. None of that audio ships.
+
+Bundled samples in input/:
+
+- speech_clean_48k.wav is LibriSpeech dev-clean utterance 1272-135031-0011,
+  Creative Commons Attribution 4.0 International, resampled to 48 kHz.
+- speech_noisy_48k.wav, noisy_cafe.wav, noisy_keyboard.wav and
+  noisy_traffic.wav are that utterance over generated backgrounds
+  (band-shifted copies of itself plus pink noise, hiss, clicks, rumble).
+
+-------------------------------------------------------------------------------
+The C sources in arm/audio_pipelines/ are licensed under the Apache License,
+Version 2.0 (https://www.apache.org/licenses/LICENSE-2.0), as each file's
+SPDX header states, not under the licence above.

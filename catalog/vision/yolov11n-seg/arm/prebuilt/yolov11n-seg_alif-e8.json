@@ -1,0 +1,120 @@
+{
+  "contract": 2,
+  "entry": "vision/yolov11n-seg",
+  "image": "yolov11n-seg_alif-e8.elf",
+  "image_sha256": "bbd1fd3681a60bddab78cd89db874c2a0e8032450ce52042cad0e115f422122a",
+  "pte": "arm/npu/yolov11n-seg_256_ethosu85.pte",
+  "pte_sha256": "eb50c85a9813ecfc56ac743ee3ae1a172750c49fa1e74a8f81d9a42ee1560a03",
+  "pte_bytes": 2795920,
+  "npu": "u85",
+  "target": {
+    "board": "Alif DK-E8",
+    "core": "Cortex-M55 HP",
+    "npu": "Ethos-U85-256",
+    "jlink_device": "AE822FA0E5597LS0_M55_HP"
+  },
+  "memory_map": "full8",
+  "needs_sram1": true,
+  "memory": {
+    "map": "full8",
+    "mailbox": 536870912,
+    "pte": 33558528,
+    "input_start": 37848384,
+    "input_end": 38858752,
+    "zone_b_start": 38858752,
+    "zone_b_end": 41943040,
+    "stack_top": 537919488,
+    "bulk_bytes": 1493888,
+    "method_pool": 1503232,
+    "temp_pool": 1556480,
+    "output_cap": 8192,
+    "output_reserve": 8192
+  },
+  "sections": {
+    ".vectors": {
+      "size": 1984,
+      "addr": 0
+    },
+    ".text": {
+      "size": 70872,
+      "addr": 1984
+    },
+    ".rodata": {
+      "size": 27460,
+      "addr": 536875008
+    },
+    ".ARM.exidx": {
+      "size": 8,
+      "addr": 536902468
+    },
+    ".data": {
+      "size": 504,
+      "addr": 536902480
+    },
+    ".bss": {
+      "size": 25992,
+      "addr": 536903000
+    },
+    ".e8_bulk": {
+      "size": 1491904,
+      "addr": 36356480
+    },
+    ".heap": {
+      "size": 65536,
+      "addr": 536928992
+    },
+    ".stack": {
+      "size": 131072,
+      "addr": 537788416
+    },
+    ".model_pte": {
+      "size": 2795968,
+      "addr": 33558528
+    },
+    ".e8_bulk_ro": {
+      "size": 1984,
+      "addr": 36354496
+    }
+  },
+  "program": {
+    "planned_bytes": 1481728,
+    "scratch_bytes": 1553728,
+    "ethosu_delegates": 1,
+    "cpu_operators": []
+  },
+  "run": {
+    "input_kind": "rgb888",
+    "default_input": "input/street_654e1dbd150d1887.jpg",
+    "timeout_s": 60,
+    "output_bytes": 8192,
+    "prescale": {
+      "resize": "letterbox",
+      "size": 256
+    }
+  },
+  "defines": {},
+  "cmake_defines": {
+    "YOLO_SIZE": "256"
+  },
+  "cmake_vars": {
+    "NPU_SIZE": "256"
+  },
+  "bulk_sources": [
+    "app.c",
+    "pre_post.c"
+  ],
+  "sources": {
+    "arm/app.c": "d4572cffc15015d55d29f7086ea4ea7e42a08d25ece85fa35bbf185f952dedbf",
+    "arm/pre_post.c": "a941c8d5f333466fcd3747c3d7b18792937de182964a915ba91a20737b63b35f"
+  },
+  "build_inputs_sha256": "c78e52a16a673d2397befb671aa71d848e75203528f9969d7ecda4953eaedfe2",
+  "tools": {
+    "gcc": "arm-none-eabi-gcc 14.2.1 (Arm GNU Toolchain 14.2.rel1)",
+    "executorch_version": "1.4.0a0",
+    "executorch_commit": "45fe55c49c70a5fc741833eeb99fb023ffb4646f",
+    "ethos_u_driver_commit": "03567073fe2b9802c0bd73f9534da6f8a03924d1",
+    "cmsis": "ARM::CMSIS 6.3.0",
+    "dfp": "AlifSemiconductor::Ensemble 2.1.0",
+    "flatc": "flatc version 24.3.25"
+  }
+}

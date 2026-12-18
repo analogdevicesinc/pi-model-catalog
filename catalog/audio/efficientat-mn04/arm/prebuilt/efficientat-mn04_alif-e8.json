@@ -1,0 +1,114 @@
+{
+  "contract": 2,
+  "entry": "audio/efficientat-mn04",
+  "image": "efficientat-mn04_alif-e8.elf",
+  "image_sha256": "9cf067eba68556f57f73a751d77fd81ec6da5222a7efda21da151177a0ae26f2",
+  "pte": "arm/npu/efficientat-mn04_ethosu85.pte",
+  "pte_sha256": "6abe59dcd367526f75e96819a29ebbe178deb35457242e39fe17714f53243f3a",
+  "pte_bytes": 1179552,
+  "npu": "u85",
+  "target": {
+    "board": "Alif DK-E8",
+    "core": "Cortex-M55 HP",
+    "npu": "Ethos-U85-256",
+    "jlink_device": "AE822FA0E5597LS0_M55_HP"
+  },
+  "memory_map": "full8",
+  "needs_sram1": true,
+  "memory": {
+    "map": "full8",
+    "mailbox": 536870912,
+    "pte": 33558528,
+    "input_start": 35096704,
+    "input_end": 41406464,
+    "zone_b_start": 41406464,
+    "zone_b_end": 41943040,
+    "stack_top": 537919488,
+    "bulk_bytes": 358592,
+    "method_pool": 143360,
+    "temp_pool": 311296,
+    "output_cap": 65536,
+    "output_reserve": 65536
+  },
+  "sections": {
+    ".vectors": {
+      "size": 1984,
+      "addr": 0
+    },
+    ".text": {
+      "size": 72184,
+      "addr": 1984
+    },
+    ".rodata": {
+      "size": 119236,
+      "addr": 536875008
+    },
+    ".ARM.exidx": {
+      "size": 8,
+      "addr": 536994244
+    },
+    ".data": {
+      "size": 504,
+      "addr": 536994256
+    },
+    ".bss": {
+      "size": 36824,
+      "addr": 536994784
+    },
+    ".e8_bulk": {
+      "size": 358400,
+      "addr": 34738304
+    },
+    ".heap": {
+      "size": 65536,
+      "addr": 537031608
+    },
+    ".stack": {
+      "size": 131072,
+      "addr": 537788416
+    },
+    ".model_pte": {
+      "size": 1179584,
+      "addr": 33558528
+    },
+    ".e8_bulk_ro": {
+      "size": 192,
+      "addr": 34738112
+    }
+  },
+  "program": {
+    "planned_bytes": 128000,
+    "scratch_bytes": 307200,
+    "ethosu_delegates": 1,
+    "cpu_operators": []
+  },
+  "run": {
+    "input_kind": "pcm16",
+    "sample_rate": 32000,
+    "default_input": "input/event_dog_32k.wav",
+    "timeout_s": 60
+  },
+  "defines": {},
+  "cmake_defines": {
+    "ARM_MATH_HELIUM": ""
+  },
+  "cmake_vars": {},
+  "bulk_sources": [
+    "app.c"
+  ],
+  "sources": {
+    "arm/app.c": "c2b8652e6e896cd973c9cac03d5089761a66669d56f13e306db658f92728caab",
+    "arm/pre_post.c": "0b3dd644028d73bac8c3f71d5866e033b7e490129745bc5ddc1ad4e310a1042f",
+    "arm/efficientat_mel.c": "74fe52e04f0f1eb7b0050cf78dfefcad75644b261860a0059c30095017bf72dc"
+  },
+  "build_inputs_sha256": "50a13ab76c107150dce9b49bafef2ea0892ce6d955d0d083a7320483b731f979",
+  "tools": {
+    "gcc": "arm-none-eabi-gcc 14.2.1 (Arm GNU Toolchain 14.2.rel1)",
+    "executorch_version": "1.4.0a0",
+    "executorch_commit": "45fe55c49c70a5fc741833eeb99fb023ffb4646f",
+    "ethos_u_driver_commit": "03567073fe2b9802c0bd73f9534da6f8a03924d1",
+    "cmsis": "ARM::CMSIS 6.3.0",
+    "dfp": "AlifSemiconductor::Ensemble 2.1.0",
+    "flatc": "flatc version 24.3.25"
+  }
+}

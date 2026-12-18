@@ -1,0 +1,437 @@
+# Generated. Edit metadata.yaml, not this file.
+format: 3
+latency:
+- program: arm/npu/fastenhancer_ethosu85.pte
+  program_sha256: 4199b94be4a43888348a23c389c9283411d8e5bfdf96413c5feba16f68404aea
+  npu: ethos-u85-256
+  measured_on: silicon
+  device: alif-e8
+  scope: whole_call
+  clock_mhz: 400
+  cycles: {npu: null, cpu: null, call: 634043}
+  ms: 1.585
+  calls: 10
+  input: input/noisy_p232_013.wav
+  memory_layout: zoneAB
+- program: arm/npu/fastenhancer_ethosu85.pte
+  program_sha256: 4199b94be4a43888348a23c389c9283411d8e5bfdf96413c5feba16f68404aea
+  npu: ethos-u85-256
+  measured_on: silicon
+  device: alif-e8
+  scope: npu_only
+  clock_mhz: 400
+  cycles: {npu: 521665, cpu: null, call: null}
+  ms: 1.304
+  calls: 4
+  placement: sram_staged
+  reference_check: {result: bit-exact, elements: 22784, inputs: 4}
+accuracy:
+- id: pesq_wb_green
+  metric: PESQ-WB
+  unit: MOS-LQO
+  model: fp32
+  value: 1.8541
+  data: enh-green-v1, LibriSpeech test-clean speech over FSD50K CC0 / CC BY eval-split noise
+  n: 300
+  measured_on: host
+  source: measured
+  headline: true
+  baselines:
+  - {name: passthrough, value: 1.5181, beats: true}
+  - {name: audio/gtcrn, value: 2.2353, beats: false}
+  - {name: audio/nsnet2, value: 2.2402, beats: false}
+- id: si_sdri_db_green
+  metric: SI-SDR improvement
+  unit: dB
+  model: fp32
+  value: 4.7978
+  data: enh-green-v1, LibriSpeech test-clean speech over FSD50K CC0 / CC BY eval-split noise
+  n: 300
+  measured_on: host
+  source: measured
+  headline: true
+  baselines:
+  - {name: passthrough, value: 0.0000, beats: true}
+  - {name: audio/gtcrn, value: 8.0092, beats: false}
+  - {name: audio/nsnet2, value: 8.3022, beats: false}
+- id: stoi_green
+  metric: STOI
+  unit: ratio
+  model: fp32
+  value: 0.8647
+  data: enh-green-v1, LibriSpeech test-clean speech over FSD50K CC0 / CC BY eval-split noise
+  n: 300
+  measured_on: host
+  source: measured
+  headline: false
+  baselines:
+  - {name: passthrough, value: 0.8625, beats: true}
+  - {name: audio/gtcrn, value: 0.9108, beats: false}
+  - {name: audio/nsnet2, value: 0.9114, beats: false}
+- id: si_sdr_db_green
+  metric: SI-SDR
+  unit: dB
+  model: fp32
+  value: 9.8190
+  data: enh-green-v1, LibriSpeech test-clean speech over FSD50K CC0 / CC BY eval-split noise
+  n: 300
+  measured_on: host
+  source: measured
+  headline: false
+  baselines:
+  - {name: passthrough, value: 5.0212, beats: true}
+  - {name: audio/gtcrn, value: 13.0304, beats: false}
+  - {name: audio/nsnet2, value: 13.3235, beats: false}
+- id: si_sdr_improved_pct_green
+  metric: Pairs with SI-SDR improved
+  unit: '%'
+  model: fp32
+  value: 88.67
+  data: enh-green-v1, LibriSpeech test-clean speech over FSD50K CC0 / CC BY eval-split noise
+  n: 300
+  measured_on: host
+  source: measured
+  headline: false
+- id: si_sdri_min_db_green
+  metric: Worst-pair SI-SDR improvement
+  unit: dB
+  model: fp32
+  value: -10.9012
+  data: enh-green-v1, LibriSpeech test-clean speech over FSD50K CC0 / CC BY eval-split noise
+  n: 300
+  measured_on: host
+  source: measured
+  headline: false
+  baselines:
+  - {name: passthrough, value: 0.0000, beats: false}
+  - {name: audio/gtcrn, value: -9.1145, beats: false}
+  - {name: audio/nsnet2, value: -8.9794, beats: false}
+- id: pesq_wb
+  metric: PESQ-WB
+  unit: MOS-LQO
+  model: fp32
+  value: 2.4195
+  data: VBD-style test, VCTK p232/p257 speech held out of training over FSD50K CC0 / CC BY test noise
+  n: 824
+  measured_on: host
+  source: measured
+  headline: false
+  baselines:
+  - {name: passthrough, value: 1.6328, beats: true}
+  - {name: audio/gtcrn, value: 2.3109, beats: true}
+  - {name: audio/nsnet2, value: 2.4691, beats: false}
+- id: stoi
+  metric: STOI
+  unit: ratio
+  model: fp32
+  value: 0.8732
+  data: VBD-style test, VCTK p232/p257 speech held out of training over FSD50K CC0 / CC BY test noise
+  n: 824
+  measured_on: host
+  source: measured
+  headline: false
+  baselines:
+  - {name: passthrough, value: 0.8405, beats: true}
+  - {name: audio/gtcrn, value: 0.8576, beats: true}
+  - {name: audio/nsnet2, value: 0.8815, beats: false}
+- id: si_sdr_db
+  metric: SI-SDR
+  unit: dB
+  model: fp32
+  value: 16.4565
+  data: VBD-style test, VCTK p232/p257 speech held out of training over FSD50K CC0 / CC BY test noise
+  n: 824
+  measured_on: host
+  source: measured
+  headline: false
+  baselines:
+  - {name: passthrough, value: 10.0564, beats: true}
+  - {name: audio/gtcrn, value: 16.7092, beats: false}
+  - {name: audio/nsnet2, value: 18.1845, beats: false}
+- id: si_sdri_db
+  metric: SI-SDR improvement
+  unit: dB
+  model: fp32
+  value: 6.4001
+  data: VBD-style test, VCTK p232/p257 speech held out of training over FSD50K CC0 / CC BY test noise
+  n: 824
+  measured_on: host
+  source: measured
+  headline: false
+  baselines:
+  - {name: passthrough, value: 0.0, beats: true}
+  - {name: audio/gtcrn, value: 6.6528, beats: false}
+  - {name: audio/nsnet2, value: 8.1281, beats: false}
+- id: si_sdr_improved_pct
+  metric: Pairs with SI-SDR improved
+  unit: '%'
+  model: fp32
+  value: 98.54
+  data: VBD-style test, VCTK p232/p257 speech held out of training over FSD50K CC0 / CC BY test noise
+  n: 824
+  measured_on: host
+  source: measured
+  headline: false
+- id: si_sdri_min_db
+  metric: Worst-pair SI-SDR improvement
+  unit: dB
+  model: fp32
+  value: -4.6727
+  data: VBD-style test, VCTK p232/p257 speech held out of training over FSD50K CC0 / CC BY test noise
+  n: 824
+  measured_on: host
+  source: measured
+  headline: false
+  baselines:
+  - {name: passthrough, value: 0.0, beats: false}
+  - {name: audio/gtcrn, value: -5.5119, beats: true}
+  - {name: audio/nsnet2, value: -2.8017, beats: false}
+- id: pesq_wb_minus24db
+  metric: PESQ-WB, input 24 dB quieter
+  unit: MOS-LQO
+  model: fp32
+  value: 1.7685
+  data: VBD-style test, VCTK p232/p257 speech held out of training over FSD50K CC0 / CC BY test noise, input scaled -24 dB
+  n: 824
+  measured_on: host
+  source: measured
+  headline: false
+  baselines:
+  - {name: passthrough, value: 1.6327, beats: true}
+  - {name: audio/gtcrn, value: 2.2629, beats: false}
+  - {name: audio/nsnet2, value: 2.3632, beats: false}
+- id: stoi_minus24db
+  metric: STOI, input 24 dB quieter
+  unit: ratio
+  model: fp32
+  value: 0.7525
+  data: VBD-style test, VCTK p232/p257 speech held out of training over FSD50K CC0 / CC BY test noise, input scaled -24 dB
+  n: 824
+  measured_on: host
+  source: measured
+  headline: false
+  baselines:
+  - {name: passthrough, value: 0.8405, beats: false}
+  - {name: audio/gtcrn, value: 0.8565, beats: false}
+  - {name: audio/nsnet2, value: 0.8806, beats: false}
+- id: si_sdri_db_minus24db
+  metric: SI-SDR improvement, input 24 dB quieter
+  unit: dB
+  model: fp32
+  value: -0.8518
+  data: VBD-style test, VCTK p232/p257 speech held out of training over FSD50K CC0 / CC BY test noise, input scaled -24 dB
+  n: 824
+  measured_on: host
+  source: measured
+  headline: false
+  baselines:
+  - {name: passthrough, value: 0.0, beats: false}
+  - {name: audio/gtcrn, value: 6.6646, beats: false}
+  - {name: audio/nsnet2, value: 7.616, beats: false}
+- id: pesq_wb_minus12db
+  metric: PESQ-WB, input 12 dB quieter
+  unit: MOS-LQO
+  model: fp32
+  value: 2.4628
+  data: VBD-style test, VCTK p232/p257 speech held out of training over FSD50K CC0 / CC BY test noise, input scaled -12 dB
+  n: 824
+  measured_on: host
+  source: measured
+  headline: false
+- id: pesq_wb_plus6db
+  metric: PESQ-WB, input 6 dB louder
+  unit: MOS-LQO
+  model: fp32
+  value: 2.3490
+  data: VBD-style test, VCTK p232/p257 speech held out of training over FSD50K CC0 / CC BY test noise, input scaled +6 dB
+  n: 824
+  measured_on: host
+  source: measured
+  headline: false
+- id: si_sdr_db_clean_in
+  metric: SI-SDR, clean input
+  unit: dB
+  model: fp32
+  value: 25.5806
+  data: the 824 clean VCTK p232/p257 test recordings of the VBD-style test fed as input, output scored against them
+  n: 824
+  measured_on: host
+  source: measured
+  headline: false
+  baselines:
+  - {name: audio/gtcrn, value: 23.7293, beats: true}
+  - {name: audio/nsnet2, value: 37.6261, beats: false}
+- id: pesq_wb_clean_in
+  metric: PESQ-WB, clean input
+  unit: MOS-LQO
+  model: fp32
+  value: 4.4176
+  data: the 824 clean VCTK p232/p257 test recordings of the VBD-style test fed as input, output scored against them
+  n: 824
+  measured_on: host
+  source: measured
+  headline: false
+  baselines:
+  - {name: audio/gtcrn, value: 3.7392, beats: true}
+  - {name: audio/nsnet2, value: 4.414, beats: true}
+- id: stoi_clean_in
+  metric: STOI, clean input
+  unit: ratio
+  model: fp32
+  value: 0.9915
+  data: the 824 clean VCTK p232/p257 test recordings of the VBD-style test fed as input, output scored against them
+  n: 824
+  measured_on: host
+  source: measured
+  headline: false
+  baselines:
+  - {name: audio/gtcrn, value: 0.9562, beats: true}
+  - {name: audio/nsnet2, value: 0.9873, beats: true}
+- id: si_sdri_db_noisy_p232_013
+  metric: SI-SDR improvement
+  unit: dB
+  model: fp32
+  value: 6.4292
+  data: input/noisy_p232_013.wav against input/clean_p232_013.wav
+  n: 1
+  measured_on: host
+  source: measured
+  headline: false
+- id: si_sdri_db_noisy_babble
+  metric: SI-SDR improvement
+  unit: dB
+  model: fp32
+  value: 1.44
+  data: input/noisy_babble.wav against input/clean_babble.wav, same-voice babble
+  n: 1
+  measured_on: host
+  source: measured
+  headline: false
+- id: si_sdr_db_clean_p232_013
+  metric: SI-SDR, clean input
+  unit: dB
+  model: fp32
+  value: 29.64
+  data: input/clean_p232_013.wav fed as input, output scored against it
+  n: 1
+  measured_on: host
+  source: measured
+  headline: false
+- id: tone_level_change_db
+  metric: Level change on a tone
+  unit: dB
+  model: fp32
+  value: -0.8058
+  data: 2 s synthetic 1 kHz tone at 0.3 amplitude, no speech
+  measured_on: host
+  source: measured
+  headline: false
+- id: si_sdr_db_clean_babble
+  metric: SI-SDR, clean input
+  unit: dB
+  model: fp32
+  value: 9.4732
+  data: input/clean_babble.wav, LibriSpeech speech outside the training corpus, fed as input
+  n: 1
+  measured_on: host
+  source: measured
+  headline: false
+  baselines:
+  - {name: audio/gtcrn, value: 11.6671, beats: false}
+  - {name: audio/nsnet2, value: 26.0291, beats: false}
+- id: pesq_wb_u85_green
+  metric: PESQ-WB
+  unit: MOS-LQO
+  model: arm/npu/fastenhancer_ethosu85.pte
+  value: 1.8311
+  data: enh-green-v1, LibriSpeech test-clean speech over FSD50K CC0 / CC BY eval-split noise, the int8 graph run on the host
+  n: 300
+  measured_on: host
+  source: measured
+  headline: true
+  verdict: usable
+  vs_fp32: pesq_wb_green
+- id: stoi_u85_green
+  metric: STOI
+  unit: ratio
+  model: arm/npu/fastenhancer_ethosu85.pte
+  value: 0.8624
+  data: enh-green-v1, LibriSpeech test-clean speech over FSD50K CC0 / CC BY eval-split noise, the int8 graph run on the host
+  n: 300
+  measured_on: host
+  source: measured
+  headline: false
+  verdict: usable
+  vs_fp32: stoi_green
+- id: si_sdr_db_u85_green
+  metric: SI-SDR
+  unit: dB
+  model: arm/npu/fastenhancer_ethosu85.pte
+  value: 9.5372
+  data: enh-green-v1, LibriSpeech test-clean speech over FSD50K CC0 / CC BY eval-split noise, the int8 graph run on the host
+  n: 300
+  measured_on: host
+  source: measured
+  headline: false
+  verdict: usable
+  vs_fp32: si_sdr_db_green
+- id: si_sdri_db_u85_green
+  metric: SI-SDR improvement
+  unit: dB
+  model: arm/npu/fastenhancer_ethosu85.pte
+  value: 4.5160
+  data: enh-green-v1, LibriSpeech test-clean speech over FSD50K CC0 / CC BY eval-split noise, the int8 graph run on the host
+  n: 300
+  measured_on: host
+  source: measured
+  headline: false
+  verdict: usable
+  vs_fp32: si_sdri_db_green
+- id: pesq_wb_u85
+  metric: PESQ-WB
+  unit: MOS-LQO
+  model: arm/npu/fastenhancer_ethosu85.pte
+  value: 2.3960
+  data: VBD-style test, VCTK p232/p257 speech held out of training over FSD50K CC0 / CC BY test noise, the int8 graph run on the host
+  n: 824
+  measured_on: host
+  source: measured
+  headline: false
+  verdict: usable
+  vs_fp32: pesq_wb
+- id: stoi_u85
+  metric: STOI
+  unit: ratio
+  model: arm/npu/fastenhancer_ethosu85.pte
+  value: 0.8714
+  data: VBD-style test, VCTK p232/p257 speech held out of training over FSD50K CC0 / CC BY test noise, the int8 graph run on the host
+  n: 824
+  measured_on: host
+  source: measured
+  headline: false
+  verdict: usable
+  vs_fp32: stoi
+- id: si_sdr_db_u85
+  metric: SI-SDR
+  unit: dB
+  model: arm/npu/fastenhancer_ethosu85.pte
+  value: 16.0276
+  data: VBD-style test, VCTK p232/p257 speech held out of training over FSD50K CC0 / CC BY test noise, the int8 graph run on the host
+  n: 824
+  measured_on: host
+  source: measured
+  headline: false
+  verdict: usable
+  vs_fp32: si_sdr_db
+- id: si_sdri_db_u85
+  metric: SI-SDR improvement
+  unit: dB
+  model: arm/npu/fastenhancer_ethosu85.pte
+  value: 5.9712
+  data: VBD-style test, VCTK p232/p257 speech held out of training over FSD50K CC0 / CC BY test noise, the int8 graph run on the host
+  n: 824
+  measured_on: host
+  source: measured
+  headline: false
+  verdict: usable
+  vs_fp32: si_sdri_db

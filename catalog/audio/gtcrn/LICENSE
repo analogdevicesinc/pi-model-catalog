@@ -1,0 +1,45 @@
+MIT License
+
+Copyright (c) 2024 Rong Xiaobin
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND.
+
+Calibration data and bundled samples
+------------------------------------
+
+The MIT grant above is upstream's, and covers the code and the weights in
+weights/model_trained_on_dns3.tar, which upstream trained and published. The
+quantized program in arm/npu/ is built from those weights. Its activation ranges
+were calibrated on the audio below; every source permits commercial use, and the
+Creative Commons Attribution sources are credited here.
+
+- LibriSpeech train-clean-100 (V. Panayotov, G. Chen, D. Povey, S. Khudanpur,
+  "LibriSpeech: an ASR corpus based on public domain audio books", ICASSP 2015,
+  https://www.openslr.org/12), Creative Commons Attribution 4.0 International
+  (https://creativecommons.org/licenses/by/4.0/).
+- FSD50K (https://zenodo.org/records/4060432): 32 clips whose own licence is
+  CC0 1.0 or Creative Commons Attribution 3.0. The CC BY 3.0 clips are Freesound
+  sounds 137601 by quartertone, 16843 by bjornredtail, 122764 by Grigore,
+  86361 by sandyrb, 59198 by dobroide, 231892 by Godowan, 403156 by
+  lefthandwinnie, 222195 by ajaysm, 266600 by SocializedArtist45, 338322 by
+  Lubini, 359481 by MTG, 116664 by fenniless, 236905 by JoniHeinonen
+  (https://creativecommons.org/licenses/by/3.0/).
+
+Bundled samples in input/:
+
+- speech.clean.wav is LibriSpeech dev-clean utterance 1272-135031-0011, Creative
+  Commons Attribution 4.0 International.
+- noisy_cafe.wav, noisy_traffic.wav and noisy_keyboard.wav carry that utterance
+  mixed with Freesound sounds 50915 and 50920 by RutgerMuller and 250390 by
+  Psykophobia, distributed in FSD50K and dedicated to the public domain under
+  CC0 1.0 (https://creativecommons.org/publicdomain/zero/1.0/).

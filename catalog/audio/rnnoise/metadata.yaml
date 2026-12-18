@@ -1,0 +1,72 @@
+format: 3
+id: audio/rnnoise
+name: RNNoise
+headline: Real-time 48 kHz speech noise suppression with per-band gains
+description: A DSP front end summarises each 10 ms frame in 65 features; two Conv1d layers and three GRUs predict 32 band gains and a voice probability.
+intended_use: Real-time noise suppression for full-band speech in calls and voice capture.
+shows: A three-GRU network runs whole on the Ethos-U85 from on-chip SRAM each 10 ms hop, state carried between calls.
+domain: audio
+task: speech-enhancement
+architecture: conv-gru
+framework: pytorch
+input:
+  type: audio
+  shape: [1, 1603]
+  sample_rate: 48000
+  channels: 1
+  features:
+    window_ms: 20.0
+    hop_ms: 10.0
+    feature_dim: 65
+  description: three 65-value feature frames, conv history and three GRU states, packed per 10 ms hop
+output:
+  type: audio
+  details:
+    n_bands: 32
+    range: [0, 1]
+    vad: true
+  description: denoised 48 kHz audio; per call, 32 band gains in [0, 1], a voice probability and the next state
+post_processing: The Cortex-M55 computes the features and pitch, then applies the band gains and overlap-adds the audio.
+streaming:
+  frame_ms: 20.0
+  hop_ms: 10.0
+  budget_ms: 10.0
+quantization:
+  weights: fp32
+  scheme: ptq
+  calibration: corpus
+license:
+  spdx: LicenseRef-ADI-BSD3-SA4
+  url: https://github.com/xiph/rnnoise/blob/main/COPYING
+  tier: copyleft
+  note: Any distribution must comply with the applicable CC BY-SA 4.0 share-alike terms.
+upstream:
+  source: https://github.com/xiph/rnnoise
+  paper: https://arxiv.org/abs/1709.08243
+  weights: upstream-pretrained
+  weights_note: Xiph's v0.2 checkpoint rnnoise10Ga_12.pth, unmodified.
+  weights_url: https://media.xiph.org/rnnoise/models/rnnoise_data-0a8755f8e2d834eff6a54714ecc7d75f9932e845df35f8b59bc52a7cfe6e8b37.tar.gz
+  weights_sha256: 0a8755f8e2d834eff6a54714ecc7d75f9932e845df35f8b59bc52a7cfe6e8b37
+  weights_size_bytes: 58603099
+  training_corpora:
+  - {corpus: xiph_rnnoise_speech, reached: upstream}
+  - {corpus: vctk, reached: calibration}
+  - {corpus: fsd50k_cc0_ccby, reached: calibration}
+samples:
+- {filename: noisy_48k.wav, label: Noisy speech, default: true}
+- {filename: clean_48k.wav, label: Clean reference}
+limitations:
+- Lowers intelligibility (STOI) against the unprocessed mixture; use it for listener comfort, not ASR.
+- Worse than doing nothing on about 30 percent of test clips, and it distorts clean speech.
+- Measured on 16 kHz speech upsampled to 48 kHz; full-band accuracy is not measured.
+- A speech denoiser; tones, music and other non-speech sources are suppressed as noise.
+- No Ethos-U55 program ships. Output lags the input by 20 ms, two hops.
+references:
+- Valin, A Hybrid DSP/Deep Learning Approach to Real-Time Full-Band Speech Enhancement, 2018.
+- Veaux, Yamagishi and MacDonald, CSTR VCTK Corpus, English Multi-speaker Corpus for CSTR Voice Cloning Toolkit, University of Edinburgh, 2019 (CC BY 4.0).
+- Valentini-Botinhao et al., Noisy speech database for training speech enhancement algorithms and TTS models, University of Edinburgh, 2017 (test utterance ids only).
+- Fonseca et al., FSD50K, an Open Dataset of Human-Labeled Sound Events, IEEE/ACM TASLP 2022 (CC0 and CC BY clips only).
+- Panayotov et al., LibriSpeech, an ASR corpus based on public domain audio books, ICASSP 2015 (CC BY 4.0).
+related: [audio/gtcrn, audio/nsnet2, audio/deepfilternet3]
+tags: [noise-suppression, rnnoise, streaming, real-time, gru, conv1d]
+status: built

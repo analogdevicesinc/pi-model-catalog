@@ -1,0 +1,98 @@
+# Generated. Edit metadata.yaml, not this file.
+format: 3
+model:
+  params: 27664
+  macs: 453246976
+app:
+  state_bytes: 4
+programs:
+- file: arm/npu/xlsr_ethosu55-256.pte
+  sha256: 85012568c32928e5db4a5dd491aebef75ab67b42fda27f877962d4dec51f0c60
+  bytes: 65776
+  npu: ethos-u55-256
+  core: cortex-m55-hp
+  clock_mhz: 400
+  quant: int8-sym-per-channel
+  input_shape:
+  - 1
+  - 3
+  - 128
+  - 128
+  build_default: false
+  graph:
+    partitions: 2
+    npu_ops: 67
+    cpu_ops: 4
+    cpu_compute_ops: 1
+    cpu_operators:
+    - aten::permute_copy
+  memory:
+    mode: Shared_Sram
+    arena: 1572864
+    method: 6291456
+    weights: 31185
+    cmd_stream: 30048
+  fit:
+    verdict: 'yes'
+    placement: fits_shared_sram
+    on_chip_kb: 7680
+    external_ram: false
+  calibration:
+    source: corpus
+    n: 200
+  toolchain:
+    executorch: 1.2.0
+    vela: 5.2.0
+- file: arm/npu/xlsr_ethosu85.pte
+  sha256: a2a848c5581f3a1ccec2396c6480e505585899bea763ed0f1b5f95e0cea3a7f3
+  bytes: 51408
+  npu: ethos-u85-256
+  clock_mhz: 400
+  quant: int8-sym-per-channel
+  input_shape:
+  - 1
+  - 3
+  - 128
+  - 128
+  build_default: true
+  graph:
+    partitions: 1
+    npu_ops: 74
+    cpu_ops: 1
+    cpu_compute_ops: 0
+    cpu_operators: []
+  memory:
+    mode: Sram_Only
+    arena: 4980736
+    method: 835584
+    weights: 45696
+    cmd_stream: 3584
+  fit:
+    verdict: 'yes'
+    placement: fits_as_shipped
+    on_chip_kb: 5729
+    external_ram: false
+  calibration:
+    source: corpus
+    n: 200
+  toolchain:
+    executorch: 1.2.0
+    vela: 5.2.0
+board_images:
+- board: alif-e8
+  image: arm/prebuilt/xlsr_alif-e8.elf
+  sha256: f278eec6c68a696f4ac9bff84d03db71118c647bf1a4a0a30c87257e3b73888d
+  program: arm/npu/xlsr_ethosu85.pte
+  memory_layout: full8
+  needs_full_sram: true
+files:
+- path: weights/xlsr_w8a8.onnx
+  sha256: 7a95d65d374b739da264a47ad4fe2eb7e3f055bad71b6394d292287c986babb5
+  bytes: 140413
+- path: arm/prebuilt/xlsr_w8a8.onnx
+  sha256: 7a95d65d374b739da264a47ad4fe2eb7e3f055bad71b6394d292287c986babb5
+  bytes: 140413
+capabilities:
+- npu-whole-graph
+- fits-sram
+- streaming

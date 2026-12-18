@@ -1,0 +1,58 @@
+# Generated. Edit metadata.yaml, not this file.
+format: 3
+model:
+  params: 194418
+  macs: 9170944
+  act_peak_mb: 0.0415
+app:
+  state_bytes: 22784
+programs:
+- file: arm/npu/fastenhancer_ethosu85.pte
+  sha256: 4199b94be4a43888348a23c389c9283411d8e5bfdf96413c5feba16f68404aea
+  bytes: 326640
+  npu: ethos-u85-256
+  clock_mhz: 400
+  quant: int8-sym-per-channel
+  input_shape:
+  - 1
+  - 5696
+  build_default: true
+  graph:
+    partitions: 1
+    npu_ops: 839
+    cpu_ops: 2
+    cpu_compute_ops: 0
+    cpu_operators: []
+  memory:
+    mode: Sram_Only
+    arena: 64192
+    method: 34821
+    weights: 301520
+    cmd_stream: 22600
+  fit:
+    verdict: 'yes'
+    placement: fits_as_shipped
+    on_chip_kb: 414
+    external_ram: false
+  calibration:
+    source: corpus
+    n: 512
+  toolchain:
+    executorch: 1.2.0
+    vela: 5.2.0
+board_images:
+- board: alif-e8
+  image: arm/prebuilt/fastenhancer_alif-e8.elf
+  sha256: dd56d10b5c634b759637b363d01e32f69b50daae8549d97432277c5969928d84
+  program: arm/npu/fastenhancer_ethosu85.pte
+  memory_layout: zoneAB
+  needs_full_sram: false
+files:
+- path: weights/fastenhancer_s.pt
+  sha256: 198906a29e934537762e44b409faadbfb0363cda232796086205d547c767b5df
+  bytes: 859193
+capabilities:
+- npu-whole-graph
+- fits-sram
+- streaming
+- real-time

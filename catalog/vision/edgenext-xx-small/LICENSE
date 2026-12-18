@@ -1,0 +1,54 @@
+ADI Modified MIT License – Non-Commercial Research and Educational Use Only
+
+Copyright (c) 2026 Analog Devices, Inc. and applicable upstream contributors.
+
+The terms of the MIT License apply to the Model with the following
+modification: The Model may only be used, reproduced, modified, and
+distributed for non-commercial research and educational purposes.
+
+"The Model" is the source code and the model artifacts in this folder. The
+sample data in input/ stays under the licences stated in input/README.md.
+
+The MIT License and the upstream copyright notices follow.
+
+------------------------------------------------------------------------
+
+The weights in this entry are the EdgeNeXt authors' published checkpoint
+(https://github.com/mmaaz60/EdgeNeXt), redistributed under their licence:
+
+MIT License
+
+Copyright (c) 2022 Muhammad Maaz
+Copyright (c) Meta Platforms, Inc. and affiliates.
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+
+Calibration-data attribution
+----------------------------
+
+The int8 program in arm/npu/ (and the DK-E8 image in arm/prebuilt/ that
+carries it) takes its activation ranges from 200 Open Images V7
+photographs (Google LLC,
+https://storage.googleapis.com/openimages/web/factsfigures_v7.html), each a
+Flickr photograph listed under Creative Commons Attribution 2.0
+(https://creativecommons.org/licenses/by/2.0/). None of them ships here; each
+is credited by author and page in NOTICE.
+
+Bundled samples in input/ are Pexels photographs under the Pexels licence
+(https://www.pexels.com/license/), credited in input/README.md.

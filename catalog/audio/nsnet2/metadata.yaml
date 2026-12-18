@@ -1,0 +1,81 @@
+format: 3
+id: audio/nsnet2
+name: NSNet2
+headline: Real-time STFT-domain speech noise suppression with stacked GRUs
+description: Two 400-unit GRUs read each frame's 257-bin STFT magnitude and predict a per-bin mask that is applied to the noisy spectrum.
+intended_use: Real-time noise suppression for speech in calls and voice capture.
+shows: Both GRUs run whole on the Ethos-U85 each 10 ms hop, their state passed in and out of every call.
+domain: audio
+task: speech-enhancement
+architecture: gru-spectral-mask
+framework: pytorch
+input:
+  type: audio
+  shape: [1, 1057]
+  sample_rate: 16000
+  channels: 1
+  features:
+    window_ms: 32.0
+    hop_ms: 10.0
+    n_fft: 512
+    feature_dim: 257
+    gru_state: [400, 400]
+  description: 257 STFT magnitudes of one 32 ms frame, then the two 400-value GRU states
+output:
+  type: audio
+  details:
+    n_bins: 257
+    range: [0, 1]
+    program_output: [1, 1057]
+  description: enhanced audio; the program returns a 257-bin mask in [0, 1] and both GRU states
+post_processing: The Cortex-M55 runs the 512-point STFT, applies the mask, then the inverse FFT and overlap-add.
+streaming:
+  frame_ms: 32.0
+  hop_ms: 10.0
+  budget_ms: 10.0
+quantization:
+  weights: fp32
+  scheme: ptq
+  calibration: corpus
+program_caveats:
+  nsnet2_ethosu55-128.pte: Its only whole-call measurement, on the FVP, is longer than the 10 ms hop.
+license:
+  spdx: MIT
+  url: https://opensource.org/licenses/MIT
+  tier: commercial
+upstream:
+  source: https://github.com/microsoft/DNS-Challenge
+  paper: https://arxiv.org/abs/2008.06412
+  weights: trained-here
+  weights_note: Trained here on LibriSpeech and VCTK speech over FSD50K, MUSAN and Speech Commands noise in simulated rooms.
+  training_corpora:
+  - {corpus: librispeech, reached: here}
+  - {corpus: vctk, reached: here}
+  - {corpus: fsd50k_cc0_ccby, reached: here}
+  - {corpus: musan_cc_by_pd, reached: here}
+  - {corpus: speech_commands, reached: here}
+  - {corpus: rirs_simulated, reached: here}
+samples:
+- {filename: noisy_cafe.wav, label: "Speech over crowd chatter", default: true}
+- {filename: noisy_traffic.wav, label: "Speech in traffic noise"}
+- {filename: noisy_keyboard.wav, label: "Speech over keyboard typing"}
+- {filename: noisy_16k.wav, label: "Synthetic tone and white noise"}
+limitations:
+- Headline is VCTK speech under FSD50K noise built the VoiceBank-DEMAND way, not that benchmark's recordings.
+- Test speech and noise are held-out speakers and clips of the training corpora; no cross-corpus score.
+- The int8 programs keep less of the gain than fp32; the input and both GRU states share one int8 scale.
+- Magnitude-only mask; sustained tones are removed as noise and short clicks are confused with speech onsets.
+- The 400-unit GRUs are large for small MCUs; the DK-E8 image needs all 8 MiB of SRAM.
+references:
+- Braun and Tashev, Data Augmentation and Loss Normalization for Deep Noise Suppression, SPECOM 2020 (NSNet2).
+- Xia et al., Weighted Speech Distortion Losses for Neural-Network-Based Real-Time Speech Enhancement, ICASSP 2020.
+- Panayotov et al., LibriSpeech, an ASR corpus based on public domain audio books, ICASSP 2015 (CC BY 4.0).
+- Veaux, Yamagishi and MacDonald, CSTR VCTK Corpus, English Multi-speaker Corpus for CSTR Voice Cloning Toolkit, University of Edinburgh, 2019 (CC BY 4.0).
+- Valentini-Botinhao et al., Noisy speech database for training speech enhancement algorithms and TTS models, University of Edinburgh, 2017 (test utterance ids only).
+- Fonseca et al., FSD50K, an Open Dataset of Human-Labeled Sound Events, IEEE/ACM TASLP 2022 (CC0 and CC BY clips only).
+- Snyder et al., MUSAN, a Music, Speech, and Noise Corpus, arXiv preprint, 2015 (public domain and CC BY 3.0 noise files only).
+- Warden, Speech Commands, a Dataset for Limited-Vocabulary Speech Recognition, arXiv preprint, 2018 (CC BY 4.0).
+- Ko et al., A study on data augmentation of reverberant speech for robust speech recognition, ICASSP 2017 (simulated room responses, Apache 2.0).
+related: [audio/rnnoise, audio/gtcrn]
+tags: [noise-suppression, stft-domain, streaming, real-time, gru]
+status: built

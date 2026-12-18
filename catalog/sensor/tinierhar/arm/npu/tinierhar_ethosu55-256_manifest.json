@@ -1,0 +1,50 @@
+{
+  "model": "tinierhar",
+  "description": "ExecuTorch ARM Ethos-U55 int8 lowering of tinierhar (PT2E per-channel), compiled for the 256-MAC configuration. One delegated partition covers the whole graph; the only operators left on the Cortex-M55 are the input quantize and the output dequantize. npu_ops is the whole-graph delegated node count from ExecuTorch's delegation info. cpu_ops is the kernel calls the Cortex-M55 executes per inference, the quantize boundary included, and cpu_compute_ops is that count without the boundary. vela_within_partition is Vela's own count inside the partitions it compiled, which cannot see anything the partitioner did not hand it.",
+  "vela": {
+    "accelerator": "ethos-u55-256",
+    "system_config": "Ethos_U55_High_End_Embedded",
+    "memory_mode": "Shared_Sram",
+    "npu_ops": 2106,
+    "delegated_subgraphs": 1,
+    "vela_within_partition": {
+      "npu_ops": 375,
+      "cpu_ops": 0
+    },
+    "cpu_ops": 2,
+    "cpu_compute_ops": 0,
+    "cpu_compute_operators": [],
+    "partitions": 1
+  },
+  "sizes": {
+    "cmd_stream_bytes": 47300,
+    "weights_bytes": 71184,
+    "arena_bytes": 4608,
+    "runtime_bytes": 4505,
+    "sram_bytes": 127597,
+    "nvm_bytes": 118484
+  },
+  "input_shape": [
+    1,
+    6,
+    128
+  ],
+  "quantization": {
+    "activations": "int8"
+  },
+  "resolved_via": "fn:load_model+tinierhar.pth",
+  "weights_digest": "sd1:0b37068f3e4632f8edade4f18df442e9287b25f1920e7ea875af1394afa6b3c6",
+  "weights_digest_source": "state_dict",
+  "calibration": {
+    "source": "ku_har_hhar_wisdm_train",
+    "chain": "har128_body windows, per-window per-channel standardisation as python/demo.py",
+    "n": 512,
+    "note": "training-split windows only, stratified over the corpus x class cells of the six classes (KU-HAR, HHAR, WISDM; CC BY 4.0); no subject from the validation or test split"
+  },
+  "toolchain": {
+    "executorch": "1.2.0",
+    "torch": "2.11.0",
+    "vela": "5.2.0"
+  },
+  "program_sha256": "b3d409ea4fc48e39eebdd8e36c1fef27f0e5e8092fc2c5d2999274bae2e715b9"
+}

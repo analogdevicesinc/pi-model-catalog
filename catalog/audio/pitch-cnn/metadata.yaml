@@ -1,0 +1,81 @@
+format: 3
+id: audio/pitch-cnn
+name: Pitch-CNN
+headline: Monophonic pitch tracking with CREPE-tiny
+description: Six convolution blocks read a normalised 64 ms window of raw audio and score 360 pitch bins, decoded to a frequency in Hz and a voicing confidence.
+intended_use: Tracking the pitch of a single voice or instrument, for tuners, music tools and voice analysis.
+shows: The whole graph runs on the Ethos-U85 from on-chip SRAM, and on both Ethos-U55s with weights read in place from MRAM.
+domain: audio
+task: pitch-estimation
+architecture: crepe-tiny-conv2d-6layer
+framework: pytorch
+input:
+  type: audio
+  shape: [1, 1024]
+  sample_rate: 16000
+  channels: 1
+  features:
+    window_ms: 64
+  description: one 1024-sample window of 16 kHz mono audio, mean-centred and divided by its standard deviation
+output:
+  type: class-score
+  threshold: 0.4
+  details:
+    dim: 360
+    unit: bin-activation
+    range: [0, 1]
+    decode: hz = 10 * 2 ** (cents / 1200), cents = activation-weighted mean over the peak bin and the four bins either side
+    bin_width_cents: 20
+    f_min_hz: 50
+    f_max_hz: 2006
+  description: 360 pitch-bin activations, 20 cents apart; the peak is the confidence, voiced at 0.4 and above
+post_processing: The Cortex-M55 normalises each window, then decodes the 360 activations to Hz and a voicing confidence.
+streaming:
+  frame_ms: 64.0
+  hop_ms: 10.0
+quantization:
+  weights: fp32
+  scheme: ptq
+  calibration: corpus
+license:
+  spdx: MIT
+  url: https://opensource.org/licenses/MIT
+  tier: commercial
+attribution: {kind: developed}
+upstream:
+  source: trained
+  paper: https://arxiv.org/abs/1802.06182
+  weights: trained-here
+  weights_note: CREPE-tiny trained from scratch on NSynth, WORLD-resynthesised LibriSpeech and VCTK, tones and FSD50K noise.
+  training_corpora:
+  - {corpus: nsynth, reached: here}
+  - {corpus: librispeech, reached: here}
+  - {corpus: vctk, reached: here}
+  - {corpus: fsd50k_cc0_ccby, reached: here}
+  - {corpus: rirs_simulated, reached: here}
+samples:
+- {filename: pitch_tone.wav, label: 'Pure tone, 220 Hz', default: true}
+- {filename: speech_voiced.wav, label: Read speech}
+- {filename: speakerA_take1.wav, label: 'Low voice, take 1'}
+- {filename: speakerA_take2.wav, label: 'Low voice, take 2'}
+- {filename: speakerB_take1.wav, label: 'High voice, take 1'}
+- {filename: speakerB_take2.wav, label: 'High voice, take 2'}
+- {filename: music_tonal.wav, label: 'Chords, outside what the tracker does'}
+limitations:
+- Monophonic, one answer per 64 ms window; a chord gives one note and faster pitch changes are averaged.
+- Roughly one voiced frame in seven misses by more than 50 cents; some misses are octave errors.
+- Below the CREPE authors' weights on pitch accuracy and voiced recall, with fewer false alarms.
+- Measured on close-mic read speech; singing, instruments and far-field capture are not covered.
+- One call takes longer than the 10 ms hop on every NPU; track at a coarser hop to keep up live.
+references:
+- Kim et al., CREPE, A Convolutional Representation for Pitch Estimation, ICASSP 2018.
+- Engel et al., Neural Audio Synthesis of Musical Notes with WaveNet Autoencoders, ICML 2017 (NSynth, CC BY 4.0).
+- Panayotov et al., LibriSpeech, an ASR corpus based on public domain audio books, ICASSP 2015 (CC BY 4.0).
+- Yamagishi et al., CSTR VCTK Corpus, University of Edinburgh, 2019, https://datashare.ed.ac.uk/handle/10283/3443 (CC BY 4.0).
+- Fonseca et al., FSD50K, an Open Dataset of Human-Labeled Sound Events, IEEE/ACM TASLP 2022 (CC0 and CC BY clips only).
+- Ko et al., A study on data augmentation of reverberant speech for robust speech recognition, ICASSP 2017 (simulated room responses, Apache 2.0).
+- Morise et al., WORLD, a vocoder-based high-quality speech synthesis system for real-time applications, IEICE 2016.
+- Pirker et al., A Pitch Tracking Corpus with Evaluation on Multipitch Tracking Scenario (PTDB-TUG), Interspeech 2011.
+related: []
+tags: [audio, pitch, crepe, f0]
+status: built

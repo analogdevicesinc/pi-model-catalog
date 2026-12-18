@@ -1,0 +1,67 @@
+FastEnhancer, https://github.com/aask1357/fastenhancer
+The network definition and the released checkpoint shipped in weights/ are
+distributed under the upstream repository's licence, reproduced verbatim:
+
+MIT License
+
+Copyright (c) 2025 AHN Sung Hwan
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+
+-------------------------------------------------------------------------------
+Data behind the weights, the int8 program and the bundled samples
+-------------------------------------------------------------------------------
+
+The weights in weights/fastenhancer_s.pt are the upstream authors' released
+FastEnhancer-S checkpoint, unchanged. The authors trained it on the
+VoiceBank-DEMAND training set (C. Valentini-Botinhao, University of Edinburgh,
+https://datashare.ed.ac.uk/handle/10283/2791), whose speech is the CSTR VCTK
+corpus and whose background noise is the DEMAND database (J. Thiemann, N. Ito,
+E. Vincent, https://zenodo.org/records/1227121). This catalog trained nothing.
+
+The int8 activation scales of arm/npu/fastenhancer_ethosu85.pte were set on
+mixtures of the following sources, none of which ships:
+
+- LibriSpeech train-clean-100 (V. Panayotov, G. Chen, D. Povey, S. Khudanpur,
+  "LibriSpeech: an ASR corpus based on public domain audio books", ICASSP 2015,
+  https://www.openslr.org/12), Creative Commons Attribution 4.0 International
+  (https://creativecommons.org/licenses/by/4.0/).
+- FSD50K (E. Fonseca et al., https://zenodo.org/records/4060432): only clips
+  whose own licence is CC0 1.0
+  (https://creativecommons.org/publicdomain/zero/1.0/).
+
+Bundled samples in input/:
+
+- clean_p232_013.wav is VCTK speaker p232, utterance 013, from the
+  VoiceBank-DEMAND clean test set, Creative Commons Attribution 4.0
+  International; the speech is from the CSTR VCTK corpus (C. Veaux,
+  J. Yamagishi, K. MacDonald, University of Edinburgh,
+  https://doi.org/10.7488/ds/1994), Creative Commons Attribution 4.0
+  International. Downsampled to 16 kHz and peak-normalised.
+- noisy_p232_013.wav is clean_p232_013.wav mixed with Freesound sound 50920,
+  "traffic outside car.wav" by RutgerMuller, distributed in FSD50K and
+  dedicated to the public domain under CC0 1.0.
+- clean_babble.wav is LibriSpeech dev-clean utterance 1272-135031-0011,
+  Creative Commons Attribution 4.0 International; noisy_babble.wav is that
+  utterance mixed with babble made from shifted copies of itself and pink noise.
+
+-------------------------------------------------------------------------------
+The C sources in arm/audio_pipelines/ are licensed under the Apache License,
+Version 2.0 (https://www.apache.org/licenses/LICENSE-2.0), as each file's
+SPDX header states, not under the licence above.

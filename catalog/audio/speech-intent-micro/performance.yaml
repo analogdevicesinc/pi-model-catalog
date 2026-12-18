@@ -1,0 +1,185 @@
+# Generated. Edit metadata.yaml, not this file.
+format: 3
+latency:
+- program: arm/npu/speech-intent-micro_ethosu55-128.pte
+  program_sha256: 10690427381a2bd2616d81a2eaa8818dd6760472c16bb4d754e51bf0d839c70d
+  npu: ethos-u55-128
+  measured_on: fvp
+  device: corstone-fvp
+  scope: whole_call
+  clock_mhz: 160
+  cycles: {npu: 94010, cpu: 28221, call: null}
+  ms: 0.764
+- program: arm/npu/speech-intent-micro_ethosu55-256.pte
+  program_sha256: c8eb15a60439c1745828a3bef92aac035b0a032e7deaaf74d012902eb8154c23
+  npu: ethos-u55-256
+  measured_on: silicon
+  device: alif-e8
+  scope: whole_call
+  clock_mhz: 400
+  cycles: {npu: null, cpu: null, call: 141742}
+  ms: 0.354
+  calls: 10
+  input: input/command.wav
+  memory_layout: zoneAB
+- program: arm/npu/speech-intent-micro_ethosu55-256.pte
+  program_sha256: c8eb15a60439c1745828a3bef92aac035b0a032e7deaaf74d012902eb8154c23
+  npu: ethos-u55-256
+  measured_on: silicon
+  device: alif-e8
+  scope: npu_only
+  clock_mhz: 400
+  cycles: {npu: 53374, cpu: null, call: null}
+  ms: 0.133
+  calls: 20
+  placement: sram_staged
+  reference_check: {result: bit-exact, elements: 260, inputs: 20}
+- program: arm/npu/speech-intent-micro_ethosu85.pte
+  program_sha256: c491ea8a564de5078f2ca0b17eee105c627bfb044408d114dca7d98860d69b02
+  npu: ethos-u85-256
+  measured_on: silicon
+  device: alif-e8
+  scope: whole_call
+  clock_mhz: 400
+  cycles: {npu: null, cpu: null, call: 76372}
+  ms: 0.191
+  calls: 10
+  input: input/command.wav
+  memory_layout: zoneAB
+- program: arm/npu/speech-intent-micro_ethosu85.pte
+  program_sha256: c491ea8a564de5078f2ca0b17eee105c627bfb044408d114dca7d98860d69b02
+  npu: ethos-u85-256
+  measured_on: silicon
+  device: alif-e8
+  scope: npu_only
+  clock_mhz: 400
+  cycles: {npu: 44060, cpu: null, call: null}
+  ms: 0.11
+  calls: 20
+  placement: sram_staged
+  reference_check: {result: bit-exact, elements: 260, inputs: 20}
+accuracy:
+- id: action_accuracy
+  metric: Action accuracy
+  model: fp32
+  value: 0.79
+  data: 600 commands from Speech Commands v2 testing-list talkers over FSD50K CC0 and CC BY ambience
+  n: 600
+  measured_on: host
+  source: measured
+  headline: true
+  baselines:
+  - {name: majority class, value: 0.2767, beats: true}
+  - {name: random init, value: 0.2439, beats: true}
+- id: exact_triple_accuracy
+  metric: Exact-triple accuracy
+  model: fp32
+  value: 0.6183
+  data: 600 commands from Speech Commands v2 testing-list talkers over FSD50K CC0 and CC BY ambience
+  n: 600
+  measured_on: host
+  source: measured
+  headline: true
+  baselines:
+  - {name: majority class, value: 0.016, beats: true}
+  - {name: random init, value: 0.0111, beats: true}
+- id: object_accuracy
+  metric: Object accuracy
+  model: fp32
+  value: 0.8217
+  data: 600 commands from Speech Commands v2 testing-list talkers over FSD50K CC0 and CC BY ambience
+  n: 600
+  measured_on: host
+  source: measured
+  headline: false
+  baselines:
+  - {name: majority class, value: 0.22, beats: true}
+- id: location_accuracy
+  metric: Location accuracy
+  model: fp32
+  value: 0.9083
+  data: 600 commands from Speech Commands v2 testing-list talkers over FSD50K CC0 and CC BY ambience
+  n: 600
+  measured_on: host
+  source: measured
+  headline: false
+  baselines:
+  - {name: majority class, value: 0.2633, beats: true}
+- id: gate_false_reject
+  metric: Commands rejected by the speech gate
+  model: fp32
+  value: 0.075
+  data: 600 commands from Speech Commands v2 testing-list talkers over FSD50K CC0 and CC BY ambience
+  n: 600
+  measured_on: host
+  source: measured
+  headline: false
+- id: gate_false_accept_nonspeech
+  metric: Non-speech accepted by the speech gate
+  model: fp32
+  value: 0.2142
+  data: 600 MUSAN CC BY or public-domain music windows and 600 FSD50K CC0 and CC BY ambience windows the gate was not fitted on
+  n: 1200
+  measured_on: host
+  source: measured
+  headline: false
+  baselines:
+  - {name: accept everything, value: 1.0, beats: true}
+- id: gate_triple_answered_and_right
+  metric: Exact-triple accuracy, speech gate in front
+  model: fp32
+  value: 0.5833
+  data: 600 commands from Speech Commands v2 testing-list talkers over FSD50K CC0 and CC BY ambience, a gated-out command counted wrong
+  n: 600
+  measured_on: host
+  source: measured
+  headline: false
+  baselines:
+  - {name: majority class, value: 0.016, beats: true}
+- id: exact_triple_accuracy_u85
+  metric: Exact-triple accuracy
+  model: arm/npu/speech-intent-micro_ethosu85.pte
+  value: 0.615
+  data: 600 commands from Speech Commands v2 testing-list talkers over FSD50K CC0 and CC BY ambience
+  n: 600
+  measured_on: host
+  source: measured
+  headline: true
+  verdict: usable
+  vs_fp32: exact_triple_accuracy
+  baselines:
+  - {name: majority class, value: 0.016, beats: true}
+  - {name: random init, value: 0.0111, beats: true}
+- id: action_accuracy_u85
+  metric: Action accuracy
+  model: arm/npu/speech-intent-micro_ethosu85.pte
+  value: 0.785
+  data: 600 commands from Speech Commands v2 testing-list talkers over FSD50K CC0 and CC BY ambience
+  n: 600
+  measured_on: host
+  source: measured
+  headline: false
+  verdict: usable
+  vs_fp32: action_accuracy
+- id: object_accuracy_u85
+  metric: Object accuracy
+  model: arm/npu/speech-intent-micro_ethosu85.pte
+  value: 0.815
+  data: 600 commands from Speech Commands v2 testing-list talkers over FSD50K CC0 and CC BY ambience
+  n: 600
+  measured_on: host
+  source: measured
+  headline: false
+  verdict: usable
+  vs_fp32: object_accuracy
+- id: location_accuracy_u85
+  metric: Location accuracy
+  model: arm/npu/speech-intent-micro_ethosu85.pte
+  value: 0.9067
+  data: 600 commands from Speech Commands v2 testing-list talkers over FSD50K CC0 and CC BY ambience
+  n: 600
+  measured_on: host
+  source: measured
+  headline: false
+  verdict: usable
+  vs_fp32: location_accuracy

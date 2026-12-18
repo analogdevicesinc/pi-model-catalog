@@ -1,0 +1,133 @@
+# Generated. Edit metadata.yaml, not this file.
+format: 3
+model:
+  params: 413736
+  macs: 153652512
+  act_peak_mb: 0.4076
+app:
+  state_bytes: 1
+programs:
+- file: arm/npu/ds-cnn-l_ethosu55-128.pte
+  sha256: d4ecffc5ae218ebcd2bf95ae03ffa00db6741daea03185449fca0b528ba42ba4
+  bytes: 471216
+  npu: ethos-u55-128
+  core: cortex-m55-he
+  clock_mhz: 160
+  quant: int8-sym-per-channel
+  input_shape:
+  - 1
+  - 1
+  - 49
+  - 40
+  build_default: false
+  graph:
+    partitions: 1
+    npu_ops: 77
+    cpu_ops: 2
+    cpu_compute_ops: 0
+    cpu_operators: []
+  memory:
+    mode: Shared_Sram
+    arena: 308656
+    method: 10481
+    weights: 466560
+    cmd_stream: 2012
+  fit:
+    verdict: 'yes'
+    placement: fits_shared_sram
+    on_chip_kb: 312
+    external_ram: false
+  calibration:
+    source: corpus
+    n: 256
+  toolchain:
+    executorch: 1.2.0
+    vela: 5.2.0
+- file: arm/npu/ds-cnn-l_ethosu55-256.pte
+  sha256: e9ca96160d4c9b1abbb719ab6a6881d3f82098f95c226b144fcc857768415e7f
+  bytes: 454688
+  npu: ethos-u55-256
+  core: cortex-m55-hp
+  clock_mhz: 400
+  quant: int8-sym-per-channel
+  input_shape:
+  - 1
+  - 1
+  - 49
+  - 40
+  build_default: false
+  graph:
+    partitions: 1
+    npu_ops: 77
+    cpu_ops: 2
+    cpu_compute_ops: 0
+    cpu_operators: []
+  memory:
+    mode: Shared_Sram
+    arena: 299808
+    method: 10481
+    weights: 449488
+    cmd_stream: 2548
+  fit:
+    verdict: 'yes'
+    placement: fits_shared_sram
+    on_chip_kb: 304
+    external_ram: false
+  calibration:
+    source: corpus
+    n: 256
+  toolchain:
+    executorch: 1.2.0
+    vela: 5.2.0
+- file: arm/npu/ds-cnn-l_ethosu85.pte
+  sha256: d264e650fd179fd643d2a9f1866eb07c61de3130661fa9314e73e01ecaf3b903
+  bytes: 522672
+  npu: ethos-u85-256
+  clock_mhz: 400
+  quant: int8-sym-per-channel
+  input_shape:
+  - 1
+  - 1
+  - 49
+  - 40
+  build_default: true
+  graph:
+    partitions: 1
+    npu_ops: 77
+    cpu_ops: 2
+    cpu_compute_ops: 0
+    cpu_operators: []
+  memory:
+    mode: Sram_Only
+    arena: 218880
+    method: 10469
+    weights: 518512
+    cmd_stream: 1644
+  fit:
+    verdict: 'yes'
+    placement: fits_as_shipped
+    on_chip_kb: 732
+    external_ram: false
+  calibration:
+    source: corpus
+    n: 256
+  toolchain:
+    executorch: 1.2.0
+    vela: 5.2.0
+board_images:
+- board: alif-e8
+  image: arm/prebuilt/ds-cnn-l_alif-e8.elf
+  sha256: 0c017445aae680c24341d65511e4b7264afc5d03183dbbe1547fa60a832ae343
+  program: arm/npu/ds-cnn-l_ethosu85.pte
+  memory_layout: zoneAB
+  needs_full_sram: false
+files:
+- path: weights/ds_cnn_l.pt
+  sha256: 644c795c5aa76cbf2c9af46e6ba2ee175baa9097c66145e0b6416e95bae2faba
+  bytes: 1699593
+capabilities:
+- npu-whole-graph
+- fits-sram
+- streaming
+- real-time
+- low-power-core

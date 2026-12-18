@@ -1,0 +1,76 @@
+format: 3
+id: audio/deepfilternet3
+name: DeepFilterNet3
+headline: Full-band 48 kHz speech enhancement with a hybrid DSP and neural network
+description: A conv encoder and two GRU decoders predict an ERB gain and a 5-tap complex deep filter per 10 ms hop, applied to the STFT.
+intended_use: Removing background noise from full-band speech in real time, for calls, headsets and voice capture.
+shows: The whole streaming network runs on the Ethos-U85 from on-chip SRAM each 10 ms hop, its GRU state carried between calls.
+domain: audio
+task: speech-enhancement
+architecture: hybrid-dsp-ml
+framework: pytorch
+input:
+  type: audio
+  shape: [1, 2720]
+  sample_rate: 48000
+  channels: 1
+  features:
+    window_ms: 20
+    hop_ms: 10
+    n_fft: 960
+    erb_bands: 32
+    df_bins: 96
+  description: this hop's ERB and complex spectral features, then the GRU states and feature history
+output:
+  type: audio
+  sample_rate: 48000
+  description: enhanced 48 kHz speech, one 10 ms hop per call
+  details:
+    program_output_values: 3489
+post_processing: The Cortex-M55 runs the STFT and ERB features, then applies the mask, the deep filter and the inverse STFT.
+streaming:
+  frame_ms: 20.0
+  hop_ms: 10.0
+quantization:
+  weights: fp32
+  scheme: ptq
+  calibration: corpus
+license:
+  spdx: MIT
+  url: https://github.com/Rikorose/DeepFilterNet/blob/main/LICENSE
+  tier: commercial
+  note: The terms of the upstream DNS Challenge 4 training mixtures are not published, and their noise includes DEMAND clips (CC BY-SA 3.0).
+upstream:
+  source: https://github.com/Rikorose/DeepFilterNet
+  paper: https://arxiv.org/abs/2305.08957
+  weights: upstream-pretrained
+  weights_note: Upstream DeepFilterNet3 checkpoint, shipped unmodified.
+  training_corpora:
+  - {corpus: dns4, reached: upstream}
+  - {corpus: demand, reached: upstream}
+  - {corpus: vctk, reached: calibration}
+  - {corpus: fsd50k_cc0_ccby, reached: calibration}
+  weights_url: https://github.com/Rikorose/DeepFilterNet/raw/82b0c7ad33fc756284104053817d1e855d8d8386/models/DeepFilterNet3.zip
+  weights_sha256: 49c52edc8947ae1f9bf50d81530beaf3a2c3245aeaf34b6f31ff535cd22284d2
+  weights_size_bytes: 7986207
+samples:
+- {filename: speech_noisy_48k.wav, label: 'Noisy speech, 48 kHz', default: true}
+- {filename: noisy_cafe.wav, label: 'Speech in broadband hiss, 16 kHz', description: 'Generated hiss stands in for cafe noise, not recorded babble; resampled on load'}
+- {filename: noisy_keyboard.wav, label: 'Speech with keyboard taps, 16 kHz'}
+- {filename: noisy_traffic.wav, label: 'Speech in traffic noise, 16 kHz'}
+limitations:
+- Very quiet input is suppressed rather than cleaned; check gain staging before low-level use.
+- Music, alarms and steady tones are suppressed as noise; gate upstream if they must pass.
+- Upstream training data is not inspectable and may share sources with the benchmark; read it as an upper bound.
+- Benchmarked on 16 kHz speech upsampled to 48 kHz; quality above 8 kHz is not measured.
+- English-centric training; moderate reverberation only, so long-T60 rooms need dereverberation first.
+references:
+- 'Schroeter et al., "DeepFilterNet: Perceptually Motivated Real-Time Speech Enhancement," https://arxiv.org/abs/2305.08957.'
+- "Dubey et al., ICASSP 2022 Deep Noise Suppression Challenge (upstream training data; terms of the mixtures not published)."
+- "Thiemann, Ito and Vincent, DEMAND, Diverse Environments Multichannel Acoustic Noise Database, 2013 (CC BY 4.0 rights field, CC BY-SA 3.0 description; part of the upstream training noise only)."
+- "Veaux, Yamagishi and MacDonald, CSTR VCTK Corpus, English Multi-speaker Corpus for CSTR Voice Cloning Toolkit, University of Edinburgh, 2019 (CC BY 4.0; calibration speech)."
+- "Fonseca et al., FSD50K: an Open Dataset of Human-Labeled Sound Events, IEEE/ACM TASLP 2022 (CC0 and CC BY clips only; calibration and benchmark noise)."
+- "Panayotov et al., LibriSpeech: an ASR corpus based on public domain audio books, ICASSP 2015 (CC BY 4.0; benchmark speech and the bundled samples' speech)."
+related: [audio/gtcrn, audio/nsnet2, audio/rnnoise]
+tags: [hybrid-dsp-ml, streaming, wideband, speech-enhancement, conference, hearable]
+status: built

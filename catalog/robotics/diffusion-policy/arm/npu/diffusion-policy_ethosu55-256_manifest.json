@@ -1,0 +1,70 @@
+{
+  "model": "diffusion-policy",
+  "description": "ExecuTorch ARM Ethos-U55 lowering of diffusion-policy (PT2E int8), compiled for the 256-MAC configuration.",
+  "vela": {
+    "accelerator": "ethos-u55-256",
+    "system_config": "Ethos_U55_High_End_Embedded",
+    "memory_mode": "Shared_Sram",
+    "npu_ops": 662,
+    "cpu_ops": 12,
+    "cpu_compute_ops": 4,
+    "cpu_compute_operators": [
+      "aten::convolution",
+      "dim_order_ops::_to_dim_order_copy"
+    ],
+    "partitions": 3
+  },
+  "sizes": {
+    "cmd_stream_bytes": 48264,
+    "weights_bytes": 935680,
+    "arena_bytes": 14464,
+    "runtime_bytes": 10368,
+    "sram_bytes": 1008776,
+    "nvm_bytes": 983944
+  },
+  "input_shape": [
+    1,
+    8,
+    20
+  ],
+  "input_shapes": [
+    [
+      1,
+      8,
+      20
+    ],
+    [
+      1,
+      16,
+      7
+    ],
+    [
+      1
+    ]
+  ],
+  "input_dtypes": [
+    "float32",
+    "float32",
+    "int64"
+  ],
+  "input_description": "conditioning from JointNormalizer.encode (8 samples x 20 channels), the noisy 16x7 chunk in normalised units, and the diffusion timestep 0..19; one forward pass is one of the 20 denoising steps",
+  "quantization": {
+    "activations": "int8"
+  },
+  "resolved_via": "fn:load_model+diffusion_policy.pth",
+  "weights_digest": "sd1:e18cfbe592304388ecf57e6096b8c2069c2cac4ee180bb0210796da031d2f136",
+  "weights_digest_source": "state_dict",
+  "calibration": {
+    "source": "lerobot_aloha",
+    "chain": "8 x 14 joint-position history -> JointNormalizer.encode -> (1, 8, 20) conditioning, paired with the noisy chunk and timestep the fp32 20-step sampler visits on it",
+    "n": 300,
+    "licence": "MIT",
+    "note": "300 argument tuples from 60 ALOHA static teleoperation windows (Mobile ALOHA static co-training datasets, MIT), 15 tasks x 2 arms x 2 training episodes; no validation or held-out evaluation episode is used. Each window runs the fp32 sampler and contributes 5 of its 20 steps, so every timestep is observed 15 times. Window tensor sha256 9e17a22b997670e58a5d292bd93d6689fe90333aba2a0d1d9fbee1d5b134bb3e."
+  },
+  "toolchain": {
+    "executorch": "1.2.0",
+    "torch": "2.11.0",
+    "vela": "5.2.0"
+  },
+  "program_sha256": "a33638e0658aad47f8b4e691b69d9b57ac1bee556fa136fcb946c0b9d853fdbd"
+}

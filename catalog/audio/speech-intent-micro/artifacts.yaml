@@ -1,0 +1,132 @@
+# Generated. Edit metadata.yaml, not this file.
+format: 3
+model:
+  params: 14477
+  macs: 9079616
+  act_peak_mb: 0.0818
+programs:
+- file: arm/npu/speech-intent-micro_ethosu55-128.pte
+  sha256: 10690427381a2bd2616d81a2eaa8818dd6760472c16bb4d754e51bf0d839c70d
+  bytes: 22672
+  npu: ethos-u55-128
+  core: cortex-m55-he
+  clock_mhz: 160
+  quant: int8-sym-per-channel
+  input_shape:
+  - 1
+  - 1
+  - 13
+  - 50
+  build_default: false
+  graph:
+    partitions: 1
+    npu_ops: 11
+    cpu_ops: 4
+    cpu_compute_ops: 0
+    cpu_operators: []
+  memory:
+    mode: Shared_Sram
+    arena: 53136
+    method: 4457
+    weights: 17984
+    cmd_stream: 1080
+  fit:
+    verdict: 'yes'
+    placement: fits_shared_sram
+    on_chip_kb: 57
+    external_ram: false
+  calibration:
+    source: corpus
+    n: 256
+  toolchain:
+    executorch: 1.2.0
+    vela: 5.2.0
+- file: arm/npu/speech-intent-micro_ethosu55-256.pte
+  sha256: c8eb15a60439c1745828a3bef92aac035b0a032e7deaaf74d012902eb8154c23
+  bytes: 22656
+  npu: ethos-u55-256
+  core: cortex-m55-hp
+  clock_mhz: 400
+  quant: int8-sym-per-channel
+  input_shape:
+  - 1
+  - 1
+  - 13
+  - 50
+  build_default: false
+  graph:
+    partitions: 1
+    npu_ops: 11
+    cpu_ops: 4
+    cpu_compute_ops: 0
+    cpu_operators: []
+  memory:
+    mode: Shared_Sram
+    arena: 53136
+    method: 4457
+    weights: 17984
+    cmd_stream: 1068
+  fit:
+    verdict: 'yes'
+    placement: fits_shared_sram
+    on_chip_kb: 57
+    external_ram: false
+  calibration:
+    source: corpus
+    n: 256
+  toolchain:
+    executorch: 1.2.0
+    vela: 5.2.0
+- file: arm/npu/speech-intent-micro_ethosu85.pte
+  sha256: c491ea8a564de5078f2ca0b17eee105c627bfb044408d114dca7d98860d69b02
+  bytes: 25280
+  npu: ethos-u85-256
+  clock_mhz: 400
+  quant: int8-sym-per-channel
+  input_shape:
+  - 1
+  - 1
+  - 13
+  - 50
+  build_default: true
+  graph:
+    partitions: 1
+    npu_ops: 10
+    cpu_ops: 4
+    cpu_compute_ops: 0
+    cpu_operators: []
+  memory:
+    mode: Sram_Only
+    arena: 41600
+    method: 4445
+    weights: 20832
+    cmd_stream: 972
+  fit:
+    verdict: 'yes'
+    placement: fits_as_shipped
+    on_chip_kb: 67
+    external_ram: false
+  calibration:
+    source: corpus
+    n: 256
+  toolchain:
+    executorch: 1.2.0
+    vela: 5.2.0
+board_images:
+- board: alif-e8
+  image: arm/prebuilt/speech-intent-micro_alif-e8.elf
+  sha256: ddca9cdefb0716e6ad02af73077732b610935f01e5552fbe9d70cdb2fcd417ef
+  program: arm/npu/speech-intent-micro_ethosu85.pte
+  memory_layout: zoneAB
+  needs_full_sram: false
+files:
+- path: weights/speech-intent-micro_int8.tflite
+  sha256: e8582310c6e0cb58233a889d53856c3d75107a35f8d7ebf1242a2eab3dde2409
+  bytes: 23176
+- path: weights/speech_intent_micro.pt
+  sha256: 4e42e142be186cf2c7cbc453bc210c4b2ac97c150737430d01a1fbe8065fcd34
+  bytes: 63455
+capabilities:
+- npu-whole-graph
+- fits-sram
+- low-power-core

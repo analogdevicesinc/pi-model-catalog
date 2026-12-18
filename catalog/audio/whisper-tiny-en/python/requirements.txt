@@ -1,0 +1,5 @@
+torch>=2.6,<2.14
+transformers>=4.40
+soundfile>=0.12
+scipy>=1.11
+numpy>=1.26

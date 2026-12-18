@@ -1,0 +1,70 @@
+format: 3
+id: audio/cp-mobile-asc
+name: CP-Mobile ASC
+headline: 30-class environmental sound classification
+description: A CP-Mobile network of inverted-bottleneck blocks with broadcast residuals names the sound in a 1 s log-mel window.
+intended_use: Naming the everyday sound in a one-second audio window, for sound-aware consumer and smart-home devices.
+shows: The CP-Mobile network runs whole on the Ethos-U85 from on-chip SRAM, and whole on both Ethos-U55s, the Cortex-M55-HE's included.
+domain: audio
+task: classification
+architecture: cp-mobile-bc30
+framework: pytorch
+input:
+  type: audio
+  shape: [1, 1, 256, 100]
+  sample_rate: 16000
+  channels: 1
+  features:
+    representation: mel
+    window_ms: 1000
+    n_mels: 256
+    n_fft: 2048
+    hop_samples: 160
+  description: 256-band log-mel of 1 s of 16 kHz audio, 100 columns; columns past the audio sit at the log floor
+output:
+  type: class-score
+  classes: [dog, cat, insects, rain, sea_waves, crackling_fire, chirping_birds, water_drops, wind, pouring_water, toilet_flush, thunderstorm, sneezing, clapping, breathing, coughing, footsteps, laughing, knock, keyboard_typing, squeak, clock_tick, glass_breaking, siren, car_horn, engine, train, church_bells, fireworks, sawing]
+  shape: [1, 30]
+  description: 30 logits in the order of output.classes; softmax, then the top-1 class
+post_processing: The Cortex-M55 computes the 256-band log-mel window, then takes softmax and the top-1 class.
+quantization:
+  weights: fp32
+  scheme: ptq
+license:
+  spdx: MIT
+  url: https://opensource.org/licenses/MIT
+  tier: commercial
+attribution: {kind: developed}
+upstream:
+  source: https://github.com/fschmid56/cpjku_dcase23
+  weights: trained-here
+  paper: Schmid, Koutini and Widmer, CP-JKU Submissions to DCASE 2023, DCASE 2023 Workshop
+  weights_note: Trained on 30 everyday sound classes from CC0 and CC BY clips of FSD50K and FSDKaggle2018, split by Freesound uploader.
+  training_corpora:
+  - {corpus: fsd50k_cc0_ccby, reached: here}
+  - {corpus: fsdkaggle2018_cc0_ccby, reached: here}
+  - {corpus: rirs_simulated, reached: here}
+samples:
+- {filename: dog.wav, label: Dog bark, default: true}
+- {filename: coughing.wav, label: Coughing}
+- {filename: knock.wav, label: Knock}
+- {filename: glass_breaking.wav, label: Glass breaking}
+- {filename: scene_music.wav, label: 'Music, outside the taxonomy'}
+- {filename: scene_speech.wav, label: 'Speech, outside the taxonomy'}
+- {filename: scene_traffic.wav, label: 'Road traffic, outside the taxonomy'}
+- {filename: ambient.wav, label: 'Room tone, outside the taxonomy'}
+limitations:
+- 'Closed 30-class head with no reject output: speech and music still get a class name. Add a rejection stage.'
+- Accuracy on unseen uploaders is modest; wind and squeak are the weakest classes.
+- The firmware scores single 1 s windows; the clip figures need a window average it does not run.
+- Int8 and fp32 disagree on about one window in sixteen; balanced accuracy barely moves (performance.yaml).
+- The 256-band mel front end follows the paper and costs more spectrogram compute than a 128-band one.
+references:
+- Schmid, Koutini and Widmer, CP-JKU Submissions to DCASE 2023, DCASE 2023 Workshop.
+- Fonseca et al., FSD50K, an Open Dataset of Human-Labeled Sound Events, IEEE/ACM TASLP 2022 (CC0 and CC BY clips only).
+- Fonseca et al., General-purpose Tagging of Freesound Audio with AudioSet Labels (FSDKaggle2018), DCASE 2018 (CC0 and CC BY clips only).
+- Ko et al., A study on data augmentation of reverberant speech for robust speech recognition, ICASSP 2017 (simulated room responses, Apache 2.0).
+- Panayotov et al., LibriSpeech, an ASR corpus based on public domain audio books, ICASSP 2015 (CC BY 4.0; one bundled sample and the out-of-taxonomy control in evaluation).
+related: [audio/esc-cnn-micro, audio/yamnet]
+tags: [corpus-trained, mel, environmental-sound-classification, fsd50k]
+status: built

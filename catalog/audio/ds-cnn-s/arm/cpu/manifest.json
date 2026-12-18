@@ -1,0 +1,30 @@
+{
+  "model": "ds-cnn-s",
+  "description": "ExecuTorch Cortex-M lowering of ds-cnn-s (PT2E int8 with the heavy operators on CMSIS-NN kernels). Every operator runs on the CPU; there is no NPU delegate in this program.",
+  "processor": {
+    "kind": "cortex-m",
+    "kernels": "cmsis-nn",
+    "cmsis_nn_ops": 13,
+    "portable_ops": 1
+  },
+  "sizes": {
+    "weights_bytes": 39264,
+    "arena_bytes": 48640,
+    "program_bytes": 52448,
+    "sram_bytes": 87904,
+    "fits_8mib": true
+  },
+  "input_shape": [
+    1,
+    1,
+    49,
+    40
+  ],
+  "input_dim_order": [
+    0,
+    2,
+    1,
+    3
+  ],
+  "resolved_via": "class:DSCNNSmall+ds_cnn_s.pt"
+}

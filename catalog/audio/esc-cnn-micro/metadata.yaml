@@ -1,0 +1,62 @@
+format: 3
+id: audio/esc-cnn-micro
+name: ESC-CNN-Micro
+headline: 30-class environmental sound classification for microcontrollers
+description: A small depthwise-separable CNN classifies 1 s of audio from a 30-band log-mel spectrogram into 30 everyday sound classes.
+intended_use: Classifying everyday sounds from one second of audio on a microcontroller-class device.
+shows: The whole classifier runs on all three NPUs, including the Ethos-U55-128 on the low-power Cortex-M55-HE.
+domain: audio
+task: classification
+architecture: ds-cnn-micro
+framework: pytorch
+input:
+  type: audio
+  shape: [1, 1, 30, 40]
+  sample_rate: 16000
+  channels: 1
+  features:
+    representation: mel
+    window_ms: 1000
+    n_mels: 30
+  description: 30 mel bands by 40 frames of natural-log power from 1 s of 16 kHz mono audio, unnormalised
+output:
+  type: class-score
+  classes: [dog, cat, insects, rain, sea_waves, crackling_fire, chirping_birds, water_drops, wind, pouring_water, toilet_flush, thunderstorm, sneezing, clapping, breathing, coughing, footsteps, laughing, knock, keyboard_typing, squeak, clock_tick, glass_breaking, siren, car_horn, engine, train, church_bells, fireworks, sawing]
+  description: softmax scores over the 30 everyday sound classes
+post_processing: The Cortex-M55 computes the 30-band log-mel spectrogram, then takes the softmax and the top class.
+quantization:
+  weights: fp32
+  scheme: ptq
+license:
+  spdx: MIT
+  url: https://opensource.org/licenses/MIT
+  tier: commercial
+attribution: {kind: developed}
+upstream:
+  source: https://github.com/jonnor/ESC-CNN-microcontroller
+  paper: Nordby, Environmental Sound Classification on Microcontrollers using Convolutional Neural Networks (master's thesis, 2019)
+  weights: trained-here
+  weights_note: Trained on 30 everyday sound classes from CC0 and CC BY clips of FSD50K and FSDKaggle2018, split by Freesound uploader.
+  training_corpora:
+  - {corpus: fsd50k_cc0_ccby, reached: here}
+  - {corpus: fsdkaggle2018_cc0_ccby, reached: here}
+  - {corpus: rirs_simulated, reached: here}
+samples:
+- {filename: dog.wav, label: Dog bark, default: true}
+- {filename: knock.wav, label: Knock}
+- {filename: keyboard_typing.wav, label: Keyboard typing}
+- {filename: coughing.wav, label: Cough}
+limitations:
+- 'Closed set: a steady tone can read as siren and silence as clock_tick; gate on input energy.'
+- 'No reject or speech class: most speech and much other sound still puts 0.3 or more on some class.'
+- Accuracy on unseen uploaders is modest; squeak, wind and crackling_fire are the weakest classes.
+- 'No input normalisation, so loudness is part of the feature; match the deployed microphone gain.'
+- Int8 and fp32 disagree on about one window in twenty; balanced accuracy barely moves (performance.yaml).
+references:
+- Fonseca et al., FSD50K, an Open Dataset of Human-Labeled Sound Events, IEEE/ACM TASLP 2022 (CC0 and CC BY clips only).
+- Fonseca et al., General-purpose Tagging of Freesound Audio with AudioSet Labels (FSDKaggle2018), DCASE 2018 (CC0 and CC BY clips only).
+- Ko et al., A study on data augmentation of reverberant speech for robust speech recognition, ICASSP 2017 (simulated room responses, Apache 2.0).
+- Panayotov et al., LibriSpeech, an ASR corpus based on public domain audio books, ICASSP 2015 (CC BY 4.0; out-of-taxonomy control in evaluation).
+related: [audio/efficientat-mn04]
+tags: [corpus-trained, mel, environmental-sound-classification, fsd50k, microcontroller]
+status: built

@@ -1,0 +1,197 @@
+# Generated. Edit metadata.yaml, not this file.
+format: 3
+latency:
+- program: arm/npu/yolov26n_256_ethosu85.pte
+  program_sha256: 8ce1ea1e334666dd1ef41595894116c630d59c61c8ccdd8c1187c9a5627d1ab2
+  npu: ethos-u85-256
+  measured_on: silicon
+  device: alif-e8
+  scope: whole_call
+  clock_mhz: 400
+  cycles: {npu: null, cpu: null, call: 5053691}
+  ms: 12.634
+  calls: 10
+  input: input/street-small.png
+  memory_layout: full8
+- program: arm/npu/yolov26n_256_ethosu85.pte
+  program_sha256: 8ce1ea1e334666dd1ef41595894116c630d59c61c8ccdd8c1187c9a5627d1ab2
+  npu: ethos-u85-256
+  measured_on: silicon
+  device: alif-e8
+  scope: npu_only
+  clock_mhz: 400
+  cycles: {npu: 2674860, cpu: null, call: null}
+  ms: 6.687
+  calls: 1
+  placement: sram_staged
+  reference_check: {result: bit-exact, elements: 112896, inputs: 1}
+- program: arm/npu/yolov26n_320_ethosu85.pte
+  program_sha256: 139bedb45eb9072e9ebbf6443f7f507aae51b735fdd520a15801f91f0f21036a
+  npu: ethos-u85-256
+  measured_on: silicon
+  device: alif-e8
+  scope: npu_only
+  clock_mhz: 400
+  cycles: {npu: 4353910, cpu: null, call: null}
+  ms: 10.885
+  calls: 1
+  placement: sram_staged
+  reference_check: {result: bit-exact, elements: 176400, inputs: 1}
+- program: arm/npu/yolov26n_320_ethosu85.pte
+  program_sha256: 139bedb45eb9072e9ebbf6443f7f507aae51b735fdd520a15801f91f0f21036a
+  npu: ethos-u85-256
+  measured_on: fvp
+  device: corstone-fvp
+  scope: whole_call
+  clock_mhz: 400
+  cycles: {npu: 4217590, cpu: 13844671, call: null}
+  ms: 45.156
+- program: arm/npu/yolov26n_384_ethosu85.pte
+  program_sha256: e4ac530f689ce0b48a8a83dc92009fcf77b9dfe793b869404c83cff8daaed95c
+  npu: ethos-u85-256
+  measured_on: silicon
+  device: alif-e8
+  scope: npu_only
+  clock_mhz: 400
+  cycles: {npu: 6528855, cpu: null, call: null}
+  ms: 16.322
+  calls: 1
+  placement: sram_staged
+  reference_check: {result: bit-exact, elements: 254016, inputs: 1}
+- program: arm/npu/yolov26n_384_ethosu85.pte
+  program_sha256: e4ac530f689ce0b48a8a83dc92009fcf77b9dfe793b869404c83cff8daaed95c
+  npu: ethos-u85-256
+  measured_on: fvp
+  device: corstone-fvp
+  scope: whole_call
+  clock_mhz: 400
+  cycles: {npu: 6303281, cpu: 19934161, call: null}
+  ms: 65.594
+- program: arm/npu/yolov26n_448_ethosu85.pte
+  program_sha256: 85473dc2b75ed4662642547f4b2d9758cbed04a7f6c2e4fc83a5958f2a7fd61e
+  npu: ethos-u85-256
+  measured_on: silicon
+  device: alif-e8
+  scope: npu_only
+  clock_mhz: 400
+  cycles: {npu: 9303025, cpu: null, call: null}
+  ms: 23.258
+  calls: 1
+  placement: sram_staged
+  reference_check: {result: bit-exact, elements: 345744, inputs: 1}
+- program: arm/npu/yolov26n_448_ethosu85.pte
+  program_sha256: 85473dc2b75ed4662642547f4b2d9758cbed04a7f6c2e4fc83a5958f2a7fd61e
+  npu: ethos-u85-256
+  measured_on: fvp
+  device: corstone-fvp
+  scope: whole_call
+  clock_mhz: 400
+  cycles: {npu: 9067794, cpu: 27131395, call: null}
+  ms: 90.498
+- program: arm/npu/yolov26n_512_ethosu85.pte
+  program_sha256: b41599a93939ca64ec582507223e3d805232748d155ebf6580565b2fa6cedee4
+  npu: ethos-u85-256
+  measured_on: silicon
+  device: alif-e8
+  scope: npu_only
+  clock_mhz: 400
+  cycles: {npu: 12276215, cpu: null, call: null}
+  ms: 30.691
+  calls: 1
+  placement: sram_staged
+  reference_check: {result: bit-exact, elements: 451584, inputs: 1}
+- program: arm/npu/yolov26n_512_ethosu85.pte
+  program_sha256: b41599a93939ca64ec582507223e3d805232748d155ebf6580565b2fa6cedee4
+  npu: ethos-u85-256
+  measured_on: fvp
+  device: corstone-fvp
+  scope: whole_call
+  clock_mhz: 400
+  cycles: {npu: 12178344, cpu: 35436187, call: null}
+  ms: 119.036
+- program: arm/npu/yolov26n_640_ethosu85.pte
+  program_sha256: 121dfceefa166e1fdc56423482172212f4c96dd27ccc0a548ca31923865df70d
+  npu: ethos-u85-256
+  measured_on: fvp
+  device: corstone-fvp
+  scope: whole_call
+  clock_mhz: 400
+  cycles: {npu: 20239553, cpu: 55365943, call: null}
+  ms: 189.014
+accuracy:
+- id: map50_95
+  metric: mAP50-95
+  unit: mAP
+  model: fp32
+  value: 0.4276
+  data: COCO val2017, the 857 images licensed CC BY 2.0, Ultralytics validator
+  n: 857
+  measured_on: host
+  source: measured
+  headline: true
+  baselines:
+  - {name: predict nothing, value: 0.0, beats: true}
+- id: map50
+  metric: mAP50
+  unit: mAP
+  model: fp32
+  value: 0.5853
+  data: COCO val2017, the 857 images licensed CC BY 2.0, Ultralytics validator
+  n: 857
+  measured_on: host
+  source: measured
+  headline: false
+- id: map50_95_fp32_640
+  metric: mAP50-95
+  unit: mAP
+  model: fp32
+  value: 0.4163
+  data: 857 COCO val2017 images licensed CC BY 2.0 at the 640 input, square resize, same decode and NMS in both formats
+  n: 857
+  measured_on: host
+  source: measured
+  headline: false
+- id: map50_95_fp32_256
+  metric: mAP50-95
+  unit: mAP
+  model: fp32
+  value: 0.2969
+  data: 857 COCO val2017 images licensed CC BY 2.0 at the 256 input, square resize, same decode and NMS in both formats
+  n: 857
+  measured_on: host
+  source: measured
+  headline: false
+- id: map50_95_upstream
+  metric: mAP50-95
+  unit: percent
+  model: fp32
+  value: 40.1
+  data: COCO val2017, all 5,000 images at 640 input, NMS-free one-to-one head, as Ultralytics reports it
+  n: 5000
+  measured_on: host
+  source: upstream
+  headline: false
+- id: map50_95_int8_640
+  metric: mAP50-95
+  unit: mAP
+  model: arm/npu/yolov26n_640_ethosu85.pte
+  value: 0.4008
+  data: 857 COCO val2017 images licensed CC BY 2.0 at the 640 input, square resize, PT2E fake-quant simulation of the program's quantized graph, same decode and NMS in both formats
+  n: 857
+  measured_on: host
+  source: measured
+  headline: true
+  verdict: usable
+  vs_fp32: map50_95_fp32_640
+- id: map50_95_int8_256
+  metric: mAP50-95
+  unit: mAP
+  model: arm/npu/yolov26n_256_ethosu85.pte
+  value: 0.2854
+  data: 857 COCO val2017 images licensed CC BY 2.0 at the 256 input, square resize, PT2E fake-quant simulation of the program's quantized graph, same decode and NMS in both formats
+  n: 857
+  measured_on: host
+  source: measured
+  headline: false
+  verdict: usable
+  vs_fp32: map50_95_fp32_256

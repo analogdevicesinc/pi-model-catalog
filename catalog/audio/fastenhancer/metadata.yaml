@@ -1,0 +1,73 @@
+format: 3
+id: audio/fastenhancer
+name: FastEnhancer-S
+headline: Streaming speech enhancement with 16 ms of delay
+description: Convolutions encode each spectrum, a GRU tracks every band through time and attention compares bands, to predict a complex mask.
+intended_use: Low-delay noise suppression for speech, for calls, headsets and voice front ends.
+shows: A GRU and attention enhancer runs whole on the Ethos-U85 each 16 ms hop from on-chip SRAM, state carried between calls.
+domain: audio
+task: speech-enhancement
+architecture: conv-gru-attention-mask
+framework: pytorch
+input:
+  type: audio
+  shape: [1, 5696]
+  sample_rate: 16000
+  channels: 1
+  features:
+    window_ms: 32.0
+    hop_ms: 16.0
+    fft_bins: 256
+    compression: 0.3
+  description: 256 compressed spectrum bins as real, imaginary pairs, then three 36 x 48 GRU states
+output:
+  type: audio
+  sample_rate: 16000
+  description: enhanced speech, one 256-sample hop per call, one hop behind the input
+post_processing: The Cortex-M55 runs the STFT and compression before the NPU, then applies the mask and overlap-adds.
+streaming:
+  frame_ms: 32.0
+  hop_ms: 16.0
+  budget_ms: 16.0
+quantization:
+  weights: fp32
+  scheme: ptq
+  calibration: corpus
+license:
+  spdx: MIT
+  url: https://github.com/aask1357/fastenhancer/blob/main/LICENSE
+  tier: commercial
+upstream:
+  source: https://github.com/aask1357/fastenhancer
+  paper: https://arxiv.org/abs/2509.21867
+  weights: upstream-pretrained
+  weights_note: The authors' released FastEnhancer-S VoiceBank-DEMAND checkpoint, weights unchanged.
+  training_corpora:
+  - {corpus: voicebank_demand, reached: upstream}
+  - {corpus: demand, reached: upstream}
+  - {corpus: librispeech, reached: calibration}
+  - {corpus: fsd50k_cc0_ccby, reached: calibration}
+  weights_url: https://github.com/aask1357/fastenhancer/releases/download/ckpt-vd-v1.0.0/fastenhancer_s.zip
+  weights_sha256: 19dfa1240e40c26846bcefbbfbde1433d46a18edf1eca57932b6855f7f774f30
+  weights_size_bytes: 21868825
+samples:
+- {filename: noisy_p232_013.wav, label: Speech in recorded street traffic, default: true}
+- {filename: noisy_babble.wav, label: Speech in same-voice babble}
+- {filename: clean_p232_013.wav, label: 'Clean speech, nothing to remove'}
+- {filename: clean_babble.wav, label: Clean LibriSpeech speech}
+limitations:
+- On enh-green-v1 audio/nsnet2 and audio/gtcrn score higher, and STOI barely moves from the unprocessed input.
+- The VBD-style rows reuse the test speakers upstream validated on, so they are an upper bound for speech.
+- At input 24 dB down, STOI and SI-SDR fall below the unprocessed input. Put gain control ahead of it.
+- Alters clean speech more than audio/nsnet2; steady tones and same-voice babble pass through.
+- Weights are the authors' VoiceBank-DEMAND checkpoint (DEMAND is CC BY-SA 3.0). Ethos-U85 only.
+references:
+- Ahn, Han, Woo and Kim, FastEnhancer, Speed-Optimized Streaming Neural Speech Enhancement, ICASSP 2026.
+- Valentini-Botinhao, Noisy speech database for training speech enhancement algorithms and TTS models, University of Edinburgh, 2017 (CC BY 4.0; the upstream training set, and the clean test utterances).
+- Veaux, Yamagishi and MacDonald, CSTR VCTK Corpus, English Multi-speaker Corpus for CSTR Voice Cloning Toolkit, University of Edinburgh, 2019 (CC BY 4.0).
+- Thiemann, Ito and Vincent, DEMAND, Diverse Environments Multichannel Acoustic Noise Database, 2013 (CC BY 4.0 rights field, CC BY-SA 3.0 description; upstream training noise only).
+- Panayotov et al., LibriSpeech, an ASR corpus based on public domain audio books, ICASSP 2015 (CC BY 4.0).
+- Fonseca et al., FSD50K, an Open Dataset of Human-Labeled Sound Events, IEEE/ACM TASLP 2022 (CC0 and CC BY clips only).
+related: [audio/gtcrn, audio/nsnet2]
+tags: [enhancement, noise-suppression, streaming, attention, gru]
+status: built

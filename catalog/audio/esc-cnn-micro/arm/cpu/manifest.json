@@ -1,0 +1,30 @@
+{
+  "model": "esc-cnn-micro",
+  "description": "ExecuTorch Cortex-M lowering of esc-cnn-micro (PT2E int8 with the heavy operators on CMSIS-NN kernels). Every operator runs on the CPU; there is no NPU delegate in this program.",
+  "processor": {
+    "kind": "cortex-m",
+    "kernels": "cmsis-nn",
+    "cmsis_nn_ops": 13,
+    "portable_ops": 1
+  },
+  "sizes": {
+    "weights_bytes": 46992,
+    "arena_bytes": 72000,
+    "program_bytes": 59672,
+    "sram_bytes": 118992,
+    "fits_8mib": true
+  },
+  "input_shape": [
+    1,
+    1,
+    30,
+    40
+  ],
+  "input_dim_order": [
+    0,
+    2,
+    1,
+    3
+  ],
+  "resolved_via": "fn:_load_model+esc_cnn_micro.pt"
+}

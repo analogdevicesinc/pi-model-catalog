@@ -1,0 +1,339 @@
+{
+  "bomFormat": "CycloneDX",
+  "specVersion": "1.5",
+  "version": 1,
+  "metadata": {
+    "component": {
+      "type": "firmware",
+      "bom-ref": "alif-e8-images",
+      "name": "DK-E8 firmware images",
+      "description": "The images in catalog/*/arm/prebuilt/*_alif-e8.elf and every image boards/alif-e8/build.py writes. The components are fetched by boards/alif-e8/deps.py; boards/alif-e8/NOTICE gives their terms."
+    }
+  },
+  "components": [
+    {
+      "type": "library",
+      "bom-ref": "alif-ensemble-dfp",
+      "supplier": {
+        "name": "Alif Semiconductor"
+      },
+      "name": "Alif Semiconductor Ensemble device-family pack",
+      "version": "2.1.0",
+      "scope": "required",
+      "licenses": [
+        {
+          "license": {
+            "name": "Alif Semiconductor Software License Agreement",
+            "url": "LICENSE-ALIF-SLA.txt"
+          }
+        }
+      ],
+      "purl": "pkg:github/alifsemi/alif_ensemble-cmsis-dfp@v2.1.0",
+      "externalReferences": [
+        {
+          "type": "distribution",
+          "url": "https://github.com/alifsemi/alif_ensemble-cmsis-dfp/releases/download/v2.1.0/AlifSemiconductor.Ensemble.2.1.0.pack",
+          "hashes": [
+            {
+              "alg": "SHA-256",
+              "content": "4d625a74cba3cb847d2b8b9046c1d047dc536cb82cf73a83667ccf85e19b6b49"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "cmsis",
+      "supplier": {
+        "name": "Arm Limited"
+      },
+      "name": "CMSIS 6 (CMSIS-Core headers)",
+      "version": "6.3.0",
+      "scope": "required",
+      "licenses": [
+        {
+          "license": {
+            "id": "Apache-2.0"
+          }
+        }
+      ],
+      "purl": "pkg:github/ARM-software/CMSIS_6@v6.3.0",
+      "externalReferences": [
+        {
+          "type": "distribution",
+          "url": "https://github.com/ARM-software/CMSIS_6/releases/download/v6.3.0/ARM.CMSIS.6.3.0.pack",
+          "hashes": [
+            {
+              "alg": "SHA-256",
+              "content": "63dcb5808bf172c53fd1eee014156985dac989e931a2dbd091f83d862d17c8bc"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "cmsis-dsp",
+      "supplier": {
+        "name": "Arm Limited"
+      },
+      "name": "CMSIS-DSP",
+      "version": "1.16.0",
+      "scope": "required",
+      "licenses": [
+        {
+          "license": {
+            "id": "Apache-2.0"
+          }
+        }
+      ],
+      "purl": "pkg:github/ARM-software/CMSIS-DSP@7a393a26f2681a91677bfc38d8992fc8b504d7b6",
+      "externalReferences": [
+        {
+          "type": "distribution",
+          "url": "https://codeload.github.com/ARM-software/CMSIS-DSP/tar.gz/7a393a26f2681a91677bfc38d8992fc8b504d7b6",
+          "hashes": [
+            {
+              "alg": "SHA-256",
+              "content": "5dcf391a95fa48a10a851d10a9c3f24397752261a55ebaf0306042a8fdcb510d"
+            }
+          ]
+        }
+      ],
+      "properties": [
+        {
+          "name": "commit",
+          "value": "7a393a26f2681a91677bfc38d8992fc8b504d7b6"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "ethos-u-core-driver",
+      "supplier": {
+        "name": "Arm Limited"
+      },
+      "name": "Arm Ethos-U core driver",
+      "version": "03567073fe2b9802c0bd73f9534da6f8a03924d1",
+      "scope": "required",
+      "licenses": [
+        {
+          "license": {
+            "id": "Apache-2.0"
+          }
+        }
+      ],
+      "purl": "pkg:generic/ethos-u-core-driver@03567073fe2b9802c0bd73f9534da6f8a03924d1",
+      "externalReferences": [
+        {
+          "type": "distribution",
+          "url": "https://gitlab.arm.com/artificial-intelligence/ethos-u/ethos-u-core-driver/-/archive/03567073fe2b9802c0bd73f9534da6f8a03924d1/ethos-u-core-driver-03567073fe2b9802c0bd73f9534da6f8a03924d1.tar.gz",
+          "hashes": [
+            {
+              "alg": "SHA-256",
+              "content": "c8d124ea075a390bd4d71bc1fccfe57331d400aaafb3108208cf66e4faa5d3ec"
+            }
+          ]
+        }
+      ],
+      "properties": [
+        {
+          "name": "commit",
+          "value": "03567073fe2b9802c0bd73f9534da6f8a03924d1"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "executorch",
+      "supplier": {
+        "name": "Meta Platforms, Inc."
+      },
+      "name": "ExecuTorch",
+      "version": "1.4.0a0",
+      "scope": "required",
+      "licenses": [
+        {
+          "license": {
+            "id": "BSD-3-Clause"
+          }
+        }
+      ],
+      "purl": "pkg:github/pytorch/executorch@45fe55c49c70a5fc741833eeb99fb023ffb4646f",
+      "externalReferences": [
+        {
+          "type": "distribution",
+          "url": "https://codeload.github.com/pytorch/executorch/tar.gz/45fe55c49c70a5fc741833eeb99fb023ffb4646f",
+          "hashes": [
+            {
+              "alg": "SHA-256",
+              "content": "fc4e4006fb365cfa372dfd9dccbae7af3a62b924f794657fcf423c6ffee93f25"
+            }
+          ]
+        }
+      ],
+      "properties": [
+        {
+          "name": "commit",
+          "value": "45fe55c49c70a5fc741833eeb99fb023ffb4646f"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "flatbuffers",
+      "supplier": {
+        "name": "Google LLC"
+      },
+      "name": "FlatBuffers",
+      "version": "24.3.25",
+      "scope": "required",
+      "licenses": [
+        {
+          "license": {
+            "id": "Apache-2.0"
+          }
+        }
+      ],
+      "purl": "pkg:github/google/flatbuffers@595bf0007ab1929570c7671f091313c8fc20644e",
+      "externalReferences": [
+        {
+          "type": "distribution",
+          "url": "https://codeload.github.com/google/flatbuffers/tar.gz/595bf0007ab1929570c7671f091313c8fc20644e",
+          "hashes": [
+            {
+              "alg": "SHA-256",
+              "content": "987300083ec1f1b095d5596ef8fb657ba46c45d786bc866a5e9029d7590a5e48"
+            }
+          ]
+        }
+      ],
+      "properties": [
+        {
+          "name": "commit",
+          "value": "595bf0007ab1929570c7671f091313c8fc20644e"
+        }
+      ]
+    },
+    {
+      "type": "application",
+      "bom-ref": "flatc",
+      "supplier": {
+        "name": "Google LLC"
+      },
+      "name": "flatc (FlatBuffers schema compiler)",
+      "version": "24.3.25",
+      "scope": "excluded",
+      "licenses": [
+        {
+          "license": {
+            "id": "Apache-2.0"
+          }
+        }
+      ],
+      "purl": "pkg:github/google/flatbuffers@v24.3.25",
+      "externalReferences": [
+        {
+          "type": "distribution",
+          "url": "https://github.com/google/flatbuffers/releases/download/v24.3.25/Mac.flatc.binary.zip",
+          "hashes": [
+            {
+              "alg": "SHA-256",
+              "content": "277274f4e1037dbb57b1b95719721fe3d58c86983d634103284ad8c1d9cf19dd"
+            }
+          ]
+        },
+        {
+          "type": "distribution",
+          "url": "https://github.com/google/flatbuffers/releases/download/v24.3.25/Linux.flatc.binary.g%2B%2B-13.zip",
+          "hashes": [
+            {
+              "alg": "SHA-256",
+              "content": "af4783514309c833216b280914ecc1c993aedb1c2b476f4d499ecbf8c372920e"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "application",
+      "bom-ref": "toolchain",
+      "supplier": {
+        "name": "Arm Limited"
+      },
+      "name": "Arm GNU Toolchain (newlib-nano, libstdc++ and libgcc linked into each image)",
+      "version": "14.2.rel1",
+      "scope": "required",
+      "licenses": [
+        {
+          "license": {
+            "name": "newlib: BSD-style licences"
+          }
+        },
+        {
+          "license": {
+            "name": "libstdc++ and libgcc: GPL-3.0-or-later WITH GCC-exception-3.1"
+          }
+        }
+      ],
+      "purl": "pkg:generic/arm-gnu-toolchain@14.2.rel1",
+      "externalReferences": [
+        {
+          "type": "distribution",
+          "url": "https://developer.arm.com/-/media/Files/downloads/gnu/14.2.rel1/binrel/arm-gnu-toolchain-14.2.rel1-darwin-arm64-arm-none-eabi.tar.xz",
+          "hashes": [
+            {
+              "alg": "SHA-256",
+              "content": "c7c78ffab9bebfce91d99d3c24da6bf4b81c01e16cf551eb2ff9f25b9e0a3818"
+            }
+          ]
+        },
+        {
+          "type": "distribution",
+          "url": "https://developer.arm.com/-/media/Files/downloads/gnu/14.2.rel1/binrel/arm-gnu-toolchain-14.2.rel1-darwin-x86_64-arm-none-eabi.tar.xz",
+          "hashes": [
+            {
+              "alg": "SHA-256",
+              "content": "2d9e717dd4f7751d18936ae1365d25916534105ebcb7583039eff1092b824505"
+            }
+          ]
+        },
+        {
+          "type": "distribution",
+          "url": "https://developer.arm.com/-/media/Files/downloads/gnu/14.2.rel1/binrel/arm-gnu-toolchain-14.2.rel1-aarch64-arm-none-eabi.tar.xz",
+          "hashes": [
+            {
+              "alg": "SHA-256",
+              "content": "87330bab085dd8749d4ed0ad633674b9dc48b237b61069e3b481abd364d0a684"
+            }
+          ]
+        },
+        {
+          "type": "distribution",
+          "url": "https://developer.arm.com/-/media/Files/downloads/gnu/14.2.rel1/binrel/arm-gnu-toolchain-14.2.rel1-x86_64-arm-none-eabi.tar.xz",
+          "hashes": [
+            {
+              "alg": "SHA-256",
+              "content": "62a63b981fe391a9cbad7ef51b17e49aeaa3e7b0d029b36ca1e9c3b2a9b78823"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "dependencies": [
+    {
+      "ref": "alif-e8-images",
+      "dependsOn": [
+        "alif-ensemble-dfp",
+        "cmsis",
+        "cmsis-dsp",
+        "ethos-u-core-driver",
+        "executorch",
+        "flatbuffers",
+        "toolchain"
+      ]
+    }
+  ]
+}

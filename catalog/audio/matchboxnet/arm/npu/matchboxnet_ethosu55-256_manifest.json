@@ -1,0 +1,50 @@
+{
+  "model": "matchboxnet",
+  "description": "ExecuTorch ARM Ethos-U55 int8 lowering of matchboxnet (PT2E per-channel), compiled for the 256-MAC configuration. One delegated partition covers the whole graph; the only operators left on the Cortex-M55 are the input quantize and the output dequantize. npu_ops is the whole-graph delegated node count from ExecuTorch's delegation info. cpu_ops is the kernel calls the Cortex-M55 executes per inference, the quantize boundary included, and cpu_compute_ops is that count without the boundary. vela_within_partition is Vela's own count inside the partitions it compiled, which cannot see anything the partitioner did not hand it.",
+  "vela": {
+    "accelerator": "ethos-u55-256",
+    "system_config": "Ethos_U55_High_End_Embedded",
+    "memory_mode": "Shared_Sram",
+    "npu_ops": 110,
+    "delegated_subgraphs": 1,
+    "vela_within_partition": {
+      "npu_ops": 41,
+      "cpu_ops": 0
+    },
+    "cpu_ops": 2,
+    "cpu_compute_ops": 0,
+    "cpu_compute_operators": [],
+    "partitions": 1
+  },
+  "sizes": {
+    "cmd_stream_bytes": 18244,
+    "weights_bytes": 83072,
+    "arena_bytes": 42496,
+    "runtime_bytes": 41625,
+    "sram_bytes": 185437,
+    "nvm_bytes": 101316
+  },
+  "input_shape": [
+    1,
+    64,
+    128
+  ],
+  "resolved_via": "class:MatchboxNet+matchboxnet_3x1x64.pt",
+  "weights_digest": "sd1:5df6519b52ffb66e0291ecce767b970baf8c3f1e0498031692b3078a111a8451",
+  "calibration": {
+    "source": "speech_commands",
+    "chain": "demo.compute_mel(demo.load_audio(path))",
+    "n": 256,
+    "note": "Speech Commands v2 official train list (CC BY 4.0), class-stratified over the twelve outputs: one-second windows, per class the train files sorted by path and every k-th taken; silence windows cut from the corpus background-noise recordings; no file or speaker from the validation or test list"
+  },
+  "toolchain": {
+    "executorch": "1.2.0",
+    "torch": "2.11.0",
+    "vela": "5.2.0"
+  },
+  "weights_digest_source": "state_dict",
+  "quantization": {
+    "activations": "int8"
+  },
+  "program_sha256": "ede13f707d268611d8003340b4ad28c1279c06008f5c2fedf9b121b5ae722167"
+}

@@ -1,0 +1,48 @@
+{
+  "model": "fastenhancer",
+  "description": "ExecuTorch ARM Ethos-U85 int8 lowering of fastenhancer (PT2E per-channel), one call per 256-sample hop. The input is one flat tensor of the compressed spectrum and the three GRU states, the output one flat tensor of the complex mask and the three new states. One delegated partition covers the whole graph; the only operators left on the Cortex-M55 are the input quantize and the output dequantize. The GRUs run written out as fully connected, sigmoid, tanh, mul, sub and add, and the decoder's stride-4 transposed convolution runs as a stride-1 convolution with its four output phases interleaved, both exact in fp32. npu_ops is the whole-graph delegated node count from ExecuTorch's delegation info. cpu_ops is the kernel calls the Cortex-M55 executes per inference, the quantize boundary included, and cpu_compute_ops is that count without the boundary. vela_within_partition is Vela's own count inside the partitions it compiled, which cannot see anything the partitioner did not hand it.",
+  "vela": {
+    "accelerator": "ethos-u85-256",
+    "system_config": "Ethos_U85_SYS_Flash_High",
+    "memory_mode": "Sram_Only",
+    "npu_ops": 839,
+    "delegated_subgraphs": 1,
+    "vela_within_partition": {
+      "npu_ops": 173,
+      "cpu_ops": 0
+    },
+    "cpu_ops": 2,
+    "cpu_compute_ops": 0,
+    "cpu_compute_operators": [],
+    "partitions": 1
+  },
+  "sizes": {
+    "cmd_stream_bytes": 22600,
+    "weights_bytes": 301520,
+    "arena_bytes": 64192,
+    "runtime_bytes": 34821,
+    "sram_bytes": 423133,
+    "nvm_bytes": 324120
+  },
+  "input_shape": [
+    1,
+    5696
+  ],
+  "quantization": {
+    "activations": "int8"
+  },
+  "weights_digest": "sd1:32f50e9fbda257a98775aa05e5fb74fdebcb7d9a5b32c49c73e5e878a631f469",
+  "weights_digest_source": "state_dict",
+  "calibration": {
+    "source": "librispeech_x_fsd50k_cc0",
+    "chain": "python/model.py compute_features -> packed IFM, states carried hop to hop from zero",
+    "n": 512,
+    "note": "16 two-second mixtures, LibriSpeech train-clean-100 (CC BY 4.0) speech over FSD50K CC0 train-bucket noise at 0, 5, 10 or 15 dB SNR, peak-normalised, 32 hops each with the GRU states the streaming loop carries; no speaker or Freesound uploader from any evaluation set"
+  },
+  "toolchain": {
+    "executorch": "1.2.0",
+    "torch": "2.11.0",
+    "vela": "5.2.0"
+  },
+  "program_sha256": "4199b94be4a43888348a23c389c9283411d8e5bfdf96413c5feba16f68404aea"
+}

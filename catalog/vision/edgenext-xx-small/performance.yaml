@@ -1,0 +1,79 @@
+# Generated. Edit metadata.yaml, not this file.
+format: 3
+latency:
+- program: arm/npu/edgenext-xx-small_ethosu85.pte
+  program_sha256: a3527251c4c8c80387960cf3f4f3b28c2dfb547228dfd832ce1efc7fb37f0cf3
+  npu: ethos-u85-256
+  measured_on: silicon
+  device: alif-e8
+  scope: whole_call
+  clock_mhz: 400
+  cycles: {npu: null, cpu: null, call: 6706085}
+  ms: 16.765
+  calls: 10
+  input: input/golden-retriever.jpg
+  memory_layout: full8
+- program: arm/npu/edgenext-xx-small_ethosu85.pte
+  program_sha256: a3527251c4c8c80387960cf3f4f3b28c2dfb547228dfd832ce1efc7fb37f0cf3
+  npu: ethos-u85-256
+  measured_on: silicon
+  device: alif-e8
+  scope: npu_only
+  clock_mhz: 400
+  cycles: {npu: 5664560, cpu: null, call: null}
+  ms: 14.161
+  calls: 4
+  placement: sram_staged
+  reference_check: {result: bit-exact, elements: 4000, inputs: 4}
+accuracy:
+- id: top1_family_accuracy
+  metric: Top-1 family match
+  model: fp32
+  value: 0.7
+  data: the 10 bundled photographs, not ImageNet; top-1 names the subject's class family
+  n: 10
+  measured_on: host
+  source: measured
+  headline: true
+  baselines:
+  - {name: always the cat family, value: 0.2, beats: true}
+  - {name: random initialisation, value: 0.0, beats: true}
+- id: top5_family_accuracy
+  metric: Top-5 family match
+  model: fp32
+  value: 0.8
+  data: the 10 bundled photographs, not ImageNet; top-5 holds the subject's class family
+  n: 10
+  measured_on: host
+  source: measured
+  headline: false
+- id: top1_upstream
+  metric: Top-1 accuracy
+  unit: percent
+  model: fp32
+  value: 71.132
+  data: ImageNet-1K validation at 256x256 (crop 0.9), as timm reports it; the entry ships 224x224
+  n: 50000
+  measured_on: host
+  source: upstream
+  headline: false
+- id: top5_upstream
+  metric: Top-5 accuracy
+  unit: percent
+  model: fp32
+  value: 90.042
+  data: ImageNet-1K validation at 256x256 (crop 0.9), as timm reports it; the entry ships 224x224
+  n: 50000
+  measured_on: host
+  source: upstream
+  headline: false
+- id: top1_agreement_u85
+  metric: Top-1 agreement with fp32
+  model: arm/npu/edgenext-xx-small_ethosu85.pte
+  value: 0.5941
+  data: 2,503 Open Images V7 test photos outside calibration, host-side int8 graph
+  n: 2503
+  measured_on: host
+  source: measured
+  headline: false
+  verdict: degraded

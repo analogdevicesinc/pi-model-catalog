@@ -1,0 +1,114 @@
+{
+  "contract": 2,
+  "entry": "vision/l2cs-gaze",
+  "image": "l2cs-gaze_alif-e8.elf",
+  "image_sha256": "e0c38f21b2e4f0623e1a26058fae02f1e99f69a50f87b250230a6303ff2e2c92",
+  "pte": "arm/npu/l2cs-gaze_ethosu85.pte",
+  "pte_sha256": "6ab9839a3f3e306310f88d966e31bff43a9ade88a0a53a1d8c7294d015a6d3b6",
+  "pte_bytes": 86304,
+  "npu": "u85",
+  "target": {
+    "board": "Alif DK-E8",
+    "core": "Cortex-M55 HP",
+    "npu": "Ethos-U85-256",
+    "jlink_device": "AE822FA0E5597LS0_M55_HP"
+  },
+  "memory_map": "zoneAB",
+  "needs_sram1": false,
+  "memory": {
+    "map": "zoneAB",
+    "mailbox": 536870912,
+    "pte": 33685504,
+    "input_start": 33837952,
+    "input_end": 34799616,
+    "zone_b_start": 35651584,
+    "zone_b_end": 37748736,
+    "stack_top": 537919488,
+    "bulk_bytes": 66112,
+    "method_pool": 765952,
+    "temp_pool": 1007616,
+    "output_cap": 307200,
+    "output_reserve": 65536
+  },
+  "sections": {
+    ".vectors": {
+      "size": 1984,
+      "addr": 0
+    },
+    ".text": {
+      "size": 67904,
+      "addr": 1984
+    },
+    ".rodata": {
+      "size": 27300,
+      "addr": 536875008
+    },
+    ".ARM.exidx": {
+      "size": 8,
+      "addr": 536902308
+    },
+    ".data": {
+      "size": 504,
+      "addr": 536902320
+    },
+    ".bss": {
+      "size": 778656,
+      "addr": 536902840
+    },
+    ".e8_bulk": {
+      "size": 66112,
+      "addr": 33771840
+    },
+    ".heap": {
+      "size": 65536,
+      "addr": 537681496
+    },
+    ".stack": {
+      "size": 131072,
+      "addr": 537788416
+    },
+    ".model_pte": {
+      "size": 86336,
+      "addr": 33685504
+    }
+  },
+  "program": {
+    "planned_bytes": 752640,
+    "scratch_bytes": 1003520,
+    "ethosu_delegates": 1,
+    "cpu_operators": []
+  },
+  "run": {
+    "input_kind": "rgb888",
+    "default_input": "input/synth_gaze_p+00_y-45.png",
+    "timeout_s": 60,
+    "prescale": {
+      "resize": "fixed",
+      "size": [
+        224,
+        224
+      ],
+      "filter": "bilinear"
+    }
+  },
+  "defines": {},
+  "cmake_defines": {},
+  "cmake_vars": {},
+  "bulk_sources": [
+    "pre_post.c"
+  ],
+  "sources": {
+    "arm/app.c": "2292d71b000c1b257e11c14b9ff7dc6d1fb86086059d8f3edfeaafdda07366a9",
+    "arm/pre_post.c": "0108a5fd7effd7658303ed4a29e852f4ec083698ae350803ff25fd05462b234a"
+  },
+  "build_inputs_sha256": "c4fb458553a3c5129c3cc56fddfc116911bc641a26ed0b5387f51794680bd1fd",
+  "tools": {
+    "gcc": "arm-none-eabi-gcc 14.2.1 (Arm GNU Toolchain 14.2.rel1)",
+    "executorch_version": "1.4.0a0",
+    "executorch_commit": "45fe55c49c70a5fc741833eeb99fb023ffb4646f",
+    "ethos_u_driver_commit": "03567073fe2b9802c0bd73f9534da6f8a03924d1",
+    "cmsis": "ARM::CMSIS 6.3.0",
+    "dfp": "AlifSemiconductor::Ensemble 2.1.0",
+    "flatc": "flatc version 24.3.25"
+  }
+}

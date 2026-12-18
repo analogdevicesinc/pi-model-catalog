@@ -1,0 +1,67 @@
+MIT License
+
+Copyright (c) 2026 Analog Devices, Inc.
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+
+The MIT grant above covers the code, the build files, the documentation, the
+weights in weights/pitch_cnn.pth and the programs built from them in arm/.
+
+Training-data attribution
+-------------------------
+
+The weights and the int8 programs were trained on, and calibrated with, audio
+whose licences allow commercial use; the Creative Commons Attribution sources
+are credited here and, item by item for Freesound, in NOTICE.
+
+- NSynth (J. Engel, C. Resnick, A. Roberts, S. Dieleman, D. Eck, K. Simonyan,
+  M. Norouzi, "Neural Audio Synthesis of Musical Notes with WaveNet
+  Autoencoders", ICML 2017, https://magenta.tensorflow.org/datasets/nsynth),
+  Creative Commons Attribution 4.0 International
+  (https://creativecommons.org/licenses/by/4.0/): train-split notes.
+- LibriSpeech (V. Panayotov, G. Chen, D. Povey, S. Khudanpur, "LibriSpeech: an
+  ASR corpus based on public domain audio books", ICASSP 2015,
+  https://www.openslr.org/12), Creative Commons Attribution 4.0 International:
+  train-clean-100 speech, analysed and resynthesised with the WORLD vocoder.
+- CSTR VCTK Corpus 0.92 (J. Yamagishi, C. Veaux, K. MacDonald, University of
+  Edinburgh, https://datashare.ed.ac.uk/handle/10283/3443), Creative Commons
+  Attribution 4.0 International: speech of the training speakers, analysed and
+  resynthesised with the WORLD vocoder.
+- FSD50K (E. Fonseca, X. Favory, J. Pons, F. Font, X. Serra, "FSD50K: an Open
+  Dataset of Human-Labeled Sound Events", IEEE/ACM TASLP 2022,
+  https://zenodo.org/records/4060432): only the clips whose own licence is CC0
+  1.0 or Creative Commons Attribution, as additive noise and unvoiced examples.
+  The Freesound users and sound ids of every CC BY clip are listed in NOTICE.
+- RIRS_NOISES simulated room impulse responses (T. Ko, V. Peddinti, D. Povey,
+  M. L. Seltzer, S. Khudanpur, ICASSP 2017, https://www.openslr.org/28), Apache
+  License 2.0, convolved at training time.
+
+Bundled samples in input/:
+
+- speech_voiced.wav is LibriSpeech dev-clean utterance 1272-135031-0011, and
+  speakerA_take1.wav, speakerA_take2.wav, speakerB_take1.wav and
+  speakerB_take2.wav are the first 5 s of LibriSpeech test-clean utterances
+  1089-134691-0023, 1089-134691-0008, 121-121726-0000 and 121-127105-0033
+  (V. Panayotov, G. Chen, D. Povey, S. Khudanpur, "LibriSpeech: an ASR corpus
+  based on public domain audio books", ICASSP 2015, https://www.openslr.org/12),
+  Creative Commons Attribution 4.0 International
+  (https://creativecommons.org/licenses/by/4.0/), over public-domain LibriVox
+  recordings.
+- pitch_tone.wav and music_tonal.wav are synthesised and carry no third-party
+  material.

@@ -1,0 +1,60 @@
+{
+  "model": "xlsr",
+  "description": "ExecuTorch ARM Ethos-U85 int8 lowering of xlsr (PT2E per-channel). One delegated partition covers the whole graph; the only operator left on the Cortex-M55 is the input quantize, and the method returns the upscaled image as int8 codes whose scale and zero point are under `outputs`. npu_ops is the whole-graph delegated node count from ExecuTorch's delegation info. cpu_ops is the kernel calls the Cortex-M55 executes per inference, the quantize boundary included, and cpu_compute_ops is that count without the boundary.",
+  "vela": {
+    "accelerator": "ethos-u85-256",
+    "system_config": "Ethos_U85_SYS_Flash_High",
+    "memory_mode": "Sram_Only",
+    "npu_ops": 74,
+    "delegated_subgraphs": 1,
+    "cpu_ops": 1,
+    "cpu_compute_ops": 0,
+    "cpu_compute_operators": [],
+    "partitions": 1
+  },
+  "sizes": {
+    "cmd_stream_bytes": 3584,
+    "weights_bytes": 45696,
+    "arena_bytes": 4980736,
+    "runtime_bytes": 835584,
+    "sram_bytes": 5865600,
+    "nvm_bytes": 49280
+  },
+  "input_shape": [
+    1,
+    3,
+    128,
+    128
+  ],
+  "outputs": [
+    {
+      "name": "image",
+      "shape": [
+        1,
+        3,
+        512,
+        512
+      ],
+      "dtype": "int8",
+      "scale": 0.004946368280798197,
+      "zero_point": -107
+    }
+  ],
+  "resolved_via": "onnx+fold_qdq_rawhead:none",
+  "weights_digest": "sd1:33385175d018fdfe0f888300db9e2f3c9d48e16a214b95c9a31dc1f79a06fd18",
+  "weights_digest_source": "onnx:weights/xlsr_w8a8.onnx",
+  "weights_digest_basis": "byte-identical reproduction",
+  "calibration": {
+    "source": "open_images_v7",
+    "chain": "demo.py degradation: centre square crop, bicubic 512x512, area 128x128, RGB / 255",
+    "n": 200,
+    "note": "200 Open Images V7 training-subset photographs (CC BY 2.0, one per Flickr author, credited in NOTICE), each degraded to the 128x128 tile python/demo.py feeds the model; disjoint by image and by author from every photograph the int8 programs are scored on"
+  },
+  "io_boundary": "int8",
+  "toolchain": {
+    "executorch": "1.2.0",
+    "torch": "2.11.0",
+    "vela": "5.2.0"
+  },
+  "program_sha256": "a2a848c5581f3a1ccec2396c6480e505585899bea763ed0f1b5f95e0cea3a7f3"
+}

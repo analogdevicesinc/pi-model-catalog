@@ -1,0 +1,68 @@
+format: 3
+id: sensor/tinierhar
+name: TinierHAR
+headline: Six-class human activity recognition from a 6-axis IMU
+description: Depthwise-separable 1D convolutions and a GRU classify each standardised 128-sample window of accelerometer and gyroscope data.
+intended_use: Recognising everyday physical activities from a wearable accelerometer and gyroscope.
+shows: The whole graph, GRU unrolled, runs on the Ethos-U85 from on-chip SRAM and on both Ethos-U55s.
+domain: sensor
+task: har
+architecture: dw-conv-gru
+framework: pytorch
+input:
+  type: imu
+  shape: [1, 6, 128]
+  sample_rate: 50
+  channels: 6
+  features:
+    window_ms: 2560
+    channel_order: [ax, ay, az, gx, gy, gz]
+    normalisation: per-channel, per-window standardisation
+  description: 128 samples of body acceleration and angular rate, standardised per channel per window
+output:
+  type: class-score
+  classes: [walking, walking_upstairs, walking_downstairs, sitting, standing, laying]
+  description: logits over the six activities for one window
+post_processing: The Cortex-M55 standardises each channel of the window, then takes the softmax argmax.
+streaming:
+  frame_ms: 2560.0
+  hop_ms: 1280.0
+quantization:
+  weights: fp32
+  scheme: ptq
+license:
+  spdx: MIT
+  url: https://opensource.org/licenses/MIT
+  tier: commercial
+attribution: {kind: developed}
+upstream:
+  source: trained
+  paper: https://arxiv.org/abs/2507.07949
+  weights: trained-here
+  weights_note: Trained on KU-HAR, HHAR and WISDM, six activities, split by subject.
+  training_corpora:
+  - {corpus: ku_har, reached: here}
+  - {corpus: hhar, reached: here}
+  - {corpus: wisdm, reached: here}
+samples:
+- {filename: walking.csv, label: 'Walking, KU-HAR', default: true}
+- {filename: downstairs.csv, label: Walking downstairs}
+- {filename: laying.csv, label: Laying}
+- {filename: sitting.csv, label: Sitting}
+- {filename: standing.csv, label: Standing}
+- {filename: upstairs.csv, label: Walking upstairs}
+- {filename: walking_hhar.csv, label: 'Walking, HHAR'}
+limitations:
+- Balanced accuracy on unseen subjects is under its design target (78%); sitting and standing hold most errors.
+- Low-passing input at 9 Hz drops balanced accuracy by more than the 3-point design allowance, mostly laying.
+- Trained on phones at the waist or in a trouser pocket; wrist, hand and bag placements are not measured.
+- Laying comes from one corpus and stairs mostly from one; no cross-corpus figure is published.
+- Standardisation makes a still or dead sensor read as sitting; a transition takes its dominant label.
+references:
+- "Bian et al., TinierHAR: Towards Ultra-Lightweight Deep Learning Models for Efficient Human Activity Recognition on Edge Devices, 2025, arXiv 2507.07949."
+- "Sikder and Nahid, KU-HAR: An open dataset for heterogeneous human activity recognition, Pattern Recognition Letters 146, 2021 (data CC BY 4.0)."
+- "Stisen et al., Smart Devices are Different: Assessing and Mitigating Mobile Sensing Heterogeneities for Activity Recognition, ACM SenSys 2015 (HHAR, CC BY 4.0)."
+- Weiss, WISDM Smartphone and Smartwatch Activity and Biometrics Dataset, UCI Machine Learning Repository, 2019 (CC BY 4.0).
+related: []
+tags: [always-on, wearable, low-power, imu]
+status: built

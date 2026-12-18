@@ -1,0 +1,124 @@
+# Generated. Edit metadata.yaml, not this file.
+format: 3
+latency:
+- program: arm/npu/deepfilternet3_ethosu85.pte
+  program_sha256: 7a80c8db0e87b5e88c902801934a76bfd68431f0c1956a99d20370dea4da75d0
+  npu: ethos-u85-256
+  measured_on: silicon
+  device: alif-e8
+  scope: whole_call
+  clock_mhz: 400
+  cycles: {npu: null, cpu: null, call: 570014}
+  ms: 1.425
+  calls: 10
+  input: input/speech_noisy_48k.wav
+  memory_layout: full8
+- program: arm/npu/deepfilternet3_ethosu85.pte
+  program_sha256: 7a80c8db0e87b5e88c902801934a76bfd68431f0c1956a99d20370dea4da75d0
+  npu: ethos-u85-256
+  measured_on: silicon
+  device: alif-e8
+  scope: npu_only
+  clock_mhz: 400
+  cycles: {npu: 507985, cpu: null, call: null}
+  ms: 1.27
+  calls: 4
+  placement: sram_staged
+  reference_check: {result: bit-exact, elements: 13956, inputs: 4}
+accuracy:
+- id: si_sdri
+  metric: SI-SDR improvement
+  unit: dB
+  model: fp32
+  value: 8.9040
+  data: LibriSpeech test-clean x FSD50K eval-split noise, -5 to 15 dB, 16 kHz upsampled to 48 kHz, out of corpus
+  n: 300
+  measured_on: host
+  source: measured
+  headline: true
+  baselines:
+  - {name: passthrough, value: 0.0, beats: true}
+  - {name: random initialisation, value: -24.8659, beats: true}
+  - {name: 'Wiener mask, whole clip', value: 0.1715, beats: true}
+- id: fp32_pesq_wb_improvement
+  metric: PESQ-wb improvement
+  model: fp32
+  value: 0.816
+  data: LibriSpeech test-clean x FSD50K eval-split noise, -5 to 15 dB, 16 kHz upsampled to 48 kHz, out of corpus
+  n: 300
+  measured_on: host
+  source: measured
+  headline: true
+- id: si_sdr_out
+  metric: SI-SDR
+  unit: dB
+  model: fp32
+  value: 13.9370
+  data: LibriSpeech test-clean x FSD50K eval-split noise, -5 to 15 dB, 16 kHz upsampled to 48 kHz, out of corpus
+  n: 300
+  measured_on: host
+  source: measured
+  headline: false
+  baselines:
+  - {name: passthrough, value: 5.0330, beats: true}
+- id: pct_improved
+  metric: Clips improved
+  unit: percent
+  model: fp32
+  value: 97.0000
+  data: LibriSpeech test-clean x FSD50K eval-split noise, -5 to 15 dB, 16 kHz upsampled to 48 kHz, out of corpus
+  n: 300
+  measured_on: host
+  source: measured
+  headline: false
+- id: si_sdri_bundled
+  metric: SI-SDR improvement
+  unit: dB
+  model: fp32
+  value: 3.69
+  data: bundled clip input/speech_noisy_48k.wav
+  n: 1
+  measured_on: host
+  source: measured
+  headline: false
+- id: int8_pesq_wb_improvement
+  metric: PESQ-wb improvement
+  model: arm/npu/deepfilternet3_ethosu85.pte
+  value: 0.753
+  data: LibriSpeech test-clean x FSD50K eval-split noise, -5 to 15 dB, 16 kHz upsampled to 48 kHz, out of corpus
+  n: 300
+  measured_on: host
+  source: measured
+  headline: true
+  verdict: usable
+  vs_fp32: fp32_pesq_wb_improvement
+- id: si_sdr_db
+  metric: SI-SDR
+  unit: dB
+  model: arm/npu/deepfilternet3_ethosu85.pte
+  value: 13.58
+  data: LibriSpeech test-clean x FSD50K eval-split noise, -5 to 15 dB, 16 kHz upsampled to 48 kHz, out of corpus, hop by hop with state carried
+  n: 300
+  measured_on: host
+  source: measured
+  headline: false
+  verdict: usable
+  vs_fp32: si_sdr_out
+- id: pesq_wb
+  metric: PESQ-wb
+  model: arm/npu/deepfilternet3_ethosu85.pte
+  value: 2.274
+  data: LibriSpeech test-clean x FSD50K eval-split noise, -5 to 15 dB, 16 kHz upsampled to 48 kHz, out of corpus, hop by hop with state carried
+  n: 300
+  measured_on: host
+  source: measured
+  headline: false
+- id: stoi
+  metric: STOI
+  model: arm/npu/deepfilternet3_ethosu85.pte
+  value: 0.9127
+  data: LibriSpeech test-clean x FSD50K eval-split noise, -5 to 15 dB, 16 kHz upsampled to 48 kHz, out of corpus, hop by hop with state carried
+  n: 300
+  measured_on: host
+  source: measured
+  headline: false

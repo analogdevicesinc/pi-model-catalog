@@ -1,0 +1,53 @@
+format: 3
+id: robotics/quadruped-rl-policy
+name: Quadruped RL Policy
+headline: Actor network of a PPO locomotion agent for the MuJoCo Ant
+description: The deterministic actor of a PPO agent, a 112-64-64-8 MLP, maps one observation to eight joint torques; the agent's observation normalizer is not included.
+intended_use: Demonstrating a learned locomotion policy for a simulated four-legged robot on an embedded NPU.
+shows: A control-loop policy runs whole on every NPU, the Ethos-U85 program from on-chip SRAM, far inside a 20 Hz step.
+domain: robotics
+task: policy
+architecture: mlp
+framework: onnx
+input:
+  type: observation
+  shape: [1, 112]
+  features:
+    dtype: float32
+    normalization: none
+  description: raw Ant observation fed without the agent's VecNormalize scaling, which the upstream policy was trained behind
+output:
+  type: action
+  shape: [1, 8]
+  description: eight joint torque commands, hip and ankle per leg, in [-1, 1] after clipping
+post_processing: The Cortex-M55 assembles the observation vector, then clips the commands to the actuator limits.
+streaming:
+  frame_ms: 50.0
+  hop_ms: 50.0
+  budget_ms: 50.0
+quantization:
+  weights: int8-dynamic
+  scheme: ptq
+  calibration: generator
+license:
+  spdx: MIT
+  url: https://opensource.org/license/mit
+  tier: commercial
+  note: MIT as published in DLR-RM/rl-trained-agents (ppo/Ant-v3_1); the Hugging Face copy sb3/ppo-Ant-v3 has identical actor tensors and states no licence.
+upstream:
+  source: https://github.com/DLR-RM/rl-trained-agents
+  weights: upstream-pretrained
+  weights_note: Actor of the RL-Zoo PPO Ant-v3 agent, extracted unmodified, without its VecNormalize observation scaling.
+  training_corpora: []
+samples:
+- {filename: observations.npy, label: "Closed-loop rollout after warm-up", default: true}
+- {filename: observations_startup.npy, label: "Closed-loop rollout from reset"}
+limitations:
+- Simulator policy, not transferred to a real robot; retrain for your morphology and sensors before deployment.
+- No locomotion reward is measured; accuracy is agreement with the fp32 actor's commands.
+- Lacks the agent's observation normalizer, so it is not the upstream control law; bad inputs are not rejected.
+- int8 error is largest on fast joint-velocity steps, in the int8 checkpoint and in the NPU programs.
+- Bundled rollouts are this un-normalized actor's own closed-loop states, not the upstream agent's gait.
+related: []
+tags: [policy, locomotion, quadruped, rl, edge]
+status: built

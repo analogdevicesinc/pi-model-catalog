@@ -1,0 +1,69 @@
+format: 3
+id: audio/matchboxnet
+name: MatchboxNet-3x2x64
+headline: Twelve-class keyword spotting on Speech Commands v2
+description: NVIDIA's MatchboxNet 1D time-channel separable CNN classifies one second of 64-band log-mel into ten keywords, unknown or silence.
+intended_use: Spotting a small fixed set of spoken command words in a one-second audio window.
+shows: The whole network runs on the Ethos-U85 from on-chip SRAM once per 1 s window, and whole on both Ethos-U55s.
+domain: audio
+task: keyword-spotting
+architecture: matchboxnet-3x2x64
+framework: pytorch
+input:
+  type: audio
+  shape: [1, 64, 128]
+  sample_rate: 16000
+  channels: 1
+  features:
+    representation: mel
+    window_ms: 1000
+    n_mels: 64
+    n_fft: 512
+    hop_length: 320
+    frames: 49
+  description: 64-band log-mel of 1 s at 16 kHz, 49 frames at a 20 ms hop padded to 128 with the log floor
+output:
+  type: class-score
+  classes: ['yes', 'no', up, down, left, right, 'on', 'off', stop, go, unknown, silence]
+  description: 12 class scores, ten keywords plus unknown and silence
+post_processing: The Cortex-M55 computes the 64-band log-mel front end and picks the top class from the 12 scores.
+streaming:
+  frame_ms: 1000.0
+  hop_ms: 1000.0
+quantization:
+  weights: fp32
+  scheme: ptq
+license:
+  spdx: Apache-2.0
+  url: https://www.apache.org/licenses/LICENSE-2.0
+  tier: commercial
+upstream:
+  source: https://github.com/NVIDIA/NeMo
+  paper: https://arxiv.org/abs/2004.08531
+  weights: trained-here
+  weights_note: Trained here on Speech Commands v2 (CC BY 4.0), 12 classes, through the shipped log-mel front end.
+  training_corpora:
+  - {corpus: speech_commands, reached: here}
+samples:
+- {filename: real_yes.wav, label: Keyword 'yes' (recorded), default: true}
+- {filename: real_no.wav, label: Keyword 'no' (recorded)}
+- {filename: sc_yes.wav, label: "Keyword 'yes' (second speaker)"}
+- {filename: sc_no.wav, label: "Keyword 'no' (second speaker)"}
+- {filename: sc_stop.wav, label: "Keyword 'stop' (second speaker)"}
+- {filename: sc_up.wav, label: "Keyword 'up' (second speaker)"}
+- {filename: synth_tone.wav, label: Synthetic tone (no speech)}
+- {filename: non_command_music.wav, label: Music (non-command)}
+- {filename: non_command_speech.wav, label: Speech (non-command)}
+limitations:
+- Scored on Speech Commands only; other microphones, distances and accents are not measured.
+- The keyword 'no' is weakest; silence recall is optimistic, scored on recordings training also used.
+- Always names a class and fires on music; all-zero input reads unknown, so gate on level or voice activity.
+- Non-overlapping 1 s blocks can miss a straddling keyword; for other keywords, replace the head and retrain.
+- Int8 scales come from 256 Speech Commands train windows; a hotter microphone clips the input, so recalibrate.
+references:
+- 'Majumdar and Ginsburg, MatchboxNet: 1D Time-Channel Separable Convolutional Neural Network Architecture for Speech Commands Recognition, INTERSPEECH 2020.'
+- "Warden, Speech Commands: A Dataset for Limited-Vocabulary Speech Recognition, arXiv preprint, 2018, arxiv.org/abs/1804.03209. CC BY 4.0."
+- "Panayotov et al., LibriSpeech: an ASR corpus based on public domain audio books, ICASSP 2015, openslr.org/12. CC BY 4.0, one demo sample."
+related: [audio/ds-cnn-s]
+tags: [demo-trained, mel, audio-kws, speech-commands]
+status: built

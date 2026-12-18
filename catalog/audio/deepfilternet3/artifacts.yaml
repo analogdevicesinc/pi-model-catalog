@@ -1,0 +1,64 @@
+# Generated. Edit metadata.yaml, not this file.
+format: 3
+model:
+  params: 2135484
+  macs: 5391744
+  act_peak_mb: 0.1276
+app:
+  state_bytes: 29724
+programs:
+- file: arm/npu/deepfilternet3_ethosu85.pte
+  sha256: 7a80c8db0e87b5e88c902801934a76bfd68431f0c1956a99d20370dea4da75d0
+  bytes: 2365040
+  npu: ethos-u85-256
+  clock_mhz: 400
+  quant: int8-sym-per-channel
+  input_shape:
+  - 1
+  - 2720
+  build_default: true
+  graph:
+    partitions: 1
+    npu_ops: 1845
+    cpu_ops: 2
+    cpu_compute_ops: 0
+    cpu_operators: []
+  memory:
+    mode: Sram_Only
+    arena: 70832
+    method: 17472
+    weights: 2314016
+    cmd_stream: 48640
+  fit:
+    verdict: 'yes'
+    placement: fits_as_shipped
+    on_chip_kb: 2394
+    external_ram: false
+  calibration:
+    source: corpus
+    n: 252
+  toolchain:
+    executorch: 1.2.0
+    vela: 5.2.0
+board_images:
+- board: alif-e8
+  image: arm/prebuilt/deepfilternet3_alif-e8.elf
+  sha256: eb9cf20fbc7277c011d554531b79866a14d9b1af9b9fbb07940525aaa5f30c0c
+  program: arm/npu/deepfilternet3_ethosu85.pte
+  memory_layout: full8
+  needs_full_sram: true
+files:
+- path: weights/dfn3/DeepFilterNet3/checkpoints/model_120.ckpt.best
+  sha256: 23b92884f63ccf54bb026014604625ab231657b6480df65db4095c4c171e6003
+  bytes: 8714073
+- path: weights/dfn3/DeepFilterNet3/config.ini
+  sha256: 415eb925d44990d938fb739f514aa3662c1ec0ea836cff044fa1291b82cb4290
+  bytes: 2067
+- path: arm/prebuilt/deepfilternet3-xnnpack.pte
+  sha256: b3a5fe9d24e3202078f5b5a111cea87a1b048d7602f2354efc5d6a671c585796
+  bytes: 8781060
+capabilities:
+- npu-whole-graph
+- fits-sram
+- streaming
+- real-time

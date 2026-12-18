@@ -1,0 +1,56 @@
+format: 3
+id: language/tiny-slm-e8
+name: TinyStories SLM
+headline: Continues the opening of a children's story, one token at a time
+description: A six-layer transformer whose per-layer embedding table, most of its parameters, stays in the DevKit's PSRAM and is read one row per token.
+intended_use: Demonstrating on-device text generation by continuing a simple children's story; not for chat, question answering or instructions.
+shows: A language model larger than the on-chip memory runs on the E8, the dense core on the Cortex-M55 with Helium and the output head on the Ethos-U85.
+domain: language
+task: causal-lm
+architecture: ple-transformer-6layer
+framework: pytorch
+input:
+  type: text
+  features:
+    tokenizer: ByteLevel BPE, 25,353 entries, weights/tokenizer.json, encoded on the host
+    eos_token_id: 0
+    max_seq_length: 256
+  description: the opening of a story as token ids; text is tokenized on the host
+output:
+  type: tokens
+  details:
+    vocab_size: 25353
+  description: one token id per step, sampled from the top 256 logits of the 25,353-row head; greedy by default
+post_processing: The Cortex-M55 runs the transformer layers with Helium, refines the head's candidate rows and samples the next token.
+quantization:
+  weights: int4-grouped-weights-int8-act
+  scheme: ptq
+license:
+  spdx: LicenseRef-ADI-SHAREALIKE-GENERAL
+  url: https://huggingface.co/slvDev/esp32-ai-tinystories/blob/main/LICENSE
+  tier: copyleft
+  note: Any distribution must comply with the applicable share-alike terms.
+upstream:
+  source: https://github.com/slvDev/esp32-ai
+  weights: upstream-pretrained
+  weights_note: Upstream checkpoint ple-cleandeploy-s0 trained on TinyStories, int4 with group size 128, shipped unmodified.
+  training_corpora:
+  - {corpus: tinystories, reached: upstream}
+  weights_hf_id: slvDev/esp32-ai-tinystories
+samples:
+- {filename: prompt_story.txt, label: Story opening, default: true}
+- {filename: prompt_park.txt, label: Tom and his dog}
+- {filename: prompt_cat.txt, label: The cat}
+notices:
+- 'Output of this model is AI-generated and may be inaccurate. The reference implementation marks each output in a machine-readable format as artificially generated using an `ai_generated: true` field in every result of the laptop demo and the DK-E8 runner. Do not remove or disable this marking.'
+limitations:
+- Writes TinyStories-style English only; no question answering, instructions or chat, and no safety tuning.
+- The weights do not fit on chip; a board without the DevKit's PSRAM, or with JP7 at 3.3 V, cannot run it.
+- The context is 256 positions, and the firmware does not re-prefill to continue past it.
+- Board and laptop greedy runs agree on a prefix; a near-tied token can then send them apart.
+- Perplexity is upstream's figure, not measured here. TinyStories is CDLA-Sharing-1.0 and is not redistributed.
+references:
+- Eldan and Li, TinyStories, How Small Can Language Models Be and Still Speak Coherent English?, arXiv 2023 (corpus CDLA-Sharing-1.0; upstream training only).
+- slvDev, esp32-ai, the upstream model and transformer runtime (MIT).
+tags: [language, causal-lm, per-layer-embeddings, tinystories, int4, psram, cortex-m55, helium, ethos-u85]
+status: built

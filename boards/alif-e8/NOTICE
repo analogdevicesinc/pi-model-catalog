@@ -1,0 +1,56 @@
+Third-party software in the DK-E8 images and in this directory
+
+The code in this directory is under the Apache License 2.0 (../LICENSE),
+except where a file below follows a vendor template under other terms.
+
+The prebuilt DK-E8 images (catalog/*/arm/prebuilt/*_alif-e8.elf), and every
+image build.py writes, contain code from the Alif Semiconductor Ensemble pack
+listed below. That code is under the Alif Semiconductor Software License
+Agreement, whose text is in LICENSE-ALIF-SLA.txt next to this file; it
+permits use only on Alif Semiconductor devices.
+
+build.py fetches the following into deps/; nothing of them is stored here.
+build.py compiles parts of them into each image. sbom.cdx.json next to this
+file lists the same components in CycloneDX format, with each download's URL
+and sha256:
+
+  ExecuTorch (commit 45fe55c49c70a5fc741833eeb99fb023ffb4646f)
+      BSD-3-Clause, Copyright Meta Platforms, Inc. and affiliates.
+  Arm Ethos-U core driver (commit 03567073fe2b9802c0bd73f9534da6f8a03924d1)
+      Apache-2.0, Copyright Arm Limited and/or its affiliates.
+  FlatBuffers 24.3.25 (headers; flatc generates the program schema headers)
+      Apache-2.0, Copyright Google Inc.
+  CMSIS 6.3.0 (CMSIS-Core headers)
+      Apache-2.0, Copyright Arm Limited.
+  CMSIS-DSP 1.16.0 (used by audio/efficientat-mn04, audio/gtcrn and audio/whisper-tiny-en)
+      Apache-2.0, Copyright Arm Limited.
+  Alif Semiconductor Ensemble device-family pack 2.1.0 (system, clock, MPU and
+  vector sources; device configuration headers; in an image that keeps files
+  in the PSRAM, the OSPI, OSPI PSRAM XIP and pin configuration drivers)
+      Copyright Alif Semiconductor, under the Alif Semiconductor Software
+      License Agreement (LICENSE-ALIF-SLA.txt), which permits use only on
+      Alif Semiconductor devices.
+  Arm GNU Toolchain 14.2.rel1 (newlib-nano and libstdc++ linked into each image)
+      newlib: BSD-style licences; libstdc++/libgcc: GPLv3 with the GCC Runtime
+      Library Exception.
+
+Files in this directory that follow a vendor template:
+
+  firmware/link/e8_hp_sample.ld
+      The section layout (copy table, TLS, init/fini arrays, exception
+      index) follows Device/core/rtss_hp/linker/linker_gnu_tcm.ld.src in
+      the Alif Ensemble pack 2.1.0. That file is the Arm CMSIS GCC linker
+      template, Copyright (c) 2021 Arm Limited, Apache-2.0, as ported by
+      Alif Semiconductor, Copyright (C) 2023 Alif Semiconductor, under the
+      Alif Semiconductor Software License Agreement (LICENSE-ALIF-SLA.txt).
+      The file carries both notices and is under their terms, not under the
+      Apache License 2.0. The memory map (the generated e8fw_memory.ld) and
+      the image's own sections are written for this image.
+  firmware/rte/RTE_Components.h, firmware/rte/Pre_Include_Global.h
+      Equivalent to the files csolution generates for a project using the
+      Alif Ensemble device and the Ethos-U core driver.
+  firmware/hal/e8fw_startup.c
+      Replaces the pack's startup.c; written for this image.
+  firmware/psram/e8fw_psram.c
+      Drives the pack's OSPI PSRAM XIP driver and supplies its device
+      initialisation for the DevKit's APS512XXN PSRAM; written for this image.

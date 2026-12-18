@@ -1,0 +1,166 @@
+# Generated. Edit metadata.yaml, not this file.
+format: 3
+latency:
+- program: arm/npu/yolov11n_256_ethosu85.pte
+  program_sha256: 48598e7a807c9df55b21d36c513556d8d1b24c666818f47e8034249d962cab25
+  npu: ethos-u85-256
+  measured_on: silicon
+  device: alif-e8
+  scope: npu_only
+  clock_mhz: 400
+  cycles: {npu: 2875800, cpu: null, call: null}
+  ms: 7.189
+  calls: 1
+  placement: sram_staged
+  reference_check: {result: bit-exact, elements: 193536, inputs: 1}
+- program: arm/npu/yolov11n_256_ethosu85.pte
+  program_sha256: 48598e7a807c9df55b21d36c513556d8d1b24c666818f47e8034249d962cab25
+  npu: ethos-u85-256
+  measured_on: fvp
+  device: corstone-fvp
+  scope: whole_call
+  clock_mhz: 400
+  cycles: {npu: 2802320, cpu: 222999, call: null}
+  ms: 7.563
+- program: arm/npu/yolov11n_320_ethosu85.pte
+  program_sha256: e983afbb4d6b186cfbd4ac436436a3e36422e032d412307f56d43d3a6e7b07ad
+  npu: ethos-u85-256
+  measured_on: silicon
+  device: alif-e8
+  scope: npu_only
+  clock_mhz: 400
+  cycles: {npu: 4631231, cpu: null, call: null}
+  ms: 11.578
+  calls: 1
+  placement: sram_staged
+  reference_check: {result: bit-exact, elements: 302400, inputs: 1}
+- program: arm/npu/yolov11n_320_ethosu85.pte
+  program_sha256: e983afbb4d6b186cfbd4ac436436a3e36422e032d412307f56d43d3a6e7b07ad
+  npu: ethos-u85-256
+  measured_on: fvp
+  device: corstone-fvp
+  scope: whole_call
+  clock_mhz: 400
+  cycles: {npu: 4473580, cpu: 346443, call: null}
+  ms: 12.05
+- program: arm/npu/yolov11n_384_ethosu85.pte
+  program_sha256: 469db9d38cce15d94ba0d0ccb8f99ee39c9c600aa0af33600afbc628a3b1ef2b
+  npu: ethos-u85-256
+  measured_on: silicon
+  device: alif-e8
+  scope: whole_call
+  clock_mhz: 400
+  cycles: {npu: null, cpu: null, call: 10085639}
+  ms: 25.214
+  calls: 10
+  input: input/street-small.png
+  memory_layout: full8
+- program: arm/npu/yolov11n_384_ethosu85.pte
+  program_sha256: 469db9d38cce15d94ba0d0ccb8f99ee39c9c600aa0af33600afbc628a3b1ef2b
+  npu: ethos-u85-256
+  measured_on: silicon
+  device: alif-e8
+  scope: npu_only
+  clock_mhz: 400
+  cycles: {npu: 6744015, cpu: null, call: null}
+  ms: 16.86
+  calls: 1
+  placement: sram_staged
+  reference_check: {result: bit-exact, elements: 435456, inputs: 1}
+- program: arm/npu/yolov11n_448_ethosu85.pte
+  program_sha256: 5a1df3c867e747e477d6ddc44c228a6f91bdb9d2d39a19ef660ca90d2dbc5a88
+  npu: ethos-u85-256
+  measured_on: silicon
+  device: alif-e8
+  scope: npu_only
+  clock_mhz: 400
+  cycles: {npu: 9423505, cpu: null, call: null}
+  ms: 23.559
+  calls: 1
+  placement: sram_staged
+  reference_check: {result: bit-exact, elements: 592704, inputs: 1}
+- program: arm/npu/yolov11n_448_ethosu85.pte
+  program_sha256: 5a1df3c867e747e477d6ddc44c228a6f91bdb9d2d39a19ef660ca90d2dbc5a88
+  npu: ethos-u85-256
+  measured_on: fvp
+  device: corstone-fvp
+  scope: whole_call
+  clock_mhz: 400
+  cycles: {npu: 9245276, cpu: 675627, call: null}
+  ms: 24.802
+- program: arm/npu/yolov11n_512_ethosu85.pte
+  program_sha256: f80595b3e74141bbe06fdb93fd6a8fc70da871b6a5400b8aa520b47b1b3e3ac3
+  npu: ethos-u85-256
+  measured_on: silicon
+  device: alif-e8
+  scope: npu_only
+  clock_mhz: 400
+  cycles: {npu: 12206915, cpu: null, call: null}
+  ms: 30.517
+  calls: 1
+  placement: sram_staged
+  reference_check: {result: bit-exact, elements: 774144, inputs: 1}
+- program: arm/npu/yolov11n_512_ethosu85.pte
+  program_sha256: f80595b3e74141bbe06fdb93fd6a8fc70da871b6a5400b8aa520b47b1b3e3ac3
+  npu: ethos-u85-256
+  measured_on: fvp
+  device: corstone-fvp
+  scope: whole_call
+  clock_mhz: 400
+  cycles: {npu: 12104591, cpu: 881367, call: null}
+  ms: 32.465
+- program: arm/npu/yolov11n_640_ethosu85.pte
+  program_sha256: 9061a823ecca713a810640f2427e0850daea2c48dbb451afd314c3caf31dca78
+  npu: ethos-u85-256
+  measured_on: fvp
+  device: corstone-fvp
+  scope: whole_call
+  clock_mhz: 400
+  cycles: {npu: 19476919, cpu: 1375143, call: null}
+  ms: 52.13
+accuracy:
+- id: map50_95
+  metric: mAP50-95
+  unit: mAP
+  model: fp32
+  value: 0.3885
+  data: COCO val2017, all 5,000 images, Ultralytics validator
+  n: 5000
+  measured_on: host
+  source: measured
+  headline: true
+  baselines:
+  - {name: predict nothing, value: 0.0, beats: true}
+  - {name: random initialisation, value: 0.0, beats: true}
+- id: map50
+  metric: mAP50
+  unit: mAP
+  model: fp32
+  value: 0.546
+  data: COCO val2017, all 5,000 images, Ultralytics validator
+  n: 5000
+  measured_on: host
+  source: measured
+  headline: false
+- id: map50_95_fp32_640
+  metric: mAP50-95
+  unit: mAP
+  model: fp32
+  value: 0.4147
+  data: 500 held-out COCO val2017 images at the 640 input, square resize, same decode and NMS in both formats
+  n: 500
+  measured_on: host
+  source: measured
+  headline: false
+- id: map50_95_int8_640
+  metric: mAP50-95
+  unit: mAP
+  model: arm/npu/yolov11n_640_ethosu85.pte
+  value: 0.4129
+  data: 500 held-out COCO val2017 images at the 640 input, square resize, PT2E fake-quant simulation of the program's quantized graph, same decode and NMS in both formats
+  n: 500
+  measured_on: host
+  source: measured
+  headline: true
+  verdict: usable
+  vs_fp32: map50_95_fp32_640

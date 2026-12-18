@@ -1,0 +1,110 @@
+# Generated. Edit metadata.yaml, not this file.
+format: 3
+model:
+  params: 602823
+  macs: 4615168
+  act_peak_mb: 0.0123
+app:
+  state_bytes: 0
+programs:
+- file: arm/npu/vq-bet_ethosu55-256.pte
+  sha256: 1a712ee8bd29eefd469b43d1a123a72e82c998e31d6a71409c1f0eb3401bbbb0
+  bytes: 898688
+  npu: ethos-u55-256
+  core: cortex-m55-hp
+  clock_mhz: 400
+  quant: int8-sym-per-channel
+  input_shape:
+  - 1
+  - 8
+  - 20
+  build_default: false
+  graph:
+    partitions: 8
+    npu_ops: 1141
+    cpu_ops: 73
+    cpu_compute_ops: 51
+    cpu_operators:
+    - aten::arange
+    - aten::argmax
+    - aten::ge
+    - aten::index_select
+    - aten::scalar_tensor
+    - aten::sub
+    - aten::unsqueeze_copy
+    - aten::where
+    - dim_order_ops::_to_dim_order_copy
+  memory:
+    mode: Shared_Sram
+    arena: 10624
+    method: 80256
+    weights: 620321
+    cmd_stream: 233032
+  fit:
+    verdict: 'yes'
+    placement: fits_shared_sram
+    on_chip_kb: 89
+    external_ram: false
+  calibration:
+    source: generator
+    n: 256
+  toolchain:
+    executorch: 1.2.0
+    vela: 5.2.0
+- file: arm/npu/vq-bet_ethosu85.pte
+  sha256: 66ab27cb5cc76b219ffb70e3f67783f1023e36a4c4f89bab99b701013ec1bbdc
+  bytes: 687424
+  npu: ethos-u85-256
+  clock_mhz: 400
+  quant: int8-sym-per-channel
+  input_shape:
+  - 1
+  - 8
+  - 20
+  build_default: true
+  graph:
+    partitions: 3
+    npu_ops: 1178
+    cpu_ops: 48
+    cpu_compute_ops: 40
+    cpu_operators:
+    - aten::arange
+    - aten::argmax
+    - aten::ge
+    - aten::scalar_tensor
+    - aten::sub
+    - aten::unsqueeze_copy
+    - aten::where
+    - dim_order_ops::_to_dim_order_copy
+  memory:
+    mode: Sram_Only
+    arena: 20736
+    method: 16445
+    weights: 638752
+    cmd_stream: 34992
+  fit:
+    verdict: 'yes'
+    placement: fits_as_shipped
+    on_chip_kb: 695
+    external_ram: false
+  calibration:
+    source: generator
+    n: 256
+  toolchain:
+    executorch: 1.2.0
+    vela: 5.2.0
+board_images:
+- board: alif-e8
+  image: arm/prebuilt/vq-bet_alif-e8.elf
+  sha256: be4b062cc39beaffa0e8d184fa8a5c67beffceef7e90f76b0ce67914973ea6cd
+  program: arm/npu/vq-bet_ethosu85.pte
+  memory_layout: zoneAB
+  needs_full_sram: false
+files:
+- path: weights/vq_bet_synth.pth
+  sha256: e2c0a3e21376423b92709831c008e704f438609baf39b809fac446813f0c001b
+  bytes: 2437238
+capabilities:
+- fits-sram
+- streaming
+- real-time

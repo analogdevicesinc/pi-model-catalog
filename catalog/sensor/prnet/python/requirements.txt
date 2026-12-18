@@ -1,0 +1,5 @@
+# demo.py runs the ONNX graph, so onnxruntime and numpy are all it needs.
+# model.py defines the nn.Module and imports torch; that path is the export
+# and retrain one, and torch is deliberately not required to run the demo.
+onnxruntime>=1.17,<1.27
+numpy>=1.26

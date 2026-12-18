@@ -1,0 +1,4 @@
+torch>=2.0,<2.14
+numpy>=1.26
+scipy>=1.11
+soundfile>=0.12

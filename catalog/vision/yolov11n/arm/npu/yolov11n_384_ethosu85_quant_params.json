@@ -1,0 +1,51 @@
+{
+  "input": {
+    "scale": 0.003919653594493866,
+    "zero_point": -128,
+    "note": "M55 preprocess: int8 = clip(round(rgb_float/scale)+zp)"
+  },
+  "output_order": "executorch_method_output",
+  "output_layout": "NCHW",
+  "output_layout_note": "c*H*W + y*W + x, int8. Not NHWC; see manifest io.ifm.layout_note",
+  "outputs": [
+    {
+      "name": "box_p3",
+      "scale": 0.10190825909376144,
+      "zero_point": -59
+    },
+    {
+      "name": "cls_p3",
+      "scale": 0.1028357744216919,
+      "zero_point": 127
+    },
+    {
+      "name": "box_p4",
+      "scale": 0.07776922732591629,
+      "zero_point": -62
+    },
+    {
+      "name": "cls_p4",
+      "scale": 0.13527727127075195,
+      "zero_point": 117
+    },
+    {
+      "name": "box_p5",
+      "scale": 0.07019195705652237,
+      "zero_point": -53
+    },
+    {
+      "name": "cls_p5",
+      "scale": 0.1561814844608307,
+      "zero_point": 107
+    }
+  ],
+  "reg_max": 16,
+  "nc": 80,
+  "strides": [
+    8,
+    16,
+    32
+  ],
+  "anchors": 3024,
+  "size": 384
+}

@@ -1,0 +1,107 @@
+# Generated. Edit metadata.yaml, not this file.
+format: 3
+latency:
+- program: arm/npu/rnnoise_ethosu85.pte
+  program_sha256: 8a94a9d12815dbd497629fa4774fd7cf6f57cf88cea9754c28a3ef3796ff60b1
+  npu: ethos-u85-256
+  measured_on: silicon
+  device: alif-e8
+  scope: whole_call
+  clock_mhz: 400
+  cycles: {npu: null, cpu: null, call: 248008}
+  ms: 0.62
+  calls: 10
+  input: input/noisy_48k.wav
+  memory_layout: full8
+- program: arm/npu/rnnoise_ethosu85.pte
+  program_sha256: 8a94a9d12815dbd497629fa4774fd7cf6f57cf88cea9754c28a3ef3796ff60b1
+  npu: ethos-u85-256
+  measured_on: silicon
+  device: alif-e8
+  scope: npu_only
+  clock_mhz: 400
+  cycles: {npu: 201835, cpu: null, call: null}
+  ms: 0.505
+  calls: 4
+  placement: sram_staged
+  reference_check: {result: bit-exact, elements: 5764, inputs: 4}
+accuracy:
+- id: pesq_wb
+  metric: PESQ-wb
+  model: fp32
+  value: 2.0161
+  data: VBD-style test (VCTK p232/p257 under FSD50K CC0/CC BY noise), all 824 pairs, resampled 16 kHz to 48 kHz and back
+  n: 824
+  measured_on: host
+  source: measured
+  headline: true
+  baselines:
+  - {name: do nothing, value: 1.6367, beats: true}
+  - {name: one-line Wiener, value: 1.6637, beats: true}
+  - {name: untrained graph, value: 1.6043, beats: true}
+- id: si_sdri_db
+  metric: SI-SDR improvement
+  unit: dB
+  model: fp32
+  value: 2.4747
+  data: VBD-style test (VCTK p232/p257 under FSD50K CC0/CC BY noise), all 824 pairs, resampled 16 kHz to 48 kHz and back
+  n: 824
+  measured_on: host
+  source: measured
+  headline: true
+  baselines:
+  - {name: do nothing, value: 0.0335, beats: true}
+  - {name: one-line Wiener, value: 0.4132, beats: true}
+  - {name: untrained graph, value: -2.7575, beats: true}
+- id: clips_si_sdr_improved
+  metric: Clips with better SI-SDR
+  unit: percent
+  model: fp32
+  value: 69.4175
+  data: VBD-style test (VCTK p232/p257 under FSD50K CC0/CC BY noise), all 824 pairs, resampled 16 kHz to 48 kHz and back
+  n: 824
+  measured_on: host
+  source: measured
+  headline: false
+- id: clips_pesq_improved
+  metric: Clips with better PESQ-wb
+  unit: percent
+  model: fp32
+  value: 85.1942
+  data: VBD-style test (VCTK p232/p257 under FSD50K CC0/CC BY noise), all 824 pairs, resampled 16 kHz to 48 kHz and back
+  n: 824
+  measured_on: host
+  source: measured
+  headline: false
+- id: stoi
+  metric: STOI
+  model: fp32
+  value: 0.8257
+  data: VBD-style test (VCTK p232/p257 under FSD50K CC0/CC BY noise), all 824 pairs, resampled 16 kHz to 48 kHz and back
+  n: 824
+  measured_on: host
+  source: measured
+  headline: false
+  baselines:
+  - {name: do nothing, value: 0.8405, beats: false}
+- id: output_level_db
+  metric: Output level against input
+  unit: dB
+  model: fp32
+  value: -1.0959
+  data: VBD-style test (VCTK p232/p257 under FSD50K CC0/CC BY noise), all 824 pairs, resampled 16 kHz to 48 kHz and back
+  n: 824
+  measured_on: host
+  source: measured
+  headline: false
+- id: pesq_wb_u85
+  metric: PESQ-wb
+  model: arm/npu/rnnoise_ethosu85.pte
+  value: 1.9944
+  data: VBD-style test (VCTK p232/p257 under FSD50K CC0/CC BY noise), all 824 pairs, resampled 16 kHz to 48 kHz and back, integer graph on the host
+  n: 824
+  measured_on: host
+  source: measured
+  headline: true
+  verdict: usable
+  vs_fp32: pesq_wb

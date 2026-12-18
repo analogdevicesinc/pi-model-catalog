@@ -1,0 +1,145 @@
+# Generated. Edit metadata.yaml, not this file.
+format: 3
+latency:
+- program: arm/npu/deepanc_ethosu55-128.pte
+  program_sha256: e4fd8218546b10bab04e1518a334377025446a9954f0e7a784ac22a56c02e6e4
+  npu: ethos-u55-128
+  measured_on: fvp
+  device: corstone-fvp
+  scope: whole_call
+  clock_mhz: 160
+  cycles: {npu: 1189814, cpu: 11806, call: null}
+  ms: 7.51
+- program: arm/npu/deepanc_ethosu55-256.pte
+  program_sha256: 8212908eabc6499d78ad29afd666f5cd6726a455ae34252d7a59a252c398e65d
+  npu: ethos-u55-256
+  measured_on: silicon
+  device: alif-e8
+  scope: npu_only
+  clock_mhz: 400
+  cycles: {npu: 225782, cpu: null, call: null}
+  ms: 0.564
+  calls: 4
+  placement: sram_staged
+  reference_check: {result: bit-exact, elements: 712, inputs: 4}
+- program: arm/npu/deepanc_ethosu55-256.pte
+  program_sha256: 8212908eabc6499d78ad29afd666f5cd6726a455ae34252d7a59a252c398e65d
+  npu: ethos-u55-256
+  measured_on: fvp
+  device: corstone-fvp
+  scope: whole_call
+  clock_mhz: 400
+  cycles: {npu: 1181377, cpu: 11806, call: null}
+  ms: 2.983
+- program: arm/npu/deepanc_ethosu85.pte
+  program_sha256: 1d5c88421a2504ab29ef0205bf6ee0136c1bdbef43460c89b62100c8dee93c2a
+  npu: ethos-u85-256
+  measured_on: silicon
+  device: alif-e8
+  scope: whole_call
+  clock_mhz: 400
+  cycles: {npu: null, cpu: null, call: 231900}
+  ms: 0.58
+  calls: 10
+  input: input/noise_ref_16k.wav
+  memory_layout: zoneAB
+- program: arm/npu/deepanc_ethosu85.pte
+  program_sha256: 1d5c88421a2504ab29ef0205bf6ee0136c1bdbef43460c89b62100c8dee93c2a
+  npu: ethos-u85-256
+  measured_on: silicon
+  device: alif-e8
+  scope: npu_only
+  clock_mhz: 400
+  cycles: {npu: 182515, cpu: null, call: null}
+  ms: 0.456
+  calls: 4
+  placement: sram_staged
+  reference_check: {result: bit-exact, elements: 712, inputs: 4}
+accuracy:
+- id: attenuation_db_green
+  metric: Attenuation, recorded noise
+  unit: dB
+  model: fp32
+  value: 2.56
+  data: held-out FSD50K and MUSAN noise, test split by uploader and file, 192 four-second segments, anti-noise one hop late
+  n: 192
+  measured_on: host
+  source: measured
+  headline: true
+  baselines:
+  - {name: canceller off, value: 0.0, beats: true}
+  - {name: random initialisation, value: -0.16, beats: true}
+  - {name: fixed 256-tap FIR predictor, value: 0.27, beats: true}
+  - {name: 32-tap NLMS with an error mic, value: 0.02, beats: true}
+  - {name: 256-tap NLMS with an error mic, value: 1.46, beats: true}
+- id: attenuation_db_reverbdb
+  metric: Attenuation, ReverbDB cross-corpus
+  unit: dB
+  model: fp32
+  value: 6.01
+  data: BUT ReverbDB room-noise recordings, never trained on, 192 four-second segments, anti-noise one hop late
+  n: 192
+  measured_on: host
+  source: measured
+  headline: true
+  baselines:
+  - {name: canceller off, value: 0.0, beats: true}
+  - {name: random initialisation, value: -0.09, beats: true}
+  - {name: fixed 256-tap FIR predictor, value: 3.16, beats: true}
+  - {name: 32-tap NLMS with an error mic, value: 5.61, beats: true}
+- id: attenuation_db_bundled
+  metric: Attenuation, bundled clip
+  unit: dB
+  model: fp32
+  value: 9.56
+  data: bundled synthetic clip input/noise_ref_16k.wav, narrowband and tonal
+  n: 1
+  measured_on: host
+  source: measured
+  headline: false
+- id: fp32_attenuation_db_green
+  metric: Attenuation, 1 s segments
+  unit: dB
+  model: fp32
+  value: 3.593
+  data: held-out FSD50K and MUSAN noise test split, mean over 64 one-second segments, anti-noise one hop late
+  n: 64
+  measured_on: host
+  source: measured
+  headline: false
+- id: int8_attenuation_db_green_u55_256
+  metric: Attenuation, 1 s segments
+  unit: dB
+  model: arm/npu/deepanc_ethosu55-256.pte
+  value: 2.946
+  data: held-out FSD50K and MUSAN noise test split, mean over 64 one-second segments, anti-noise one hop late
+  n: 64
+  measured_on: host
+  source: measured
+  headline: false
+  verdict: usable
+  vs_fp32: fp32_attenuation_db_green
+- id: int8_attenuation_db_green_u55_128
+  metric: Attenuation, 1 s segments
+  unit: dB
+  model: arm/npu/deepanc_ethosu55-128.pte
+  value: 2.946
+  data: held-out FSD50K and MUSAN noise test split, mean over 64 one-second segments, anti-noise one hop late
+  n: 64
+  measured_on: host
+  source: measured
+  headline: false
+  verdict: usable
+  vs_fp32: fp32_attenuation_db_green
+- id: a16w8_attenuation_db_green
+  metric: Attenuation, 1 s segments
+  unit: dB
+  model: arm/npu/deepanc_ethosu85.pte
+  value: 3.577
+  data: held-out FSD50K and MUSAN noise test split, mean over 64 one-second segments, anti-noise one hop late
+  n: 64
+  measured_on: host
+  source: measured
+  headline: false
+  verdict: usable
+  vs_fp32: fp32_attenuation_db_green

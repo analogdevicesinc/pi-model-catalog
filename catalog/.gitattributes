@@ -1,0 +1,41 @@
+# Weights, programs, firmware images and sample inputs are stored with Git LFS.
+# Run `git lfs install` once before cloning, or `git lfs pull` in a clone made without it.
+
+# Model weights and checkpoints
+*.pt           filter=lfs diff=lfs merge=lfs -text
+*.pth          filter=lfs diff=lfs merge=lfs -text
+*.safetensors  filter=lfs diff=lfs merge=lfs -text
+*.ckpt         filter=lfs diff=lfs merge=lfs -text
+*.h5           filter=lfs diff=lfs merge=lfs -text
+*.gguf         filter=lfs diff=lfs merge=lfs -text
+
+# Compiled and exported graphs
+*.pte          filter=lfs diff=lfs merge=lfs -text
+*.tflite       filter=lfs diff=lfs merge=lfs -text
+*.onnx         filter=lfs diff=lfs merge=lfs -text
+*.onnx.data    filter=lfs diff=lfs merge=lfs -text
+**/arm/prebuilt/*.elf filter=lfs diff=lfs merge=lfs -text
+
+# Tensors, archives and binary blobs
+*.npz          filter=lfs diff=lfs merge=lfs -text
+*.npy          filter=lfs diff=lfs merge=lfs -text
+*.tar          filter=lfs diff=lfs merge=lfs -text
+*.bin          filter=lfs diff=lfs merge=lfs -text
+
+# TorchScript and TensorFlow SavedModel
+*.jit          filter=lfs diff=lfs merge=lfs -text
+*.pb           filter=lfs diff=lfs merge=lfs -text
+*.data-*       filter=lfs diff=lfs merge=lfs -text
+*.ckpt.best    filter=lfs diff=lfs merge=lfs -text
+
+# Audio, image and other binary sample inputs
+*.wav          filter=lfs diff=lfs merge=lfs -text
+*.flac         filter=lfs diff=lfs merge=lfs -text
+*.mp3          filter=lfs diff=lfs merge=lfs -text
+*.mp4          filter=lfs diff=lfs merge=lfs -text
+*.jpg          filter=lfs diff=lfs merge=lfs -text
+*.jpeg         filter=lfs diff=lfs merge=lfs -text
+*.png          filter=lfs diff=lfs merge=lfs -text
+*.webp         filter=lfs diff=lfs merge=lfs -text
+*.mat          filter=lfs diff=lfs merge=lfs -text
+*.xlsx         filter=lfs diff=lfs merge=lfs -text

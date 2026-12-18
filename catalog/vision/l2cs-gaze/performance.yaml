@@ -1,0 +1,141 @@
+# Generated. Edit metadata.yaml, not this file.
+format: 3
+latency:
+- program: arm/npu/l2cs-gaze_ethosu55-128.pte
+  program_sha256: 9e5651ff58e8a412920b50cb6c9d04aec983e514435e9677e9499dd7766aebd8
+  npu: ethos-u55-128
+  measured_on: fvp
+  device: corstone-fvp
+  scope: whole_call
+  clock_mhz: 160
+  cycles: {npu: 1263994, cpu: 6065793, call: null}
+  ms: 45.811
+- program: arm/npu/l2cs-gaze_ethosu55-256.pte
+  program_sha256: 50d856b058b7870e8ab253d6ca2c76e80f84f363143310b3ae2af03be9cec9d9
+  npu: ethos-u55-256
+  measured_on: silicon
+  device: alif-e8
+  scope: whole_call
+  clock_mhz: 400
+  cycles: {npu: null, cpu: null, call: 16247825}
+  ms: 40.62
+  calls: 10
+  input: input/synth_gaze_p+00_y-45.png
+  memory_layout: zoneAB
+- program: arm/npu/l2cs-gaze_ethosu55-256.pte
+  program_sha256: 50d856b058b7870e8ab253d6ca2c76e80f84f363143310b3ae2af03be9cec9d9
+  npu: ethos-u55-256
+  measured_on: silicon
+  device: alif-e8
+  scope: npu_only
+  clock_mhz: 400
+  cycles: {npu: 1005066, cpu: null, call: null}
+  ms: 2.513
+  calls: 64
+  placement: sram_staged
+  reference_check: {result: bit-exact, elements: 128, inputs: 64}
+- program: arm/npu/l2cs-gaze_ethosu85.pte
+  program_sha256: 6ab9839a3f3e306310f88d966e31bff43a9ade88a0a53a1d8c7294d015a6d3b6
+  npu: ethos-u85-256
+  measured_on: silicon
+  device: alif-e8
+  scope: whole_call
+  clock_mhz: 400
+  cycles: {npu: null, cpu: null, call: 1561433}
+  ms: 3.904
+  calls: 10
+  input: input/synth_gaze_p+00_y-45.png
+  memory_layout: zoneAB
+- program: arm/npu/l2cs-gaze_ethosu85.pte
+  program_sha256: 6ab9839a3f3e306310f88d966e31bff43a9ade88a0a53a1d8c7294d015a6d3b6
+  npu: ethos-u85-256
+  measured_on: silicon
+  device: alif-e8
+  scope: npu_only
+  clock_mhz: 400
+  cycles: {npu: 310885, cpu: null, call: null}
+  ms: 0.777
+  calls: 64
+  placement: sram_staged
+  reference_check: {result: bit-exact, elements: 128, inputs: 64}
+accuracy:
+- id: mae_pitch_deg_heldout
+  metric: Pitch MAE
+  unit: deg
+  model: fp32
+  value: 4.14
+  data: 256 held-out renders from the training generator, in-distribution
+  n: 256
+  measured_on: host
+  source: measured
+  headline: true
+  baselines:
+  - {name: predict the mean, value: 30.64, beats: true}
+- id: mae_yaw_deg_heldout
+  metric: Yaw MAE
+  unit: deg
+  model: fp32
+  value: 4.33
+  data: 256 held-out renders from the training generator, in-distribution
+  n: 256
+  measured_on: host
+  source: measured
+  headline: true
+  baselines:
+  - {name: predict the mean, value: 29.75, beats: true}
+- id: mae_pitch_deg_test
+  metric: Pitch MAE
+  unit: deg
+  model: fp32
+  value: 4.43
+  data: renders from the training generator at 40 seeds that chose nothing
+  n: 10240
+  measured_on: host
+  source: measured
+  headline: false
+- id: mae_yaw_deg_test
+  metric: Yaw MAE
+  unit: deg
+  model: fp32
+  value: 4.13
+  data: renders from the training generator at 40 seeds that chose nothing
+  n: 10240
+  measured_on: host
+  source: measured
+  headline: false
+- id: max_err_deg
+  metric: Largest angle error
+  unit: deg
+  model: fp32
+  value: 6.13
+  data: the five labelled synth_gaze renders in input/, worst axis
+  n: 5
+  measured_on: host
+  source: measured
+  headline: false
+- id: fp32_mean_angular_deg
+  metric: Mean angular error
+  unit: deg
+  model: fp32
+  value: 6.705
+  data: renders from the training generator at 40 seeds that chose nothing
+  n: 10240
+  measured_on: host
+  source: measured
+  headline: false
+  baselines:
+  - {name: predict the mean, value: 45.895, beats: true}
+- id: int8_mean_angular_deg
+  metric: Mean angular error
+  unit: deg
+  model: arm/npu/l2cs-gaze_ethosu85.pte
+  value: 6.7404
+  data: renders from the training generator at 40 seeds that chose nothing
+  n: 10240
+  measured_on: host
+  source: measured
+  headline: false
+  verdict: usable
+  vs_fp32: fp32_mean_angular_deg
+  baselines:
+  - {name: predict the mean, value: 45.895, beats: true}

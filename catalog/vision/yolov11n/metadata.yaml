@@ -1,0 +1,64 @@
+format: 3
+id: vision/yolov11n
+name: YOLOv11n
+headline: 80-class COCO object detection
+description: The Ultralytics YOLO11 nano detector, unmodified, compiled at six input sizes from 256 to 640.
+intended_use: Detecting and locating everyday objects in a camera frame, at an input size chosen to trade speed against accuracy.
+shows: The whole CNN detector, attention block included, runs on the Ethos-U85 at every size; the Cortex-M55 decodes boxes and runs NMS.
+domain: vision
+task: detection
+architecture: yolo-cnn
+framework: pytorch
+input:
+  type: image
+  shape: [1, 3, 640, 640]
+  layout: rgb-chw-0to1
+  mean: [0.0, 0.0, 0.0]
+  std: [1.0, 1.0, 1.0]
+  description: RGB, letterboxed square, scaled to [0, 1]
+output:
+  type: bbox
+  classes: 80
+  details:
+    decode: dfl+class-logits, 3 strides (8,16,32), 8400 anchors
+  description: boxes with COCO class and score, after NMS
+post_processing: The Cortex-M55 runs DFL box decode and NMS on the six head outputs.
+quantization:
+  weights: fp16
+  scheme: ptq
+license:
+  spdx: AGPL-3.0-only
+  url: https://github.com/ultralytics/ultralytics/blob/main/LICENSE
+  tier: copyleft
+  note: A product using it must be AGPL-3.0 or hold an Ultralytics licence.
+upstream:
+  source: https://github.com/ultralytics/ultralytics
+  paper: https://docs.ultralytics.com/models/yolo11/
+  weights: upstream-pretrained
+  weights_note: Ultralytics YOLO11n checkpoint, unmodified.
+  training_corpora:
+  - {corpus: coco, reached: upstream}
+  - {corpus: clean_gallery_v1, reached: calibration}
+  weights_url: https://github.com/ultralytics/assets/releases/download/v8.4.0/yolo11n.pt
+  weights_sha256: 0ebbc80d4a7680d14987a577cd21342b65ecfd94632bd9a8da63ae6417644ee1
+  weights_size_bytes: 5613764
+samples:
+- {filename: street_654e1dbd150d1887.jpg, label: City avenue in traffic, default: true}
+- {filename: dog_46a739a7d6d7c7e1.jpg, label: Dog}
+- {filename: highway_ee2e0a16fc5da0d6.jpg, label: Mountain motorway}
+- {filename: intersection_4e6065d090fb5f7c.jpg, label: Junction from above}
+- {filename: kitchen_ec411105110b2c56.jpg, label: Kitchen counter}
+- {filename: living-room_03283ae91d87a97b.jpg, label: Living room}
+- {filename: parked-cars_7508a50e613a0337.jpg, label: Car park from above}
+- {filename: soccer_0a22ab770bbf9ccc.jpg, label: Football match}
+- {filename: tennis_e7720a2a5e869f27.jpg, label: Tennis player}
+- {filename: wildlife_2947f0ba0babf16b.jpg, label: "Giraffe, ostrich and oryx"}
+limitations:
+- AGPL-3.0 weights; vision/nanodet-plus-m is the permissive alternative.
+- mAP is an upper bound; upstream picked the checkpoint on COCO val2017.
+- The 640 program does not fit on chip; smaller sizes lose accuracy, unmeasured.
+- int8 calibrated on everyday Open Images photographs; industrial or unusual views may need recalibration.
+- No TFLite path; Ultralytics' whole-graph int8 export loses the fp32 detections.
+related: [vision/yolov8n, vision/yolov11n-seg, vision/nanodet-plus-m]
+tags: [detection, coco, yolo, edge]
+status: built

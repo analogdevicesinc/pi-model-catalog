@@ -1,0 +1,159 @@
+# Generated. Edit metadata.yaml, not this file.
+format: 3
+latency:
+- program: arm/npu/squeezenet-1.1_ethosu55-128.pte
+  program_sha256: 7a8563f52ab97afd8f7ea397abc3348279269a24fdd45ead1002dd9607cd0a9f
+  npu: ethos-u55-128
+  measured_on: fvp
+  device: corstone-fvp
+  scope: whole_call
+  clock_mhz: 160
+  cycles: {npu: 5186705, cpu: 6055874, call: null}
+  ms: 70.266
+- program: arm/npu/squeezenet-1.1_ethosu55-256.pte
+  program_sha256: 120a7acdced573c4f5eccdff6e567172fdec8dafe27bf106ded4e152ff19ac0d
+  npu: ethos-u55-256
+  measured_on: silicon
+  device: alif-e8
+  scope: whole_call
+  clock_mhz: 400
+  cycles: {npu: null, cpu: null, call: 19263792}
+  ms: 48.159
+  calls: 10
+  input: input/golden-retriever.jpg
+  memory_layout: full8
+- program: arm/npu/squeezenet-1.1_ethosu55-256.pte
+  program_sha256: 120a7acdced573c4f5eccdff6e567172fdec8dafe27bf106ded4e152ff19ac0d
+  npu: ethos-u55-256
+  measured_on: silicon
+  device: alif-e8
+  scope: npu_only
+  clock_mhz: 400
+  cycles: {npu: 3261522, cpu: null, call: null}
+  ms: 8.154
+  calls: 4
+  placement: sram_staged
+  reference_check: {result: bit-exact, elements: 4000, inputs: 4}
+- program: arm/npu/squeezenet-1.1_ethosu85.pte
+  program_sha256: 42db9d9934b4e2c61f18e639b5722135495668f4cba721c1fb3b9a64cdfc3154
+  npu: ethos-u85-256
+  measured_on: silicon
+  device: alif-e8
+  scope: whole_call
+  clock_mhz: 400
+  cycles: {npu: null, cpu: null, call: 3356399}
+  ms: 8.391
+  calls: 10
+  input: input/golden-retriever.jpg
+  memory_layout: full8
+- program: arm/npu/squeezenet-1.1_ethosu85.pte
+  program_sha256: 42db9d9934b4e2c61f18e639b5722135495668f4cba721c1fb3b9a64cdfc3154
+  npu: ethos-u85-256
+  measured_on: silicon
+  device: alif-e8
+  scope: npu_only
+  clock_mhz: 400
+  cycles: {npu: 2104385, cpu: null, call: null}
+  ms: 5.261
+  calls: 4
+  placement: sram_staged
+  reference_check: {result: bit-exact, elements: 4000, inputs: 4}
+accuracy:
+- id: top1_family_accuracy
+  metric: Family top-1 accuracy
+  model: fp32
+  value: 0.8
+  data: the 10 bundled photographs in input/, scored by family
+  n: 10
+  measured_on: host
+  source: measured
+  headline: true
+  baselines:
+  - {name: majority family, value: 0.2, beats: true}
+  - {name: random initialisation, value: 0.0, beats: true}
+- id: top5_family_accuracy
+  metric: Family top-5 accuracy
+  model: fp32
+  value: 0.8
+  data: the 10 bundled photographs in input/, scored by family
+  n: 10
+  measured_on: host
+  source: measured
+  headline: false
+- id: imagenet_top1_upstream
+  metric: Top-1 accuracy
+  unit: percent
+  model: fp32
+  value: 58.178
+  data: ImageNet-1K validation, all 50,000 images, as torchvision reports it
+  n: 50000
+  measured_on: host
+  source: upstream
+  headline: false
+- id: imagenet_top5_upstream
+  metric: Top-5 accuracy
+  unit: percent
+  model: fp32
+  value: 80.624
+  data: ImageNet-1K validation, all 50,000 images, as torchvision reports it
+  n: 50000
+  measured_on: host
+  source: upstream
+  headline: false
+- id: top1_agreement_confident_u85
+  metric: Top-1 agreement with fp32, confident photos
+  model: arm/npu/squeezenet-1.1_ethosu85.pte
+  value: 0.9855
+  data: the 1,032 of 2,503 Open Images V7 test photographs where fp32 is at least 0.5 confident, none used for calibration
+  n: 1032
+  measured_on: host
+  source: measured
+  headline: true
+  verdict: usable
+- id: top1_agreement_confident_u55_128
+  metric: Top-1 agreement with fp32, confident photos
+  model: arm/npu/squeezenet-1.1_ethosu55-128.pte
+  value: 0.9855
+  data: the 1,032 of 2,503 Open Images V7 test photographs where fp32 is at least 0.5 confident, none used for calibration
+  n: 1032
+  measured_on: host
+  source: measured
+  headline: false
+  verdict: usable
+- id: top1_agreement_confident_u55_256
+  metric: Top-1 agreement with fp32, confident photos
+  model: arm/npu/squeezenet-1.1_ethosu55-256.pte
+  value: 0.9855
+  data: the 1,032 of 2,503 Open Images V7 test photographs where fp32 is at least 0.5 confident, none used for calibration
+  n: 1032
+  measured_on: host
+  source: measured
+  headline: false
+  verdict: usable
+- id: top1_agreement_u55_128
+  metric: Top-1 agreement with fp32, all photos
+  model: arm/npu/squeezenet-1.1_ethosu55-128.pte
+  value: 0.861
+  data: 2,503 Open Images V7 test photographs, none used for calibration
+  n: 2503
+  measured_on: host
+  source: measured
+  headline: false
+- id: top1_agreement_u55_256
+  metric: Top-1 agreement with fp32, all photos
+  model: arm/npu/squeezenet-1.1_ethosu55-256.pte
+  value: 0.861
+  data: 2,503 Open Images V7 test photographs, none used for calibration
+  n: 2503
+  measured_on: host
+  source: measured
+  headline: false
+- id: top1_agreement_u85
+  metric: Top-1 agreement with fp32, all photos
+  model: arm/npu/squeezenet-1.1_ethosu85.pte
+  value: 0.861
+  data: 2,503 Open Images V7 test photographs, none used for calibration
+  n: 2503
+  measured_on: host
+  source: measured
+  headline: false

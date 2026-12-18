@@ -1,0 +1,133 @@
+# Generated. Edit metadata.yaml, not this file.
+format: 3
+model:
+  params: 79756
+  macs: 4989696
+  act_peak_mb: 0.0469
+app:
+  state_bytes: 1
+programs:
+- file: arm/npu/matchboxnet_ethosu55-128.pte
+  sha256: 0da3cbfb8b773bb0667d37d307579033a8517eded2b4db08b722f3e9ac04486e
+  bytes: 102976
+  npu: ethos-u55-128
+  core: cortex-m55-he
+  clock_mhz: 160
+  quant: int8-sym-per-channel
+  input_shape:
+  - 1
+  - 64
+  - 128
+  build_default: false
+  graph:
+    partitions: 1
+    npu_ops: 110
+    cpu_ops: 2
+    cpu_compute_ops: 0
+    cpu_operators: []
+  memory:
+    mode: Shared_Sram
+    arena: 42496
+    method: 41625
+    weights: 82896
+    cmd_stream: 17440
+  fit:
+    verdict: 'yes'
+    placement: fits_shared_sram
+    on_chip_kb: 83
+    external_ram: false
+  calibration:
+    source: corpus
+    n: 256
+  toolchain:
+    executorch: 1.2.0
+    vela: 5.2.0
+- file: arm/npu/matchboxnet_ethosu55-256.pte
+  sha256: ede13f707d268611d8003340b4ad28c1279c06008f5c2fedf9b121b5ae722167
+  bytes: 103968
+  npu: ethos-u55-256
+  core: cortex-m55-hp
+  clock_mhz: 400
+  quant: int8-sym-per-channel
+  input_shape:
+  - 1
+  - 64
+  - 128
+  build_default: false
+  graph:
+    partitions: 1
+    npu_ops: 110
+    cpu_ops: 2
+    cpu_compute_ops: 0
+    cpu_operators: []
+  memory:
+    mode: Shared_Sram
+    arena: 42496
+    method: 41625
+    weights: 83072
+    cmd_stream: 18244
+  fit:
+    verdict: 'yes'
+    placement: fits_shared_sram
+    on_chip_kb: 83
+    external_ram: false
+  calibration:
+    source: corpus
+    n: 256
+  toolchain:
+    executorch: 1.2.0
+    vela: 5.2.0
+- file: arm/npu/matchboxnet_ethosu85.pte
+  sha256: 91a80aa43381777696b9097ba5ce637b5d45204a060f7752bfd6aabb80efb17e
+  bytes: 95264
+  npu: ethos-u85-256
+  clock_mhz: 400
+  quant: int8-sym-per-channel
+  input_shape:
+  - 1
+  - 64
+  - 128
+  build_default: true
+  graph:
+    partitions: 1
+    npu_ops: 110
+    cpu_ops: 2
+    cpu_compute_ops: 0
+    cpu_operators: []
+  memory:
+    mode: Sram_Only
+    arena: 69632
+    method: 41613
+    weights: 89424
+    cmd_stream: 3320
+  fit:
+    verdict: 'yes'
+    placement: fits_as_shipped
+    on_chip_kb: 200
+    external_ram: false
+  calibration:
+    source: corpus
+    n: 256
+  toolchain:
+    executorch: 1.2.0
+    vela: 5.2.0
+board_images:
+- board: alif-e8
+  image: arm/prebuilt/matchboxnet_alif-e8.elf
+  sha256: a66d64c68115cbd7ff234b371f906f9f43b3ec60da0557fd78306aea1d927b42
+  program: arm/npu/matchboxnet_ethosu85.pte
+  memory_layout: zoneAB
+  needs_full_sram: false
+files:
+- path: weights/matchboxnet_3x1x64.pt
+  sha256: 09a50bf7730672d46d71d21fccb3bef2c8a29665b67d50bf32487ad7ac002918
+  bytes: 341469
+- path: arm/prebuilt/matchboxnet-xnnpack.pte
+  sha256: 74f29f69541bf2a02e3bcd88fd6508c683138bcee0bd5c113fbb3720e17507f2
+  bytes: 338480
+capabilities:
+- npu-whole-graph
+- fits-sram
+- streaming
+- real-time
+- low-power-core

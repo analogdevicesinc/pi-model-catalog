@@ -1,0 +1,45 @@
+{
+  "model": "prnet",
+  "description": "ExecuTorch ARM Ethos-U85 whole-graph lowering of prnet (PT2E, 16-bit activations, 8-bit per-channel weights).",
+  "vela": {
+    "accelerator": "ethos-u85-256",
+    "system_config": "Ethos_U85_SYS_Flash_High",
+    "memory_mode": "Sram_Only",
+    "npu_ops": 43,
+    "cpu_ops": 2,
+    "cpu_compute_ops": 0,
+    "cpu_compute_operators": [],
+    "partitions": 1
+  },
+  "sizes": {
+    "cmd_stream_bytes": 6564,
+    "weights_bytes": 43808,
+    "arena_bytes": 65536,
+    "runtime_bytes": 2965,
+    "sram_bytes": 118873,
+    "nvm_bytes": 50372
+  },
+  "input_shape": [
+    1,
+    64,
+    6
+  ],
+  "quantization": {
+    "activations": "int16"
+  },
+  "resolved_via": "class:PrNet+prnet.pt",
+  "weights_digest": "sd1:c54ff6bbf04f4d6e1db809d7089a4235131cea03e6dba7ffec15277767b917d2",
+  "weights_digest_source": "state_dict",
+  "weights_digest_basis": "byte-identical reproduction",
+  "calibration": {
+    "source": "supplied by the entry's exporter",
+    "n": 200,
+    "note": "200 training-generator epochs, zero-padded to (1, 64, 6), one batch each."
+  },
+  "toolchain": {
+    "executorch": "1.2.0",
+    "torch": "2.11.0",
+    "vela": "5.2.0"
+  },
+  "program_sha256": "d3a9f2c12b965d20e5630e135f447d827c4ece47630f42bef183b00c62b3bbc5"
+}

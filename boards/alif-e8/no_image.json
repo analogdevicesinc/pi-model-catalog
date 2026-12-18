@@ -1,0 +1,9 @@
+{
+ "entries": {},
+ "reasons": {
+  "does-not-fit": "its program, working memory and input need more than the 8 MiB of on-chip SRAM the DK-E8 has",
+  "no-program": "no Ethos-U85 program ships with this entry",
+  "not-built": "its program, working memory and input fit in the 8 MiB of on-chip SRAM, but its C application is not built into a board image",
+  "post-size": "its C post-processing works only at the 256x256 input, and at that size the program, working memory and input need more than the 8 MiB of on-chip SRAM the DK-E8 has"
+ }
+}

@@ -1,0 +1,150 @@
+# Generated. Edit metadata.yaml, not this file.
+format: 3
+latency:
+- program: arm/npu/diffusion-policy_ethosu55-256.pte
+  program_sha256: a33638e0658aad47f8b4e691b69d9b57ac1bee556fa136fcb946c0b9d853fdbd
+  npu: ethos-u55-256
+  measured_on: silicon
+  device: alif-e8
+  scope: npu_only
+  clock_mhz: 400
+  cycles: {npu: 688314, cpu: null, call: null}
+  ms: 1.721
+  calls: 1
+  placement: sram_staged
+  reference_check: {result: bit-exact, elements: 4336, inputs: 1}
+- program: arm/npu/diffusion-policy_ethosu85.pte
+  program_sha256: e80197d1eb01a02dd929378aa73df420dc83e1482ef8ff910e776c0c4f511f62
+  npu: ethos-u85-256
+  measured_on: silicon
+  device: alif-e8
+  scope: whole_call
+  clock_mhz: 400
+  cycles: {npu: null, cpu: null, call: 384577}
+  ms: 0.961
+  calls: 10
+  input: input/coffee_left.npz
+  memory_layout: full8
+- program: arm/npu/diffusion-policy_ethosu85.pte
+  program_sha256: e80197d1eb01a02dd929378aa73df420dc83e1482ef8ff910e776c0c4f511f62
+  npu: ethos-u85-256
+  measured_on: silicon
+  device: alif-e8
+  scope: npu_only
+  clock_mhz: 400
+  cycles: {npu: 334795, cpu: null, call: null}
+  ms: 0.837
+  calls: 1
+  placement: sram_staged
+  reference_check: {result: bit-exact, elements: 112, inputs: 1}
+accuracy:
+- id: within_2deg_frac
+  metric: Commands within 2 degrees
+  model: fp32
+  value: 0.8954
+  data: 3,225 held-out ALOHA episode windows, coffee left and right arm, screwdriver left arm
+  n: 361200
+  measured_on: host
+  source: measured
+  headline: true
+  baselines:
+  - {name: hold the last pose, value: 0.7308, beats: true}
+- id: chunk_mse_rad2
+  metric: Action-chunk MSE
+  unit: rad^2
+  model: fp32
+  value: 0.00081
+  data: held-out ALOHA coffee episodes, left arm, one seeded draw
+  n: 1175
+  measured_on: host
+  source: measured
+  headline: true
+  baselines:
+  - {name: hold the last pose, value: 0.00411, beats: true}
+  - {name: ridge on the same features, value: 0.00120, beats: true}
+  - {name: random initialisation, value: 1.11477, beats: true}
+- id: chunk_mse_rad2_coffee_right
+  metric: Action-chunk MSE
+  unit: rad^2
+  model: fp32
+  value: 0.00085
+  data: held-out ALOHA coffee episodes, right arm, one seeded draw
+  n: 1175
+  measured_on: host
+  source: measured
+  headline: false
+  baselines:
+  - {name: hold the last pose, value: 0.00354, beats: true}
+- id: chunk_mse_rad2_screwdriver_left
+  metric: Action-chunk MSE
+  unit: rad^2
+  model: fp32
+  value: 0.00114
+  data: held-out ALOHA screwdriver episodes, left arm, one seeded draw
+  n: 875
+  measured_on: host
+  source: measured
+  headline: false
+  baselines:
+  - {name: hold the last pose, value: 0.00445, beats: true}
+- id: beats_hold_frac_coffee_left
+  metric: Windows better than holding the pose
+  model: fp32
+  value: 0.951
+  data: held-out ALOHA coffee episodes, left arm, one seeded draw
+  n: 1175
+  measured_on: host
+  source: measured
+  headline: false
+- id: beats_hold_frac_coffee_right
+  metric: Windows better than holding the pose
+  model: fp32
+  value: 0.912
+  data: held-out ALOHA coffee episodes, right arm, one seeded draw
+  n: 1175
+  measured_on: host
+  source: measured
+  headline: false
+- id: beats_hold_frac_screwdriver_left
+  metric: Windows better than holding the pose
+  model: fp32
+  value: 0.841
+  data: held-out ALOHA screwdriver episodes, left arm, one seeded draw
+  n: 875
+  measured_on: host
+  source: measured
+  headline: false
+- id: chunk_mse_fp32
+  metric: Action-chunk MSE
+  unit: rad^2
+  model: fp32
+  value: 0.00109
+  data: 600 held-out ALOHA windows over three sets, whole 20-step sampler
+  n: 600
+  measured_on: host
+  source: measured
+  headline: false
+- id: chunk_mse_u85
+  metric: Action-chunk MSE
+  unit: rad^2
+  model: arm/npu/diffusion-policy_ethosu85.pte
+  value: 0.00112
+  data: 600 held-out ALOHA windows over three sets, whole 20-step sampler
+  n: 600
+  measured_on: host
+  source: measured
+  headline: true
+  verdict: usable
+  vs_fp32: chunk_mse_fp32
+- id: chunk_mse_u55_256
+  metric: Action-chunk MSE
+  unit: rad^2
+  model: arm/npu/diffusion-policy_ethosu55-256.pte
+  value: 0.00158
+  data: 600 held-out ALOHA windows over three sets, whole 20-step sampler
+  n: 600
+  measured_on: host
+  source: measured
+  headline: false
+  verdict: degraded
+  vs_fp32: chunk_mse_fp32

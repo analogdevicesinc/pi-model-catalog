@@ -1,0 +1,77 @@
+MIT License
+
+Copyright (c) 2026 Analog Devices, Inc.
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+
+The architecture follows Schmid, Koutini and Widmer, CP-Mobile (DCASE 2023
+Task 1). The implementation in this directory is this catalog's own; no code
+from the authors' repository, https://github.com/fschmid56/cpjku_dcase23, is
+included.
+
+
+Scope
+-----
+
+The MIT grant above covers everything in this directory, the trained weights
+and the programs built from them included, except the files named under
+"Other licences" below.
+
+
+Training data
+-------------
+
+The weights were fitted on these corpora. None of them adds a term beyond
+attribution.
+
+- FSD50K: E. Fonseca, X. Favory, J. Pons, F. Font and X. Serra, "FSD50K: an
+  Open Dataset of Human-Labeled Sound Events", IEEE/ACM TASLP 30, 2022.
+  https://zenodo.org/records/4060432. Only clips whose own licence is CC0 1.0
+  or CC BY 3.0 were used.
+- FSDKaggle2018: E. Fonseca et al., "General-purpose Tagging of Freesound
+  Audio with AudioSet Labels", DCASE 2018. https://zenodo.org/records/2552860.
+  Only clips whose own licence is CC0 1.0 or CC BY 3.0 were used.
+- RIRS_NOISES simulated room impulse responses: T. Ko, V. Peddinti, D. Povey,
+  M. L. Seltzer and S. Khudanpur, ICASSP 2017. https://www.openslr.org/28,
+  Apache License 2.0.
+
+The Freesound users and sound ids of every CC BY clip used are listed in
+NOTICE, which must accompany any redistribution of the weights or the programs
+built from them.
+
+The int8 programs in arm/npu/ were calibrated on windows of the same FSD50K
+training clips (CC0 1.0 or CC BY 3.0).
+
+The weights are a model fitted on this data, not a copy of it; no recording
+from these corpora is redistributed here except as input/README.md lists.
+
+
+Other licences
+--------------
+
+- input/: each recording's source and licence are in input/README.md. Seven
+  are Freesound clips dedicated to the public domain under CC0 1.0;
+  scene_speech.wav is a LibriSpeech utterance under CC BY 4.0, credited there.
+- arm/audio_pipelines/: the C sources are licensed under the Apache License,
+  Version 2.0 (https://www.apache.org/licenses/LICENSE-2.0), as each file's
+  SPDX header states.
+- arm/prebuilt/: the DK-E8 image also contains the ExecuTorch runtime, Arm
+  and Alif sources under their own licences, listed in boards/alif-e8/NOTICE
+  at the repository root, which must accompany any redistribution of the
+  image.

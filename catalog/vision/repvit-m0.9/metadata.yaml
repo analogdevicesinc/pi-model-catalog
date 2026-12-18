@@ -1,0 +1,61 @@
+format: 3
+id: vision/repvit-m0.9
+name: RepViT-M0.9
+headline: ImageNet-1K image classification with a reparameterized mobile CNN
+description: RepViT-M0.9, a CNN with ViT-style token and channel mixers, its training branches fused into plain convolutions.
+intended_use: General image classification of a photograph into 1,000 object categories, with a plain-convolution network.
+shows: The whole fused graph runs on the Ethos-U85 in one partition from on-chip SRAM; the Cortex-M55 only converts input and output.
+domain: vision
+task: classification
+architecture: repvit-cnn
+framework: pytorch
+input:
+  type: image
+  shape: [1, 3, 224, 224]
+  mean: [0.485, 0.456, 0.406]
+  std: [0.229, 0.224, 0.225]
+  features:
+    crop_pct: 0.95
+    interpolation: bicubic
+  description: RGB photo, short side resized to 235, centre-cropped to 224, ImageNet-normalized
+output:
+  type: class-score
+  classes: 1000
+  description: 1000 ImageNet-1K logits
+post_processing: The Cortex-M55 resizes, crops and normalizes the image, then takes the softmax and the top 5 classes.
+quantization:
+  weights: fp32
+  scheme: ptq
+  calibration: corpus
+program_caveats:
+  repvit-m0.9_ethosu85.pte: Int8; top-1 differs from fp32 on many photos, mostly where fp32 is unsure.
+  repvit-m0.9_ethosu55-256.pte: Same int8 recipe as the Ethos-U85 program, which misses fp32.
+  repvit-m0.9_ethosu55-128.pte: Same int8 recipe as the Ethos-U85 program, which misses fp32.
+license:
+  spdx: LicenseRef-ADI-APL2-NCRE
+  url: https://www.apache.org/licenses/LICENSE-2.0
+  tier: research
+  note: Non-commercial research and educational use only.
+upstream:
+  source: https://github.com/THU-MIG/RepViT
+  paper: https://arxiv.org/abs/2307.09283
+  weights: upstream-pretrained
+  weights_note: The timm repvit_m0_9.dist_300e_in1k checkpoint, fused to its deploy graph, otherwise unmodified.
+  training_corpora:
+  - {corpus: imagenet, reached: upstream}
+  - {corpus: open_images_v7, reached: calibration}
+  weights_url: https://huggingface.co/timm/repvit_m0_9.dist_300e_in1k/resolve/main/model.safetensors
+  weights_sha256: 89440fd4da9cadffbf80c36b7aef1c3e4aefa133348e3d93f348112f8eff75f9
+  weights_size_bytes: 22232904
+  weights_hf_id: timm/repvit_m0_9.dist_300e_in1k
+samples:
+- {filename: dog.jpg, label: Golden retriever puppy, default: true}
+- {filename: cat.jpg, label: Ginger tabby cat}
+limitations:
+- Int8 changes top-1 on many photos, mostly unsure ones; quantize the fused deploy graph, not the training one.
+- Accuracy here is family-level on COCO photos; ImageNet top-1 is timm's own figure.
+- Needs timm's exact front end (ImageNet mean and std, bicubic resize, centre crop).
+- 1000 ImageNet classes and no reject option; other domains need fine-tuning.
+related: [vision/edgenext-xx-small]
+tags: [classification, imagenet, repvit, reparameterizable, edge]
+status: built

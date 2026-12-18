@@ -1,0 +1,159 @@
+ADI Modified BSD 3-Clause License – CC BY-SA 4.0 Share-Alike Preservation
+
+Copyright (c) 2026 Analog Devices, Inc. and applicable upstream contributors.
+
+The terms of the BSD 3-Clause License apply to the Model with the following
+modification: Any distribution of the Model or a modified version of the Model
+must comply with the applicable CC BY-SA 4.0 share-alike terms.
+
+"The Model" is the source code and the model artifacts in this folder. The
+sample data in input/ stays under the licences stated in input/README.md.
+
+The BSD 3-Clause License and the upstream copyright notices follow.
+
+------------------------------------------------------------------------
+
+BSD 3-Clause License
+
+Copyright (c) 2026, Analog Devices, Inc.
+All rights reserved.
+
+Redistribution and use in source and binary forms, with or without
+modification, are permitted provided that the following conditions are met:
+
+1. Redistributions of source code must retain the above copyright notice, this
+   list of conditions and the following disclaimer.
+
+2. Redistributions in binary form must reproduce the above copyright notice,
+   this list of conditions and the following disclaimer in the documentation
+   and/or other materials provided with the distribution.
+
+3. Neither the name of the copyright holder nor the names of its
+   contributors may be used to endorse or promote products derived from
+   this software without specific prior written permission.
+
+THIS SOFTWARE IS PROVIDED BY THE COPYRIGHT HOLDERS AND CONTRIBUTORS "AS IS"
+AND ANY EXPRESS OR IMPLIED WARRANTIES, INCLUDING, BUT NOT LIMITED TO, THE
+IMPLIED WARRANTIES OF MERCHANTABILITY AND FITNESS FOR A PARTICULAR PURPOSE ARE
+DISCLAIMED. IN NO EVENT SHALL THE COPYRIGHT HOLDER OR CONTRIBUTORS BE LIABLE
+FOR ANY DIRECT, INDIRECT, INCIDENTAL, SPECIAL, EXEMPLARY, OR CONSEQUENTIAL
+DAMAGES (INCLUDING, BUT NOT LIMITED TO, PROCUREMENT OF SUBSTITUTE GOODS OR
+SERVICES; LOSS OF USE, DATA, OR PROFITS; OR BUSINESS INTERRUPTION) HOWEVER
+CAUSED AND ON ANY THEORY OF LIABILITY, WHETHER IN CONTRACT, STRICT LIABILITY,
+OR TORT (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE
+OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
+
+
+===============================================================================
+Third-party notices
+===============================================================================
+
+RNNoise (xiph/rnnoise)
+----------------------
+
+The following parts of this entry are the RNNoise project's work rather than
+this catalog's, and carry the RNNoise licence and copyright notice reproduced
+below:
+
+  - weights/rnnoise.pt, the trained parameters, which are the state dict of
+    models/rnnoise10Ga_12.pth from the model archive xiph/rnnoise names in its
+    model_version file, shipped unmodified.
+  - arm/rnnoise_dsp.c and arm/rnnoise_dsp.h, the 48 kHz signal path, derived
+    from the reference implementation: the band edges, the analysis and
+    synthesis windows, the pitch estimator and the comb filter come from it.
+  - python/model.py and python/rnnoise_dsp.py, which follow the reference
+    network definition and the reference signal path layer for layer, so the
+    published state dict loads without key remapping.
+
+Upstream terms: https://github.com/xiph/rnnoise/blob/main/COPYING
+
+Copyright (c) 2007-2017, 2024 Jean-Marc Valin
+Copyright (c) 2023 Amazon
+Copyright (c) 2017, Mozilla
+Copyright (c) 2005-2017, Xiph.Org Foundation
+Copyright (c) 2003-2004, Mark Borgerding
+
+Redistribution and use in source and binary forms, with or without
+modification, are permitted provided that the following conditions
+are met:
+
+- Redistributions of source code must retain the above copyright
+notice, this list of conditions and the following disclaimer.
+
+- Redistributions in binary form must reproduce the above copyright
+notice, this list of conditions and the following disclaimer in the
+documentation and/or other materials provided with the distribution.
+
+- Neither the name of the Xiph.Org Foundation nor the names of its
+contributors may be used to endorse or promote products derived from
+this software without specific prior written permission.
+
+THIS SOFTWARE IS PROVIDED BY THE COPYRIGHT HOLDERS AND CONTRIBUTORS
+``AS IS'' AND ANY EXPRESS OR IMPLIED WARRANTIES, INCLUDING, BUT NOT
+LIMITED TO, THE IMPLIED WARRANTIES OF MERCHANTABILITY AND FITNESS FOR
+A PARTICULAR PURPOSE ARE DISCLAIMED.  IN NO EVENT SHALL THE FOUNDATION
+OR CONTRIBUTORS BE LIABLE FOR ANY DIRECT, INDIRECT, INCIDENTAL,
+SPECIAL, EXEMPLARY, OR CONSEQUENTIAL DAMAGES (INCLUDING, BUT NOT
+LIMITED TO, PROCUREMENT OF SUBSTITUTE GOODS OR SERVICES; LOSS OF USE,
+DATA, OR PROFITS; OR BUSINESS INTERRUPTION) HOWEVER CAUSED AND ON ANY
+THEORY OF LIABILITY, WHETHER IN CONTRACT, STRICT LIABILITY, OR TORT
+(INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE
+OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
+
+
+Corpora behind the upstream checkpoint
+--------------------------------------
+
+The checkpoint was fitted by Xiph.Org, not here, and this entry distributes no
+part of the corpora it was fitted on. Their terms are recorded because they sit
+in the provenance chain of the weights, and all of them are cited from the
+published terms rather than independently re-checked here:
+
+  - Clean speech, the 27 downloads listed in xiph/rnnoise's datasets.txt: 26
+    are published under CC BY-SA 4.0 and one, OpenSLR 109 (Hi-Fi TTS), under
+    CC BY 4.0. CC BY-SA 4.0 permits commercial use and attaches a ShareAlike
+    condition to adapted material.
+  - Noise, the collection at https://media.xiph.org/rnnoise/: donated by
+    contributors and dedicated to the public domain under CC0 1.0 by the page
+    that distributes it. That page also states very little verification was
+    performed on the donated files, so the dedication rests on the
+    contributors' own assertion.
+
+Whether a corpus's terms reach a checkpoint fitted on that data is unsettled.
+The licence covering the weights in this entry is the BSD 3-Clause grant above.
+
+
+Bundled audio samples
+---------------------
+
+input/noisy_48k.wav and input/enhanced.wav contain a 2 s excerpt of LibriSpeech
+utterance 1272-135031-0011, mixed with generated pink noise. LibriSpeech
+(Panayotov, Chen, Povey and Khudanpur, ICASSP 2015,
+https://www.openslr.org/12) is distributed under CC BY 4.0 and is built from
+public-domain LibriVox recordings.
+
+
+Calibration and evaluation data
+-------------------------------
+
+The int8 activation ranges of arm/npu/rnnoise_ethosu85.pte were set from 32
+mixtures of these corpora. No part of them is distributed with this entry.
+
+  - VCTK Corpus 0.92 mic1, 32 speakers outside p232 and p257 (J. Yamagishi,
+    C. Veaux, K. MacDonald, Centre for Speech Technology Research, University
+    of Edinburgh, https://datashare.ed.ac.uk/handle/10283/3443), Creative
+    Commons Attribution 4.0 International
+    (https://creativecommons.org/licenses/by/4.0/).
+  - FSD50K (https://zenodo.org/records/4060432): only clips whose own licence
+    is CC0 1.0 or Creative Commons Attribution. The CC BY 3.0 clips used, by
+    Freesound sound id and user: 97786 by CGEffex, 69738 by FaireDesVagues,
+    56970 by NoiseCollector, 216282 by RSilveira_88, 121019 by Thirsk, 98053
+    by Tomlija, 119237 by clruwe, 59198 by dobroide, 87612 by jppi_Stu, 120689
+    by juskiddink, 127822 by martats, 68655 by mikaelfernstrom, 24695 by
+    patchen, 173913 by pgonsilva, 137601 by quartertone, 86361 by sandyrb,
+    331160 by starinatwalls, 256813 by temawas, 388905 by ycbcr
+    (https://creativecommons.org/licenses/by/3.0/). The other 13 clips are
+    dedicated to the public domain under CC0 1.0.
+
+The quality figures are measured on VCTK 0.92 speakers p232 and p257 mixed
+with FSD50K CC0 and CC BY test clips, under the same terms.

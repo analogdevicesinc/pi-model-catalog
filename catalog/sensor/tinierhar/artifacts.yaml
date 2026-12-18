@@ -1,0 +1,136 @@
+# Generated. Edit metadata.yaml, not this file.
+format: 3
+model:
+  params: 11682
+  macs: 374464
+  act_peak_mb: 0.0107
+app:
+  state_bytes: 3081
+programs:
+- file: arm/npu/tinierhar_ethosu55-128.pte
+  sha256: e5d4732654057bbb2bb6bab8b408ee1aa8614258e5ded8f5d13a0ab2fb9beab9
+  bytes: 121200
+  npu: ethos-u55-128
+  core: cortex-m55-he
+  clock_mhz: 160
+  quant: int8-sym-per-channel
+  input_shape:
+  - 1
+  - 6
+  - 128
+  build_default: false
+  graph:
+    partitions: 1
+    npu_ops: 2106
+    cpu_ops: 2
+    cpu_compute_ops: 0
+    cpu_operators: []
+  memory:
+    mode: Shared_Sram
+    arena: 4608
+    method: 4505
+    weights: 71184
+    cmd_stream: 47364
+  fit:
+    verdict: 'yes'
+    placement: fits_shared_sram
+    on_chip_kb: 9
+    external_ram: false
+  calibration:
+    source: corpus
+    n: 512
+  toolchain:
+    executorch: 1.2.0
+    vela: 5.2.0
+- file: arm/npu/tinierhar_ethosu55-256.pte
+  sha256: b3d409ea4fc48e39eebdd8e36c1fef27f0e5e8092fc2c5d2999274bae2e715b9
+  bytes: 121136
+  npu: ethos-u55-256
+  core: cortex-m55-hp
+  clock_mhz: 400
+  quant: int8-sym-per-channel
+  input_shape:
+  - 1
+  - 6
+  - 128
+  build_default: false
+  graph:
+    partitions: 1
+    npu_ops: 2106
+    cpu_ops: 2
+    cpu_compute_ops: 0
+    cpu_operators: []
+  memory:
+    mode: Shared_Sram
+    arena: 4608
+    method: 4505
+    weights: 71184
+    cmd_stream: 47300
+  fit:
+    verdict: 'yes'
+    placement: fits_shared_sram
+    on_chip_kb: 9
+    external_ram: false
+  calibration:
+    source: corpus
+    n: 512
+  toolchain:
+    executorch: 1.2.0
+    vela: 5.2.0
+- file: arm/npu/tinierhar_ethosu85.pte
+  sha256: f7ac5fd1e768814eebefdbda7fa9ec9ff663b3c49f035793e01d9c8b2018914b
+  bytes: 127536
+  npu: ethos-u85-256
+  clock_mhz: 400
+  quant: int8-sym-per-channel
+  input_shape:
+  - 1
+  - 6
+  - 128
+  build_default: true
+  graph:
+    partitions: 1
+    npu_ops: 2106
+    cpu_ops: 2
+    cpu_compute_ops: 0
+    cpu_operators: []
+  memory:
+    mode: Sram_Only
+    arena: 4608
+    method: 4493
+    weights: 74848
+    cmd_stream: 50164
+  fit:
+    verdict: 'yes'
+    placement: fits_as_shipped
+    on_chip_kb: 131
+    external_ram: false
+  calibration:
+    source: corpus
+    n: 512
+  toolchain:
+    executorch: 1.2.0
+    vela: 5.2.0
+board_images:
+- board: alif-e8
+  image: arm/prebuilt/tinierhar_alif-e8.elf
+  sha256: 1bc02c2cc48024ce28c6656b98631b1d6b70a0b8f67ce0f44b7a4ae94008a8d5
+  program: arm/npu/tinierhar_ethosu85.pte
+  memory_layout: zoneAB
+  needs_full_sram: false
+files:
+- path: weights/tinierhar.pth
+  sha256: 619c7663508bbe0de4fd0e5a92dbcc2aae2d6fbac34abea077aa9c8d2cd21d24
+  bytes: 60469
+- path: weights/tinierhar_int8.tflite
+  sha256: 05185a8067c14b622049dd082d5821544ad4fdb8c2494e11d10d0555b201fe83
+  bytes: 399392
+- path: arm/prebuilt/tinierhar-xnnpack.pte
+  sha256: 225f09bf5c130c330ac55a203b27562b5a60913fefb992e421b9b99532084396
+  bytes: 199704
+capabilities:
+- npu-whole-graph
+- fits-sram
+- streaming
+- real-time
+- low-power-core

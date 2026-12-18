@@ -1,0 +1,78 @@
+# Generated. Edit metadata.yaml, not this file.
+format: 3
+latency:
+- program: arm/npu/efficientsed_ethosu85.pte
+  program_sha256: 7411121927dc7a73f4f146b9450c580975b0e48727ab9c9bbfb2872eb5eb2b00
+  npu: ethos-u85-256
+  measured_on: silicon
+  device: alif-e8
+  scope: whole_call
+  clock_mhz: 400
+  cycles: {npu: null, cpu: null, call: 53910231}
+  ms: 134.776
+  calls: 10
+  input: input/scene_speech_alarm_music.wav
+  memory_layout: full8
+accuracy:
+- id: fsd50k_map
+  metric: Clip mAP
+  unit: fraction
+  model: fp32
+  value: 0.5041
+  data: FSD50K eval, CC0 and CC BY clips, 150 classes shared with AudioSet tagging, clip score the max over frames
+  n: 6654
+  measured_on: host
+  source: measured
+  headline: true
+  baselines:
+  - {name: class prior, value: 0.0203, beats: true}
+  - {name: backbone without the head, value: 0.5023, beats: true}
+  - {name: audio/efficientat-mn04 as shipped, value: 0.3500, beats: true}
+  - {name: 'efficientat-mn04, its training front end', value: 0.5051, beats: false}
+- id: fsd50k_map_vocab
+  metric: Clip mAP
+  unit: fraction
+  model: fp32
+  value: 0.4971
+  data: FSD50K eval, CC0 and CC BY clips, the 153 classes this vocabulary reaches, clip score the max over frames
+  n: 6654
+  measured_on: host
+  source: measured
+  headline: false
+  baselines:
+  - {name: class prior, value: 0.0200, beats: true}
+- id: scene_event_f1_all
+  metric: Event F1, all classes
+  unit: fraction
+  model: fp32
+  value: 0.0566
+  data: 2,802 scenes from 934 FSD50K CC0 and CC BY eval clips over silence, noise or a steady background, threshold 0.30
+  n: 2802
+  measured_on: host
+  source: measured
+  headline: false
+  baselines:
+  - {name: every frame active, value: 0.0, beats: true}
+  - {name: backbone without the head, value: 0.0424, beats: true}
+  - {name: level detector given the class, value: 0.2352, beats: false}
+- id: psds1_upstream
+  metric: PSDS1
+  unit: percent
+  model: fp32
+  value: 40.10
+  data: AudioSet Strong eval, the authors' mean over training runs of this configuration
+  measured_on: host
+  source: upstream
+  headline: false
+- id: fsd50k_map_u85
+  metric: Clip mAP
+  unit: fraction
+  model: arm/npu/efficientsed_ethosu85.pte
+  value: 0.4973
+  data: FSD50K eval, CC0 and CC BY clips, 150 classes shared with AudioSet tagging, clip score the max over frames
+  n: 6654
+  measured_on: host
+  source: measured
+  headline: true
+  verdict: usable
+  vs_fp32: fsd50k_map

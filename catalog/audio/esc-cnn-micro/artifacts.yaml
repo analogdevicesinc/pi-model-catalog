@@ -1,0 +1,132 @@
+# Generated. Edit metadata.yaml, not this file.
+format: 3
+model:
+  params: 32046
+  macs: 2148480
+  act_peak_mb: 0.2243
+programs:
+- file: arm/npu/esc-cnn-micro_ethosu55-128.pte
+  sha256: 000414383fadb799d756d509234e5ff432a48127244eb6f8d7b07337a57a86e2
+  bytes: 44464
+  npu: ethos-u55-128
+  core: cortex-m55-he
+  clock_mhz: 160
+  quant: int8-sym-per-channel
+  input_shape:
+  - 1
+  - 1
+  - 30
+  - 40
+  build_default: false
+  graph:
+    partitions: 1
+    npu_ops: 14
+    cpu_ops: 2
+    cpu_compute_ops: 0
+    cpu_operators: []
+  memory:
+    mode: Shared_Sram
+    arena: 76064
+    method: 6673
+    weights: 39888
+    cmd_stream: 1936
+  fit:
+    verdict: 'yes'
+    placement: fits_shared_sram
+    on_chip_kb: 81
+    external_ram: false
+  calibration:
+    source: corpus
+    n: 256
+  toolchain:
+    executorch: 1.2.0
+    vela: 5.2.0
+- file: arm/npu/esc-cnn-micro_ethosu55-256.pte
+  sha256: 1706a8c23d7bbd4bda39b886f5836dfcfc96d12d0fa62ec0df77af97438e811c
+  bytes: 44304
+  npu: ethos-u55-256
+  core: cortex-m55-hp
+  clock_mhz: 400
+  quant: int8-sym-per-channel
+  input_shape:
+  - 1
+  - 1
+  - 30
+  - 40
+  build_default: false
+  graph:
+    partitions: 1
+    npu_ops: 14
+    cpu_ops: 2
+    cpu_compute_ops: 0
+    cpu_operators: []
+  memory:
+    mode: Shared_Sram
+    arena: 76064
+    method: 6673
+    weights: 39872
+    cmd_stream: 1788
+  fit:
+    verdict: 'yes'
+    placement: fits_shared_sram
+    on_chip_kb: 81
+    external_ram: false
+  calibration:
+    source: corpus
+    n: 256
+  toolchain:
+    executorch: 1.2.0
+    vela: 5.2.0
+- file: arm/npu/esc-cnn-micro_ethosu85.pte
+  sha256: d9302d717178ca56042e64b33d91e59bfa685b9248129a05ff7394c2dd551695
+  bytes: 52960
+  npu: ethos-u85-256
+  clock_mhz: 400
+  quant: int8-sym-per-channel
+  input_shape:
+  - 1
+  - 1
+  - 30
+  - 40
+  build_default: true
+  graph:
+    partitions: 1
+    npu_ops: 57
+    cpu_ops: 2
+    cpu_compute_ops: 0
+    cpu_operators: []
+  memory:
+    mode: Sram_Only
+    arena: 72000
+    method: 6661
+    weights: 48800
+    cmd_stream: 1644
+  fit:
+    verdict: 'yes'
+    placement: fits_as_shipped
+    on_chip_kb: 127
+    external_ram: false
+  calibration:
+    source: corpus
+    n: 256
+  toolchain:
+    executorch: 1.2.0
+    vela: 5.2.0
+board_images:
+- board: alif-e8
+  image: arm/prebuilt/esc-cnn-micro_alif-e8.elf
+  sha256: afddcf35d71a3259a85f7948c8529d3b977c5e0a66e711ecbfb35480ff96b86f
+  program: arm/npu/esc-cnn-micro_ethosu85.pte
+  memory_layout: zoneAB
+  needs_full_sram: false
+files:
+- path: weights/esc_cnn_micro.pt
+  sha256: 2a68e7de2a64784f563cea0e03a32014cdcb1a7fccbddb9d5d7629193772bfb5
+  bytes: 159515
+- path: arm/cpu/esc-cnn-micro_cortexm.pte
+  sha256: 9c068d1229a5642e96d439f61df58215b5eee9c20216673580ad8f34ad8f95ce
+  bytes: 59672
+capabilities:
+- npu-whole-graph
+- fits-sram
+- low-power-core

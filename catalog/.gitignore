@@ -1,0 +1,24 @@
+# What running the catalog leaves in a clone.
+
+# Python bytecode
+__pycache__/
+*.pyc
+
+# Files the laptop demos write next to demo.py when no output flag is given
+/*/*/python/enhanced.wav
+/*/*/python/output_enhanced.wav
+/*/*/python/output_transparent.wav
+/*/*/python/gated.wav
+/*/*/python/rendered_binaural.wav
+/*/*/python/sep_[12].wav
+/*/*/python/source_[12].wav
+/*/*/python/stem_[1-4]_*.wav
+/*/*/python/output_depth.png
+/*/*/python/output_mask.png
+/*/*/python/output_mask_[0-9].png
+
+# Firmware built from source with arm/build.sh
+/*/*/arm/build/
+
+# Audio boards/alif-e8/run.py writes (default: <input>_e8.wav next to the input, so under input/)
+*_e8.wav

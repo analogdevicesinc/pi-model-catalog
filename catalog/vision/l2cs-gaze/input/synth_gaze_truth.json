@@ -1,0 +1,32 @@
+[
+  {
+    "filename": "synth_gaze_p+00_y+00.png",
+    "pitch_deg": 0.0,
+    "yaw_deg": 0.0,
+    "seed": 903001
+  },
+  {
+    "filename": "synth_gaze_p-40_y+00.png",
+    "pitch_deg": -40.0,
+    "yaw_deg": 0.0,
+    "seed": 903002
+  },
+  {
+    "filename": "synth_gaze_p+40_y+00.png",
+    "pitch_deg": 40.0,
+    "yaw_deg": 0.0,
+    "seed": 903003
+  },
+  {
+    "filename": "synth_gaze_p+00_y-45.png",
+    "pitch_deg": 0.0,
+    "yaw_deg": -45.0,
+    "seed": 903004
+  },
+  {
+    "filename": "synth_gaze_p+00_y+45.png",
+    "pitch_deg": 0.0,
+    "yaw_deg": 45.0,
+    "seed": 903005
+  }
+]

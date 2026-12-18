@@ -1,0 +1,58 @@
+format: 3
+id: sensor/prnet
+name: PrNet
+headline: GNSS pseudorange bias correction with a per-satellite MLP
+description: A small MLP reads six features per tracked satellite and regresses that satellite's pseudorange bias in metres.
+intended_use: Correcting the pseudorange bias of each tracked satellite ahead of the position solver in a GNSS receiver.
+shows: A whole epoch of satellites goes through the Ethos-U85 in one call, the whole graph on the NPU from on-chip SRAM.
+domain: sensor
+task: gnss-correction
+architecture: mlp-per-satellite
+framework: onnx
+input:
+  type: time-series
+  shape: [1, 64, 6]
+  channels: [cn0_dbhz, elevation_deg, azimuth_deg, pr_residual_m, pr_rate_mps, sv_clock_bias_m]
+  features:
+    feature_dim: 6
+    dtype: float32
+    normalization: baked-in
+  description: one row per satellite, raw values, zero-padded to 64 rows; normalisation is inside the graph
+output:
+  type: regression
+  shape: [1, 64, 1]
+  details:
+    units: meters
+  description: pseudorange bias per satellite row in metres, to subtract before the position solver; padding rows are ignored
+post_processing: The Cortex-M55 packs the epoch's satellites into 64 rows, then subtracts each predicted bias from its residual.
+streaming:
+  frame_ms: 1000.0
+  hop_ms: 1000.0
+  budget_ms: 1000.0
+quantization:
+  weights: int8-sym-per-tensor
+  scheme: ptq
+program_caveats:
+  prnet_ethosu55-256.pte: 8-bit activations; its corrections miss the fp32 reference.
+  prnet_ethosu55-128.pte: Same 8-bit quantization as the Ethos-U55-256 program, which misses fp32.
+license:
+  spdx: Apache-2.0
+  url: https://www.apache.org/licenses/LICENSE-2.0
+  tier: commercial
+upstream:
+  source: https://github.com/AILocAR/PrNet
+  paper: https://arxiv.org/abs/2309.12204
+  weights: synthetic
+  weights_note: Upstream RouteR head topology, trained here on a synthetic GNSS bias model over six features.
+  training_corpora: []
+samples:
+- {filename: gnss_epoch.csv, label: Two satellite epochs, default: true}
+- {filename: gnss_sky_conditions.csv, label: Urban canyon then open sky}
+limitations:
+- Trained and scored on a synthetic bias model; never measured on a real GNSS trace. Retrain on receiver data.
+- On the bundled epochs a three-term fit and a scaled copy of the residual column both beat it.
+- Six-feature input, not the upstream 16-feature GSDC set; not a drop-in for the upstream checkpoint.
+- The Ethos-U55 programs use 8-bit activations, and the Ethos-U55-256 one misses the fp32 correction.
+related: []
+tags: [gnss, pseudorange-correction, positioning, mlp, inertial-navigation, edge]
+status: built

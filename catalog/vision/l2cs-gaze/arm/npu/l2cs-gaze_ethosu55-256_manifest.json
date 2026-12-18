@@ -1,0 +1,46 @@
+{
+  "model": "l2cs-gaze",
+  "description": "ExecuTorch ARM Ethos-U55 whole-graph lowering of l2cs-gaze (PT2E int8), compiled for the 256-MAC configuration.",
+  "vela": {
+    "accelerator": "ethos-u55-256",
+    "system_config": "Ethos_U55_High_End_Embedded",
+    "memory_mode": "Shared_Sram",
+    "npu_ops": 112,
+    "cpu_ops": 2,
+    "cpu_compute_ops": 0,
+    "cpu_compute_operators": [],
+    "partitions": 1
+  },
+  "sizes": {
+    "cmd_stream_bytes": 7796,
+    "weights_bytes": 75888,
+    "arena_bytes": 352368,
+    "runtime_bytes": 753313,
+    "sram_bytes": 1189365,
+    "nvm_bytes": 83684
+  },
+  "input_shape": [
+    1,
+    3,
+    224,
+    224
+  ],
+  "quantization": {
+    "activations": "int8"
+  },
+  "resolved_via": "fn:load_model",
+  "weights_digest": "sd1:b94b32a2127eda0aa565e6d2f6dd3f101dab4d19c6f65006d55791bb2e5163ca",
+  "weights_digest_source": "state_dict",
+  "calibration": {
+    "source": "generated in code: this entry's procedural face generator (MIT)",
+    "chain": "demo.preprocess(8-bit PNG render)",
+    "n": 256,
+    "note": "this entry's procedural face generator (MIT, generated in the repository): one render per seed, pitch and yaw uniform on [-60, 60] degrees; seeds disjoint from every training, validation and evaluation draw; no photograph"
+  },
+  "toolchain": {
+    "executorch": "1.2.0",
+    "torch": "2.11.0",
+    "vela": "5.2.0"
+  },
+  "program_sha256": "50d856b058b7870e8ab253d6ca2c76e80f84f363143310b3ae2af03be9cec9d9"
+}

@@ -1,0 +1,85 @@
+# Generated. Edit metadata.yaml, not this file.
+format: 3
+latency:
+- program: arm/npu/yamnet_ethosu85.pte
+  program_sha256: c90733fd3ea49bd5e847b9f23e771744d957f3e2e55d484fc1fa802b16b14eb5
+  npu: ethos-u85-256
+  measured_on: silicon
+  device: alif-e8
+  scope: whole_call
+  clock_mhz: 400
+  cycles: {npu: null, cpu: null, call: 2156455}
+  ms: 5.391
+  calls: 10
+  input: input/music_16k.wav
+  memory_layout: full8
+- program: arm/npu/yamnet_ethosu85.pte
+  program_sha256: c90733fd3ea49bd5e847b9f23e771744d957f3e2e55d484fc1fa802b16b14eb5
+  npu: ethos-u85-256
+  measured_on: silicon
+  device: alif-e8
+  scope: npu_only
+  clock_mhz: 400
+  cycles: {npu: 1499520, cpu: null, call: null}
+  ms: 3.749
+  calls: 4
+  placement: sram_staged
+  reference_check: {result: bit-exact, elements: 6180, inputs: 4}
+accuracy:
+- id: fsd50k_map
+  metric: mAP
+  unit: mean average precision over 176 classes
+  model: fp32
+  value: 0.4313
+  data: FSD50K evaluation split, CC0 and CC BY clips, the 176 classes that are YAMNet outputs, clip score the mean of patch scores
+  n: 6654
+  measured_on: host
+  source: measured
+  headline: true
+  baselines:
+  - {name: constant score, value: 0.0181, beats: true}
+- id: fsd50k_map_onnx_int8
+  metric: mAP
+  unit: mean average precision over 176 classes
+  model: weights/yamnet_int8.onnx
+  value: 0.4252
+  data: FSD50K evaluation split, CC0 and CC BY clips, the 176 classes that are YAMNet outputs, clip score the mean of patch scores
+  n: 6654
+  measured_on: host
+  source: measured
+  headline: true
+  verdict: usable
+  vs_fp32: fsd50k_map
+  baselines:
+  - {name: constant score, value: 0.0181, beats: true}
+- id: fsd50k_map_u85
+  metric: mAP
+  model: arm/npu/yamnet_ethosu85.pte
+  value: 0.4304
+  data: FSD50K evaluation split, CC0 and CC BY clips, the 176 classes that are YAMNet outputs, clip score the mean of patch scores
+  n: 6654
+  measured_on: host
+  source: measured
+  headline: true
+  verdict: usable
+  vs_fp32: fsd50k_map
+- id: top1_agree_clip_u85
+  metric: Top-1 same as fp32, per clip
+  unit: fraction of clips
+  model: arm/npu/yamnet_ethosu85.pte
+  value: 0.9678
+  data: FSD50K evaluation split, CC0 and CC BY clips
+  n: 6654
+  measured_on: host
+  source: measured
+  headline: false
+- id: top1_agree_patch_u85
+  metric: Top-1 same as fp32, per patch
+  unit: fraction of patches
+  model: arm/npu/yamnet_ethosu85.pte
+  value: 0.947
+  data: FSD50K evaluation split, CC0 and CC BY clips
+  n: 125882
+  measured_on: host
+  source: measured
+  headline: false

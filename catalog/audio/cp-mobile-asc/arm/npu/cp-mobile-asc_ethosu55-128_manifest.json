@@ -1,0 +1,46 @@
+{
+  "model": "cp-mobile-asc",
+  "description": "ExecuTorch ARM Ethos-U55 whole-graph lowering of cp-mobile-asc (PT2E int8), compiled for the 128-MAC configuration.",
+  "vela": {
+    "accelerator": "ethos-u55-128",
+    "system_config": "Ethos_U55_High_End_Embedded",
+    "memory_mode": "Shared_Sram",
+    "npu_ops": 491,
+    "cpu_ops": 2,
+    "cpu_compute_ops": 0,
+    "cpu_compute_operators": [],
+    "partitions": 1
+  },
+  "sizes": {
+    "cmd_stream_bytes": 42640,
+    "weights_bytes": 71744,
+    "arena_bytes": 618416,
+    "runtime_bytes": 128673,
+    "sram_bytes": 861473,
+    "nvm_bytes": 114384
+  },
+  "input_shape": [
+    1,
+    1,
+    256,
+    100
+  ],
+  "quantization": {
+    "activations": "int8"
+  },
+  "resolved_via": "class:CPMobileASC+cp-mobile-asc.pt",
+  "weights_digest": "sd1:326fe0a075975a451cf88c9f305d13ccdb64bb127074abbbc48a7a52ff6e7a89",
+  "weights_digest_source": "state_dict",
+  "calibration": {
+    "source": "fsd50k_cc0_ccby",
+    "chain": "python/demo.py compute_mel over 16,000 samples, (1, 1, 256, 100) natural-log mel power, no normalisation",
+    "n": 256,
+    "note": "windows from the training split only: 8 per class for the 30 classes (FSD50K CC0 / CC BY 3.0 train clips, one window per clip at an energy-gated offset) and 16 windows of train clips that hit none of the classes; no clip or Freesound uploader from the validation or test split"
+  },
+  "toolchain": {
+    "executorch": "1.2.0",
+    "torch": "2.11.0",
+    "vela": "5.2.0"
+  },
+  "program_sha256": "fc89832e63956b57a1599744ba4881f17a62c36968079799743fcbbac5f8a8ae"
+}

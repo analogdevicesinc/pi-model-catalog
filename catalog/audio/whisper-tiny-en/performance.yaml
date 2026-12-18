@@ -1,0 +1,39 @@
+# Generated. Edit metadata.yaml, not this file.
+format: 3
+latency:
+- program: weights/whisper_tiny_en_e8.cms.bin
+  program_sha256: 905dd6bd323a01cd0203a004ffc82cbd79832a73ce2890d358c4ed9d876eee20
+  npu: ethos-u85-256
+  measured_on: silicon
+  device: alif-e8
+  scope: whole_call
+  clock_mhz: 400
+  cycles: {npu: null, cpu: null, call: 26242349}
+  ms: 65.606
+  calls: 1
+  input: input/speech_clean_16k.wav
+  memory_layout: full8
+accuracy:
+- id: wer_librispeech
+  metric: Word error rate
+  unit: fraction
+  model: fp32
+  value: 0.0536
+  data: LibriSpeech test-clean, 5 utterances from each of the 40 speakers, greedy decode, no language model
+  n: 200
+  measured_on: host
+  source: measured
+  headline: true
+  baselines:
+  - {name: empty transcript, value: 1.0, beats: true}
+  - {name: one fixed sentence, value: 0.982, beats: true}
+- id: wer_librispeech_upstream
+  metric: Word error rate
+  unit: fraction
+  model: fp32
+  value: 0.081
+  data: LibriSpeech test-clean, all utterances, as OpenAI reports it
+  n: 2620
+  measured_on: host
+  source: upstream
+  headline: false

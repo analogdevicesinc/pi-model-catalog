@@ -1,0 +1,165 @@
+# Generated. Edit metadata.yaml, not this file.
+format: 3
+latency:
+- program: arm/npu/ds-cnn-s_ethosu55-128.pte
+  program_sha256: b2c343756b434c7473648114a8278b39d1b870af3cfb795766dcb428d7d8216a
+  npu: ethos-u55-128
+  measured_on: fvp
+  device: corstone-fvp
+  scope: whole_call
+  clock_mhz: 160
+  cycles: {npu: 202682, cpu: 75246, call: null}
+  ms: 1.737
+- program: arm/npu/ds-cnn-s_ethosu55-256.pte
+  program_sha256: 1c7b88b182367fc139b200d754d509f0bbe00526854bf5ed1dcb10dfec90695f
+  npu: ethos-u55-256
+  measured_on: silicon
+  device: alif-e8
+  scope: whole_call
+  clock_mhz: 400
+  cycles: {npu: null, cpu: null, call: 341487}
+  ms: 0.854
+  calls: 10
+  input: input/real_yes.wav
+  memory_layout: zoneAB
+- program: arm/npu/ds-cnn-s_ethosu55-256.pte
+  program_sha256: 1c7b88b182367fc139b200d754d509f0bbe00526854bf5ed1dcb10dfec90695f
+  npu: ethos-u55-256
+  measured_on: silicon
+  device: alif-e8
+  scope: npu_only
+  clock_mhz: 400
+  cycles: {npu: 113769, cpu: null, call: null}
+  ms: 0.284
+  calls: 22
+  placement: sram_staged
+  reference_check: {result: bit-exact, elements: 264, inputs: 22}
+- program: arm/npu/ds-cnn-s_ethosu85.pte
+  program_sha256: 46928ad7bb1f41ccaac13fcf7ec9622f766947d01ed34e85fed622a7718f1de0
+  npu: ethos-u85-256
+  measured_on: silicon
+  device: alif-e8
+  scope: whole_call
+  clock_mhz: 400
+  cycles: {npu: null, cpu: null, call: 135288}
+  ms: 0.338
+  calls: 10
+  input: input/real_yes.wav
+  memory_layout: zoneAB
+- program: arm/npu/ds-cnn-s_ethosu85.pte
+  program_sha256: 46928ad7bb1f41ccaac13fcf7ec9622f766947d01ed34e85fed622a7718f1de0
+  npu: ethos-u85-256
+  measured_on: silicon
+  device: alif-e8
+  scope: npu_only
+  clock_mhz: 400
+  cycles: {npu: 94315, cpu: null, call: null}
+  ms: 0.236
+  calls: 22
+  placement: sram_staged
+  reference_check: {result: bit-exact, elements: 264, inputs: 22}
+accuracy:
+- id: accuracy
+  metric: Top-1 accuracy
+  unit: fraction
+  model: fp32
+  value: 0.957621
+  data: Speech Commands v2 official test split, 12 classes, plus 1,100 background-noise silence windows
+  n: 12105
+  measured_on: host
+  source: measured
+  headline: true
+  baselines:
+  - {name: always `unknown`, value: 0.572573, beats: true}
+  - {name: 'same graph, random init', value: 0.572573, beats: true}
+  - {name: uniform guess, value: 0.083333, beats: true}
+- id: recall_go
+  metric: Recall, `go`
+  unit: fraction
+  model: fp32
+  value: 0.850746
+  data: the 402 `go` clips of the Speech Commands v2 official test split
+  n: 402
+  measured_on: host
+  source: measured
+  headline: false
+- id: recall_yes
+  metric: Recall, `yes`
+  unit: fraction
+  model: fp32
+  value: 0.945107
+  data: the 419 `yes` clips of the Speech Commands v2 official test split
+  n: 419
+  measured_on: host
+  source: measured
+  headline: false
+- id: recall_silence
+  metric: Recall, `silence`
+  unit: fraction
+  model: fp32
+  value: 1.0
+  data: 1,100 windows cut from the six recordings the training silence is cut from
+  n: 1100
+  measured_on: host
+  source: measured
+  headline: false
+- id: accuracy_u85
+  metric: Top-1 accuracy
+  unit: fraction
+  model: arm/npu/ds-cnn-s_ethosu85.pte
+  value: 0.957538
+  data: Speech Commands v2 official test split, 12 classes, plus 1,100 background-noise silence windows
+  n: 12105
+  measured_on: host
+  source: measured
+  headline: true
+  verdict: usable
+  vs_fp32: accuracy
+- id: accuracy_u55_256
+  metric: Top-1 accuracy
+  unit: fraction
+  model: arm/npu/ds-cnn-s_ethosu55-256.pte
+  value: 0.957538
+  data: Speech Commands v2 official test split, 12 classes, plus 1,100 background-noise silence windows
+  n: 12105
+  measured_on: host
+  source: measured
+  headline: false
+  verdict: usable
+  vs_fp32: accuracy
+- id: accuracy_u55_128
+  metric: Top-1 accuracy
+  unit: fraction
+  model: arm/npu/ds-cnn-s_ethosu55-128.pte
+  value: 0.957538
+  data: Speech Commands v2 official test split, 12 classes, plus 1,100 background-noise silence windows
+  n: 12105
+  measured_on: host
+  source: measured
+  headline: false
+  verdict: usable
+  vs_fp32: accuracy
+- id: recall_yes_u85
+  metric: Recall, `yes`
+  unit: fraction
+  model: arm/npu/ds-cnn-s_ethosu85.pte
+  value: 0.945107
+  data: the 419 `yes` clips of the Speech Commands v2 official test split
+  n: 419
+  measured_on: host
+  source: measured
+  headline: false
+  verdict: usable
+  vs_fp32: recall_yes
+- id: recall_go_u85
+  metric: Recall, `go`
+  unit: fraction
+  model: arm/npu/ds-cnn-s_ethosu85.pte
+  value: 0.845771
+  data: the 402 `go` clips of the Speech Commands v2 official test split
+  n: 402
+  measured_on: host
+  source: measured
+  headline: false
+  verdict: usable
+  vs_fp32: recall_go

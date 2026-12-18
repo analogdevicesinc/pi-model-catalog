@@ -1,0 +1,125 @@
+# Generated. Edit metadata.yaml, not this file.
+format: 3
+latency:
+- program: arm/npu/matchboxnet_ethosu55-128.pte
+  program_sha256: 0da3cbfb8b773bb0667d37d307579033a8517eded2b4db08b722f3e9ac04486e
+  npu: ethos-u55-128
+  measured_on: fvp
+  device: corstone-fvp
+  scope: whole_call
+  clock_mhz: 160
+  cycles: {npu: 733858, cpu: 303098, call: null}
+  ms: 6.481
+- program: arm/npu/matchboxnet_ethosu55-256.pte
+  program_sha256: ede13f707d268611d8003340b4ad28c1279c06008f5c2fedf9b121b5ae722167
+  npu: ethos-u55-256
+  measured_on: silicon
+  device: alif-e8
+  scope: whole_call
+  clock_mhz: 400
+  cycles: {npu: null, cpu: null, call: 1519549}
+  ms: 3.799
+  calls: 10
+  input: input/real_yes.wav
+  memory_layout: zoneAB
+- program: arm/npu/matchboxnet_ethosu55-256.pte
+  program_sha256: ede13f707d268611d8003340b4ad28c1279c06008f5c2fedf9b121b5ae722167
+  npu: ethos-u55-256
+  measured_on: silicon
+  device: alif-e8
+  scope: npu_only
+  clock_mhz: 400
+  cycles: {npu: 636621, cpu: null, call: null}
+  ms: 1.592
+  calls: 22
+  placement: sram_staged
+  reference_check: {result: bit-exact, elements: 264, inputs: 22}
+- program: arm/npu/matchboxnet_ethosu85.pte
+  program_sha256: 91a80aa43381777696b9097ba5ce637b5d45204a060f7752bfd6aabb80efb17e
+  npu: ethos-u85-256
+  measured_on: silicon
+  device: alif-e8
+  scope: whole_call
+  clock_mhz: 400
+  cycles: {npu: null, cpu: null, call: 314622}
+  ms: 0.787
+  calls: 10
+  input: input/real_yes.wav
+  memory_layout: zoneAB
+- program: arm/npu/matchboxnet_ethosu85.pte
+  program_sha256: 91a80aa43381777696b9097ba5ce637b5d45204a060f7752bfd6aabb80efb17e
+  npu: ethos-u85-256
+  measured_on: silicon
+  device: alif-e8
+  scope: npu_only
+  clock_mhz: 400
+  cycles: {npu: 224755, cpu: null, call: null}
+  ms: 0.562
+  calls: 22
+  placement: sram_staged
+  reference_check: {result: bit-exact, elements: 264, inputs: 22}
+accuracy:
+- id: accuracy
+  metric: Top-1 accuracy
+  model: fp32
+  value: 0.9599
+  data: Google Speech Commands v2 official test split, 12 classes, held-out talkers
+  n: 12105
+  measured_on: host
+  source: measured
+  headline: true
+  baselines:
+  - {name: always 'unknown', value: 0.5726, beats: true}
+  - {name: uniform guess, value: 0.0833, beats: true}
+  - {name: random initialisation, value: 0.0341, beats: true}
+- id: per_class_recall.no.recall
+  metric: Recall of 'no', the weakest keyword
+  model: fp32
+  value: 0.7802
+  data: the 405 'no' clips of the Google Speech Commands v2 official test split
+  n: 405
+  measured_on: host
+  source: measured
+  headline: false
+- id: per_class_recall.silence.recall
+  metric: Recall of silence
+  model: fp32
+  value: 1.0
+  data: 1,100 windows of the six background recordings training silence is also cut from
+  n: 1100
+  measured_on: host
+  source: measured
+  headline: false
+- id: accuracy_u85
+  metric: Top-1 accuracy
+  model: arm/npu/matchboxnet_ethosu85.pte
+  value: 0.9599
+  data: Google Speech Commands v2 official test split, 12 classes, held-out talkers
+  n: 12105
+  measured_on: host
+  source: measured
+  headline: true
+  verdict: usable
+  vs_fp32: accuracy
+- id: accuracy_u55_256
+  metric: Top-1 accuracy
+  model: arm/npu/matchboxnet_ethosu55-256.pte
+  value: 0.9599
+  data: Google Speech Commands v2 official test split, 12 classes, held-out talkers
+  n: 12105
+  measured_on: host
+  source: measured
+  headline: false
+  verdict: usable
+  vs_fp32: accuracy
+- id: accuracy_u55_128
+  metric: Top-1 accuracy
+  model: arm/npu/matchboxnet_ethosu55-128.pte
+  value: 0.9599
+  data: Google Speech Commands v2 official test split, 12 classes, held-out talkers
+  n: 12105
+  measured_on: host
+  source: measured
+  headline: false
+  verdict: usable
+  vs_fp32: accuracy

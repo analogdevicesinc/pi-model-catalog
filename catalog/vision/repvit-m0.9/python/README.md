@@ -1,0 +1,1 @@
+`demo.py` - classify an image into ImageNet-1K classes with RepViT-M0.9. Loads the committed timm checkpoint (`weights/repvit-m0.9.pth`, offline), fuses the deploy graph, and returns the top-5 labels with softmax probabilities. Run `python3 demo.py [image.jpg] [--k 5] [--json]`.

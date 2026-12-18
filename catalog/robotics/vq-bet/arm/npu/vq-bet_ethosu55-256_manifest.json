@@ -1,0 +1,55 @@
+{
+  "model": "vq-bet",
+  "description": "ExecuTorch ARM Ethos-U55 lowering of vq-bet (PT2E int8), compiled for the 256-MAC configuration.",
+  "vela": {
+    "accelerator": "ethos-u55-256",
+    "system_config": "Ethos_U55_High_End_Embedded",
+    "memory_mode": "Shared_Sram",
+    "npu_ops": 1141,
+    "cpu_ops": 73,
+    "cpu_compute_ops": 51,
+    "cpu_compute_operators": [
+      "aten::arange",
+      "aten::argmax",
+      "aten::ge",
+      "aten::index_select",
+      "aten::scalar_tensor",
+      "aten::sub",
+      "aten::unsqueeze_copy",
+      "aten::where",
+      "dim_order_ops::_to_dim_order_copy"
+    ],
+    "partitions": 8
+  },
+  "sizes": {
+    "cmd_stream_bytes": 233032,
+    "weights_bytes": 620321,
+    "arena_bytes": 10624,
+    "runtime_bytes": 80256,
+    "sram_bytes": 944233,
+    "nvm_bytes": 853353
+  },
+  "input_shape": [
+    1,
+    8,
+    20
+  ],
+  "quantization": {
+    "activations": "int8"
+  },
+  "resolved_via": "fn:load_model",
+  "weights_digest": "sd1:c2ef922245aa27f2dc1608c0290b0212062294e607fdbb50af8c4103c94219f6",
+  "weights_digest_source": "state_dict",
+  "weights_digest_basis": "byte-identical reproduction",
+  "calibration": {
+    "source": "supplied by the entry's exporter",
+    "n": 256,
+    "note": "The first 256 windows of the training split, one batch each."
+  },
+  "toolchain": {
+    "executorch": "1.2.0",
+    "torch": "2.11.0",
+    "vela": "5.2.0"
+  },
+  "program_sha256": "1a712ee8bd29eefd469b43d1a123a72e82c998e31d6a71409c1f0eb3401bbbb0"
+}

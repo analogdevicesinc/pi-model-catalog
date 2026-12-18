@@ -1,0 +1,50 @@
+{
+  "model": "tinierhar",
+  "description": "ExecuTorch ARM Ethos-U85 int8 lowering of tinierhar (PT2E per-channel). One delegated partition covers the whole graph; the only operators left on the Cortex-M55 are the input quantize and the output dequantize. npu_ops is the whole-graph delegated node count from ExecuTorch's delegation info. cpu_ops is the kernel calls the Cortex-M55 executes per inference, the quantize boundary included, and cpu_compute_ops is that count without the boundary. vela_within_partition is Vela's own count inside the partitions it compiled, which cannot see anything the partitioner did not hand it.",
+  "vela": {
+    "accelerator": "ethos-u85-256",
+    "system_config": "Ethos_U85_SYS_Flash_High",
+    "memory_mode": "Sram_Only",
+    "npu_ops": 2106,
+    "delegated_subgraphs": 1,
+    "vela_within_partition": {
+      "npu_ops": 302,
+      "cpu_ops": 0
+    },
+    "cpu_ops": 2,
+    "cpu_compute_ops": 0,
+    "cpu_compute_operators": [],
+    "partitions": 1
+  },
+  "sizes": {
+    "cmd_stream_bytes": 50164,
+    "weights_bytes": 74848,
+    "arena_bytes": 4608,
+    "runtime_bytes": 4493,
+    "sram_bytes": 134113,
+    "nvm_bytes": 125012
+  },
+  "input_shape": [
+    1,
+    6,
+    128
+  ],
+  "quantization": {
+    "activations": "int8"
+  },
+  "resolved_via": "fn:load_model+tinierhar.pth",
+  "weights_digest": "sd1:0b37068f3e4632f8edade4f18df442e9287b25f1920e7ea875af1394afa6b3c6",
+  "weights_digest_source": "state_dict",
+  "calibration": {
+    "source": "ku_har_hhar_wisdm_train",
+    "chain": "har128_body windows, per-window per-channel standardisation as python/demo.py",
+    "n": 512,
+    "note": "training-split windows only, stratified over the corpus x class cells of the six classes (KU-HAR, HHAR, WISDM; CC BY 4.0); no subject from the validation or test split"
+  },
+  "toolchain": {
+    "executorch": "1.2.0",
+    "torch": "2.11.0",
+    "vela": "5.2.0"
+  },
+  "program_sha256": "f7ac5fd1e768814eebefdbda7fa9ec9ff663b3c49f035793e01d9c8b2018914b"
+}
